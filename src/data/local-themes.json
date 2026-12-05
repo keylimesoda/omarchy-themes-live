@@ -1,0 +1,1457 @@
+{
+  "generatedAt": "2026-12-05T19:17:43.675Z",
+  "builtins": [
+    {
+      "id": "builtin:anduril-bluechip",
+      "slug": "anduril-bluechip",
+      "name": "Anduril Bluechip",
+      "source": "builtin",
+      "author": "Omarchy",
+      "installCmd": "omarchy theme set \"Anduril Bluechip\"",
+      "repoUrl": "https://github.com/basecamp/omarchy/tree/master/themes/anduril-bluechip",
+      "previewUrl": "./media/builtin/anduril-bluechip/preview.webp",
+      "modeHint": "dark",
+      "swatches": [
+        "#0a0b0c",
+        "#d6d4cd",
+        "#3d7bff",
+        "#d8414f",
+        "#8fa67a",
+        "#ba9f80"
+      ],
+      "hasIntro": true,
+      "hasLoop": false,
+      "backgrounds": [
+        {
+          "id": "1-fury.webp",
+          "label": "Fury",
+          "stillUrl": "./media/builtin/anduril-bluechip/backgrounds/1-fury.webp",
+          "introUrl": "./media/builtin/anduril-bluechip/backgrounds/intros/1-fury.mp4",
+          "loopUrl": null
+        },
+        {
+          "id": "2-old-glory.webp",
+          "label": "Old Glory",
+          "stillUrl": "./media/builtin/anduril-bluechip/backgrounds/2-old-glory.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "3-mojave.webp",
+          "label": "Mojave",
+          "stillUrl": "./media/builtin/anduril-bluechip/backgrounds/3-mojave.webp",
+          "introUrl": null,
+          "loopUrl": null
+        }
+      ],
+      "files": {
+        "colorsToml": "mode = \"dark\"\n\naccent = \"#3d7bff\"\nselection = \"#12254d\"\nmuted = \"#4d4f52\"\n\nbackground = \"#0a0b0c\"\ndark_background = \"#060707\"\ndarker_background = \"#020202\"\nlighter_background = \"#1a1c1e\"\n\nforeground = \"#d6d4cd\"\ndark_foreground = \"#77787a\"\nlight_foreground = \"#e4e2dc\"\nbright_foreground = \"#efeeea\"\n\nred = \"#d8414f\"\nyellow = \"#ba9f80\"\norange = \"#d08a55\"\ngreen = \"#8fa67a\"\ncyan = \"#3fa9d6\"\nblue = \"#3d7bff\"\nmagenta = \"#8f8fc4\"\nbrown = \"#7d6a55\"\n\nbright_red = \"#f05d6b\"\nbright_yellow = \"#dff140\"\nbright_green = \"#a9c492\"\nbright_cyan = \"#6fc6ec\"\nbright_blue = \"#7aa5ff\"\nbright_magenta = \"#ababde\"\n",
+        "alacrittyToml": "",
+        "shellToml": "",
+        "hyprlandLua": "",
+        "btopTheme": "",
+        "chromiumTheme": ""
+      }
+    },
+    {
+      "id": "builtin:catppuccin",
+      "slug": "catppuccin",
+      "name": "Catppuccin",
+      "source": "builtin",
+      "author": "Omarchy",
+      "installCmd": "omarchy theme set \"Catppuccin\"",
+      "repoUrl": "https://github.com/basecamp/omarchy/tree/master/themes/catppuccin",
+      "previewUrl": "./media/builtin/catppuccin/preview.webp",
+      "modeHint": "dark",
+      "swatches": [
+        "#1e1e2e",
+        "#cdd6f4",
+        "#89b4fa",
+        "#f38ba8",
+        "#a6e3a1",
+        "#f9e2af"
+      ],
+      "hasIntro": true,
+      "hasLoop": true,
+      "backgrounds": [
+        {
+          "id": "1-totoro.webp",
+          "label": "Totoro",
+          "stillUrl": "./media/builtin/catppuccin/backgrounds/1-totoro.webp",
+          "introUrl": "./media/builtin/catppuccin/backgrounds/intros/1-totoro.mp4",
+          "loopUrl": "./media/builtin/catppuccin/backgrounds/loops/1-totoro.mp4"
+        },
+        {
+          "id": "2-waves.webp",
+          "label": "Waves",
+          "stillUrl": "./media/builtin/catppuccin/backgrounds/2-waves.webp",
+          "introUrl": "./media/builtin/catppuccin/backgrounds/intros/2-waves.mp4",
+          "loopUrl": null
+        },
+        {
+          "id": "3-blue-eye.webp",
+          "label": "Blue Eye",
+          "stillUrl": "./media/builtin/catppuccin/backgrounds/3-blue-eye.webp",
+          "introUrl": "./media/builtin/catppuccin/backgrounds/intros/3-blue-eye.mp4",
+          "loopUrl": null
+        },
+        {
+          "id": "omarchy.webp",
+          "label": "Omarchy",
+          "stillUrl": "./media/builtin/catppuccin/backgrounds/omarchy.webp",
+          "introUrl": null,
+          "loopUrl": null
+        }
+      ],
+      "files": {
+        "colorsToml": "mode = \"dark\"\n\naccent = \"#89b4fa\"\nselection = \"#45475a\"\nmuted = \"#585b70\"\n\nbackground = \"#1e1e2e\"\ndark_background = \"#161622\"\ndarker_background = \"#101019\"\nlighter_background = \"#313244\"\n\nforeground = \"#cdd6f4\"\ndark_foreground = \"#6c7086\"\nlight_foreground = \"#bac2de\"\nbright_foreground = \"#cdd6f4\"\n\nred = \"#f38ba8\"\nyellow = \"#f9e2af\"\norange = \"#f6b6ab\"\ngreen = \"#a6e3a1\"\ncyan = \"#94e2d5\"\nblue = \"#89b4fa\"\nmagenta = \"#f5c2e7\"\nbrown = \"#7b5b55\"\n\nbright_red = \"#f38ba8\"\nbright_yellow = \"#f9e2af\"\nbright_green = \"#a6e3a1\"\nbright_cyan = \"#94e2d5\"\nbright_blue = \"#89b4fa\"\nbright_magenta = \"#f5c2e7\"\n\n# Catppuccin's mauve, which the palette above has no key for, for the app icons.\nicon_mark = \"#cba6f7\"\n",
+        "alacrittyToml": "",
+        "shellToml": "",
+        "hyprlandLua": "",
+        "btopTheme": "",
+        "chromiumTheme": ""
+      }
+    },
+    {
+      "id": "builtin:catppuccin-latte",
+      "slug": "catppuccin-latte",
+      "name": "Catppuccin Latte",
+      "source": "builtin",
+      "author": "Omarchy",
+      "installCmd": "omarchy theme set \"Catppuccin Latte\"",
+      "repoUrl": "https://github.com/basecamp/omarchy/tree/master/themes/catppuccin-latte",
+      "previewUrl": "./media/builtin/catppuccin-latte/preview.webp",
+      "modeHint": "light",
+      "swatches": [
+        "#eff1f5",
+        "#4c4f69",
+        "#1e66f5",
+        "#d20f39",
+        "#40a02b",
+        "#df8e1d"
+      ],
+      "hasIntro": true,
+      "hasLoop": true,
+      "backgrounds": [
+        {
+          "id": "1-color-fade.webp",
+          "label": "Color Fade",
+          "stillUrl": "./media/builtin/catppuccin-latte/backgrounds/1-color-fade.webp",
+          "introUrl": "./media/builtin/catppuccin-latte/backgrounds/intros/1-color-fade.mp4",
+          "loopUrl": "./media/builtin/catppuccin-latte/backgrounds/loops/1-color-fade.mp4"
+        },
+        {
+          "id": "omarchy.webp",
+          "label": "Omarchy",
+          "stillUrl": "./media/builtin/catppuccin-latte/backgrounds/omarchy.webp",
+          "introUrl": null,
+          "loopUrl": null
+        }
+      ],
+      "files": {
+        "colorsToml": "mode = \"light\"\n\naccent = \"#1e66f5\"\nselection = \"#ccd0da\"\nmuted = \"#acb0be\"\n\nbackground = \"#eff1f5\"\ndark_background = \"#e3e4e8\"\ndarker_background = \"#d7d8dc\"\nlighter_background = \"#dce0e8\"\n\nforeground = \"#4c4f69\"\ndark_foreground = \"#9ca0b0\"\nlight_foreground = \"#5c5f77\"\nbright_foreground = \"#4c4f69\"\n\nred = \"#d20f39\"\nyellow = \"#df8e1d\"\norange = \"#d84e2b\"\ngreen = \"#40a02b\"\ncyan = \"#179299\"\nblue = \"#1e66f5\"\nmagenta = \"#ea76cb\"\nbrown = \"#6c2715\"\n\nbright_red = \"#d20f39\"\nbright_yellow = \"#df8e1d\"\nbright_green = \"#40a02b\"\nbright_cyan = \"#179299\"\nbright_blue = \"#1e66f5\"\nbright_magenta = \"#ea76cb\"\n\n# Catppuccin's mauve, which the palette above has no key for, for the app icons.\nicon_mark = \"#8839ef\"\n",
+        "alacrittyToml": "",
+        "shellToml": "",
+        "hyprlandLua": "",
+        "btopTheme": "",
+        "chromiumTheme": ""
+      }
+    },
+    {
+      "id": "builtin:ethereal",
+      "slug": "ethereal",
+      "name": "Ethereal",
+      "source": "builtin",
+      "author": "Omarchy",
+      "installCmd": "omarchy theme set \"Ethereal\"",
+      "repoUrl": "https://github.com/basecamp/omarchy/tree/master/themes/ethereal",
+      "previewUrl": "./media/builtin/ethereal/preview.webp",
+      "modeHint": "dark",
+      "swatches": [
+        "#060b1e",
+        "#ffcead",
+        "#7d82d9",
+        "#ed5b5a",
+        "#92a593",
+        "#e9bb4f"
+      ],
+      "hasIntro": true,
+      "hasLoop": true,
+      "backgrounds": [
+        {
+          "id": "1-cosmic.webp",
+          "label": "Cosmic",
+          "stillUrl": "./media/builtin/ethereal/backgrounds/1-cosmic.webp",
+          "introUrl": "./media/builtin/ethereal/backgrounds/intros/1-cosmic.mp4",
+          "loopUrl": "./media/builtin/ethereal/backgrounds/loops/1-cosmic.mp4"
+        },
+        {
+          "id": "2-meadow.webp",
+          "label": "Meadow",
+          "stillUrl": "./media/builtin/ethereal/backgrounds/2-meadow.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "3-roadster-starlight.webp",
+          "label": "Roadster Starlight",
+          "stillUrl": "./media/builtin/ethereal/backgrounds/3-roadster-starlight.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "omarchy.webp",
+          "label": "Omarchy",
+          "stillUrl": "./media/builtin/ethereal/backgrounds/omarchy.webp",
+          "introUrl": null,
+          "loopUrl": null
+        }
+      ],
+      "files": {
+        "colorsToml": "mode = \"dark\"\n\naccent = \"#7d82d9\"\nselection = \"#252e56\"\nmuted = \"#6d7db6\"\n\nbackground = \"#060B1E\"\ndark_background = \"#040816\"\ndarker_background = \"#030610\"\nlighter_background = \"#131a3a\"\n\nforeground = \"#ffcead\"\ndark_foreground = \"#6d7db6\"\nlight_foreground = \"#c9b8a6\"\nbright_foreground = \"#ffcead\"\n\nred = \"#ED5B5A\"\nyellow = \"#E9BB4F\"\norange = \"#eb8b54\"\ngreen = \"#92a593\"\ncyan = \"#a3bfd1\"\nblue = \"#7d82d9\"\nmagenta = \"#c89dc1\"\nbrown = \"#75452a\"\n\nbright_red = \"#faaaa9\"\nbright_yellow = \"#f7dc9c\"\nbright_green = \"#c4cfc4\"\nbright_cyan = \"#dfeaf0\"\nbright_blue = \"#c2c4f0\"\nbright_magenta = \"#ead7e7\"\n",
+        "alacrittyToml": "",
+        "shellToml": "",
+        "hyprlandLua": "",
+        "btopTheme": "",
+        "chromiumTheme": ""
+      }
+    },
+    {
+      "id": "builtin:everforest",
+      "slug": "everforest",
+      "name": "Everforest",
+      "source": "builtin",
+      "author": "Omarchy",
+      "installCmd": "omarchy theme set \"Everforest\"",
+      "repoUrl": "https://github.com/basecamp/omarchy/tree/master/themes/everforest",
+      "previewUrl": "./media/builtin/everforest/preview.webp",
+      "modeHint": "dark",
+      "swatches": [
+        "#2d353b",
+        "#d3c6aa",
+        "#7fbbb3",
+        "#e67e80",
+        "#a7c080",
+        "#dbbc7f"
+      ],
+      "hasIntro": true,
+      "hasLoop": true,
+      "backgrounds": [
+        {
+          "id": "1-tree-tops.webp",
+          "label": "Tree Tops",
+          "stillUrl": "./media/builtin/everforest/backgrounds/1-tree-tops.webp",
+          "introUrl": "./media/builtin/everforest/backgrounds/intros/1-tree-tops.mp4",
+          "loopUrl": "./media/builtin/everforest/backgrounds/loops/1-tree-tops.mp4"
+        },
+        {
+          "id": "omarchy.webp",
+          "label": "Omarchy",
+          "stillUrl": "./media/builtin/everforest/backgrounds/omarchy.webp",
+          "introUrl": null,
+          "loopUrl": null
+        }
+      ],
+      "files": {
+        "colorsToml": "mode = \"dark\"\n\naccent = \"#7fbbb3\"\nselection = \"#3d484d\"\nmuted = \"#475258\"\n\nbackground = \"#2d353b\"\ndark_background = \"#21272c\"\ndarker_background = \"#181d20\"\nlighter_background = \"#343f44\"\n\nforeground = \"#d3c6aa\"\ndark_foreground = \"#4f585e\"\nlight_foreground = \"#9da9a0\"\nbright_foreground = \"#d3c6aa\"\n\nred = \"#e67e80\"\nyellow = \"#dbbc7f\"\norange = \"#e09d7f\"\ngreen = \"#a7c080\"\ncyan = \"#83c092\"\nblue = \"#7fbbb3\"\nmagenta = \"#d699b6\"\nbrown = \"#704e3f\"\n\nbright_red = \"#e67e80\"\nbright_yellow = \"#dbbc7f\"\nbright_green = \"#a7c080\"\nbright_cyan = \"#83c092\"\nbright_blue = \"#7fbbb3\"\nbright_magenta = \"#d699b6\"\n",
+        "alacrittyToml": "",
+        "shellToml": "",
+        "hyprlandLua": "",
+        "btopTheme": "",
+        "chromiumTheme": ""
+      }
+    },
+    {
+      "id": "builtin:flexoki-light",
+      "slug": "flexoki-light",
+      "name": "Flexoki Light",
+      "source": "builtin",
+      "author": "Omarchy",
+      "installCmd": "omarchy theme set \"Flexoki Light\"",
+      "repoUrl": "https://github.com/basecamp/omarchy/tree/master/themes/flexoki-light",
+      "previewUrl": "./media/builtin/flexoki-light/preview.webp",
+      "modeHint": "light",
+      "swatches": [
+        "#fffcf0",
+        "#100f0f",
+        "#205ea6",
+        "#d14d41",
+        "#879a39",
+        "#d0a215"
+      ],
+      "hasIntro": true,
+      "hasLoop": true,
+      "backgrounds": [
+        {
+          "id": "1-orb.webp",
+          "label": "Orb",
+          "stillUrl": "./media/builtin/flexoki-light/backgrounds/1-orb.webp",
+          "introUrl": "./media/builtin/flexoki-light/backgrounds/intros/1-orb.mp4",
+          "loopUrl": "./media/builtin/flexoki-light/backgrounds/loops/1-orb.mp4"
+        },
+        {
+          "id": "2-omarchy.webp",
+          "label": "Omarchy",
+          "stillUrl": "./media/builtin/flexoki-light/backgrounds/2-omarchy.webp",
+          "introUrl": null,
+          "loopUrl": null
+        }
+      ],
+      "files": {
+        "colorsToml": "mode = \"light\"\n\naccent = \"#205EA6\"\nselection = \"#CECDC3\"\nmuted = \"#B7B5AC\"\n\nbackground = \"#FFFCF0\"\ndark_background = \"#f2efe4\"\ndarker_background = \"#e5e2d8\"\nlighter_background = \"#E6E4D9\"\n\nforeground = \"#100F0F\"\ndark_foreground = \"#878580\"\nlight_foreground = \"#403E3C\"\nbright_foreground = \"#100F0F\"\n\nred = \"#D14D41\"\nyellow = \"#D0A215\"\norange = \"#d0772b\"\ngreen = \"#879A39\"\ncyan = \"#3AA99F\"\nblue = \"#205EA6\"\nmagenta = \"#CE5D97\"\nbrown = \"#683b15\"\n\nbright_red = \"#D14D41\"\nbright_yellow = \"#D0A215\"\nbright_green = \"#879A39\"\nbright_cyan = \"#3AA99F\"\nbright_blue = \"#4385BE\"\nbright_magenta = \"#CE5D97\"\n",
+        "alacrittyToml": "",
+        "shellToml": "",
+        "hyprlandLua": "",
+        "btopTheme": "",
+        "chromiumTheme": "242,240,229"
+      }
+    },
+    {
+      "id": "builtin:gruvbox",
+      "slug": "gruvbox",
+      "name": "Gruvbox",
+      "source": "builtin",
+      "author": "Omarchy",
+      "installCmd": "omarchy theme set \"Gruvbox\"",
+      "repoUrl": "https://github.com/basecamp/omarchy/tree/master/themes/gruvbox",
+      "previewUrl": "./media/builtin/gruvbox/preview.webp",
+      "modeHint": "dark",
+      "swatches": [
+        "#282828",
+        "#d4be98",
+        "#7daea3",
+        "#ea6962",
+        "#a9b665",
+        "#d8a657"
+      ],
+      "hasIntro": true,
+      "hasLoop": false,
+      "backgrounds": [
+        {
+          "id": "1-the-backwater.webp",
+          "label": "The Backwater",
+          "stillUrl": "./media/builtin/gruvbox/backgrounds/1-the-backwater.webp",
+          "introUrl": "./media/builtin/gruvbox/backgrounds/intros/1-the-backwater.mp4",
+          "loopUrl": null
+        },
+        {
+          "id": "2-flower-basket.webp",
+          "label": "Flower Basket",
+          "stillUrl": "./media/builtin/gruvbox/backgrounds/2-flower-basket.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "3-village-square.webp",
+          "label": "Village Square",
+          "stillUrl": "./media/builtin/gruvbox/backgrounds/3-village-square.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "4-idyllic-procession.webp",
+          "label": "Idyllic Procession",
+          "stillUrl": "./media/builtin/gruvbox/backgrounds/4-idyllic-procession.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "5-leaves.webp",
+          "label": "Leaves",
+          "stillUrl": "./media/builtin/gruvbox/backgrounds/5-leaves.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "omarchy.webp",
+          "label": "Omarchy",
+          "stillUrl": "./media/builtin/gruvbox/backgrounds/omarchy.webp",
+          "introUrl": null,
+          "loopUrl": null
+        }
+      ],
+      "files": {
+        "colorsToml": "mode = \"dark\"\n\naccent = \"#7daea3\"\nselection = \"#504945\"\nmuted = \"#665c54\"\n\nbackground = \"#282828\"\ndark_background = \"#1e1e1e\"\ndarker_background = \"#161616\"\nlighter_background = \"#3c3836\"\n\nforeground = \"#d4be98\"\ndark_foreground = \"#7c6f64\"\nlight_foreground = \"#bdae93\"\nbright_foreground = \"#d4be98\"\n\nred = \"#ea6962\"\nyellow = \"#d8a657\"\norange = \"#e1875c\"\ngreen = \"#a9b665\"\ncyan = \"#89b482\"\nblue = \"#7daea3\"\nmagenta = \"#d3869b\"\nbrown = \"#70432e\"\n\nbright_red = \"#ea6962\"\nbright_yellow = \"#d8a657\"\nbright_green = \"#a9b665\"\nbright_cyan = \"#89b482\"\nbright_blue = \"#7daea3\"\nbright_magenta = \"#d3869b\"\n",
+        "alacrittyToml": "",
+        "shellToml": "",
+        "hyprlandLua": "",
+        "btopTheme": "",
+        "chromiumTheme": ""
+      }
+    },
+    {
+      "id": "builtin:hackerman",
+      "slug": "hackerman",
+      "name": "Hackerman",
+      "source": "builtin",
+      "author": "Omarchy",
+      "installCmd": "omarchy theme set \"Hackerman\"",
+      "repoUrl": "https://github.com/basecamp/omarchy/tree/master/themes/hackerman",
+      "previewUrl": "./media/builtin/hackerman/preview.webp",
+      "modeHint": "dark",
+      "swatches": [
+        "#0b0c16",
+        "#ddf7ff",
+        "#82fb9c",
+        "#50f872",
+        "#4fe88f",
+        "#50f7d4"
+      ],
+      "hasIntro": true,
+      "hasLoop": true,
+      "backgrounds": [
+        {
+          "id": "1-synth-scape.webp",
+          "label": "Synth Scape",
+          "stillUrl": "./media/builtin/hackerman/backgrounds/1-synth-scape.webp",
+          "introUrl": "./media/builtin/hackerman/backgrounds/intros/1-synth-scape.mp4",
+          "loopUrl": "./media/builtin/hackerman/backgrounds/loops/1-synth-scape.mp4"
+        },
+        {
+          "id": "2-geometric.webp",
+          "label": "Geometric",
+          "stillUrl": "./media/builtin/hackerman/backgrounds/2-geometric.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "omarchy.webp",
+          "label": "Omarchy",
+          "stillUrl": "./media/builtin/hackerman/backgrounds/omarchy.webp",
+          "introUrl": null,
+          "loopUrl": null
+        }
+      ],
+      "files": {
+        "colorsToml": "mode = \"dark\"\n\naccent = \"#82FB9C\"\nselection = \"#1f253a\"\nmuted = \"#2d3450\"\n\nbackground = \"#0B0C16\"\ndark_background = \"#080910\"\ndarker_background = \"#06060c\"\nlighter_background = \"#151828\"\n\nforeground = \"#ddf7ff\"\ndark_foreground = \"#6a6e95\"\nlight_foreground = \"#b5c5db\"\nbright_foreground = \"#ddf7ff\"\n\nhyprland_active_border = \"rgba(26a269ee) rgba(2ec27eee) 45deg\"\n\nred = \"#50f872\"\nyellow = \"#50f7d4\"\norange = \"#50f7a3\"\ngreen = \"#4fe88f\"\ncyan = \"#7cf8f7\"\nblue = \"#829dd4\"\nmagenta = \"#86a7df\"\nbrown = \"#287b51\"\n\nbright_red = \"#85ff9d\"\nbright_yellow = \"#a4ffec\"\nbright_green = \"#9cf7c2\"\nbright_cyan = \"#d1fffe\"\nbright_blue = \"#c4d2ed\"\nbright_magenta = \"#cddbf4\"\n",
+        "alacrittyToml": "",
+        "shellToml": "",
+        "hyprlandLua": "",
+        "btopTheme": "",
+        "chromiumTheme": ""
+      }
+    },
+    {
+      "id": "builtin:jade-horse",
+      "slug": "jade-horse",
+      "name": "Jade Horse",
+      "source": "builtin",
+      "author": "Omarchy",
+      "installCmd": "omarchy theme set \"Jade Horse\"",
+      "repoUrl": "https://github.com/basecamp/omarchy/tree/master/themes/jade-horse",
+      "previewUrl": "./media/builtin/jade-horse/preview.webp",
+      "modeHint": "dark",
+      "swatches": [
+        "#142620",
+        "#dfede5",
+        "#8bcbb1",
+        "#d88d91",
+        "#8bcbb1",
+        "#c5cc91"
+      ],
+      "hasIntro": true,
+      "hasLoop": false,
+      "backgrounds": [
+        {
+          "id": "01-mountain-horses.webp",
+          "label": "Mountain Horses",
+          "stillUrl": "./media/builtin/jade-horse/backgrounds/01-mountain-horses.webp",
+          "introUrl": "./media/builtin/jade-horse/backgrounds/intros/01-mountain-horses.mp4",
+          "loopUrl": null
+        },
+        {
+          "id": "02-ink-horse.webp",
+          "label": "Ink Horse",
+          "stillUrl": "./media/builtin/jade-horse/backgrounds/02-ink-horse.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "03-carved-jade-horse.webp",
+          "label": "Carved Jade Horse",
+          "stillUrl": "./media/builtin/jade-horse/backgrounds/03-carved-jade-horse.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "omarchy.webp",
+          "label": "Omarchy",
+          "stillUrl": "./media/builtin/jade-horse/backgrounds/omarchy.webp",
+          "introUrl": null,
+          "loopUrl": null
+        }
+      ],
+      "files": {
+        "colorsToml": "# Year of the Horse: jade palette\nmode = \"dark\"\n\naccent = \"#8bcbb1\"\nselection = \"#2b5147\"\nmuted = \"#64887b\"\n\nbackground = \"#142620\"\ndark_background = \"#0f1e19\"\ndarker_background = \"#0a1713\"\nlighter_background = \"#203b31\"\n\nforeground = \"#dfede5\"\ndark_foreground = \"#91ad9f\"\nlight_foreground = \"#bed6c9\"\nbright_foreground = \"#f0faf4\"\n\nred = \"#d88d91\"\nyellow = \"#c5cc91\"\norange = \"#d2ab8d\"\ngreen = \"#8bcbb1\"\ncyan = \"#86c7c5\"\nblue = \"#96b7d0\"\nmagenta = \"#b7a1c8\"\nbrown = \"#7e8970\"\n\nbright_red = \"#e6a6aa\"\nbright_yellow = \"#dce1ac\"\nbright_green = \"#a7dfc5\"\nbright_cyan = \"#a2dcda\"\nbright_blue = \"#b0cde3\"\nbright_magenta = \"#cfbce0\"\n",
+        "alacrittyToml": "",
+        "shellToml": "",
+        "hyprlandLua": "",
+        "btopTheme": "",
+        "chromiumTheme": ""
+      }
+    },
+    {
+      "id": "builtin:kanagawa",
+      "slug": "kanagawa",
+      "name": "Kanagawa",
+      "source": "builtin",
+      "author": "Omarchy",
+      "installCmd": "omarchy theme set \"Kanagawa\"",
+      "repoUrl": "https://github.com/basecamp/omarchy/tree/master/themes/kanagawa",
+      "previewUrl": "./media/builtin/kanagawa/preview.webp",
+      "modeHint": "dark",
+      "swatches": [
+        "#1f1f28",
+        "#dcd7ba",
+        "#dcd7ba",
+        "#c34043",
+        "#76946a",
+        "#c0a36e"
+      ],
+      "hasIntro": true,
+      "hasLoop": false,
+      "backgrounds": [
+        {
+          "id": "1-kanagawa.webp",
+          "label": "Kanagawa",
+          "stillUrl": "./media/builtin/kanagawa/backgrounds/1-kanagawa.webp",
+          "introUrl": "./media/builtin/kanagawa/backgrounds/intros/1-kanagawa.mp4",
+          "loopUrl": null
+        },
+        {
+          "id": "omarchy.webp",
+          "label": "Omarchy",
+          "stillUrl": "./media/builtin/kanagawa/backgrounds/omarchy.webp",
+          "introUrl": null,
+          "loopUrl": null
+        }
+      ],
+      "files": {
+        "colorsToml": "mode = \"dark\"\n\naccent = \"#dcd7ba\"\nselection = \"#363646\"\nmuted = \"#54546D\"\n\nbackground = \"#1f1f28\"\ndark_background = \"#17171e\"\ndarker_background = \"#111116\"\nlighter_background = \"#223249\"\n\nforeground = \"#dcd7ba\"\ndark_foreground = \"#727169\"\nlight_foreground = \"#c8c093\"\nbright_foreground = \"#dcd7ba\"\n\nred = \"#c34043\"\nyellow = \"#c0a36e\"\norange = \"#c17158\"\ngreen = \"#76946a\"\ncyan = \"#6a9589\"\nblue = \"#7e9cd8\"\nmagenta = \"#957fb8\"\nbrown = \"#60382c\"\n\nbright_red = \"#e82424\"\nbright_yellow = \"#e6c384\"\nbright_green = \"#98bb6c\"\nbright_cyan = \"#7aa89f\"\nbright_blue = \"#7fb4ca\"\nbright_magenta = \"#938aa9\"\n",
+        "alacrittyToml": "",
+        "shellToml": "",
+        "hyprlandLua": "local active_border_color = \"rgb(dcd7ba)\"\n\nhl.config({\n  general = {\n    col = {\n      active_border = active_border_color,\n    },\n  },\n\n  group = {\n    col = {\n      border_active = active_border_color,\n    },\n  },\n})\n\n-- Kanagawa backdrop is too strong for default opacity.\no.transparent_window({ tag = \"terminal\" }, \"0.99 0.985\")\n",
+        "btopTheme": "",
+        "chromiumTheme": ""
+      }
+    },
+    {
+      "id": "builtin:last-horizon",
+      "slug": "last-horizon",
+      "name": "Last Horizon",
+      "source": "builtin",
+      "author": "Omarchy",
+      "installCmd": "omarchy theme set \"Last Horizon\"",
+      "repoUrl": "https://github.com/basecamp/omarchy/tree/master/themes/last-horizon",
+      "previewUrl": "./media/builtin/last-horizon/preview.webp",
+      "modeHint": "dark",
+      "swatches": [
+        "#0c0b0c",
+        "#fafcfb",
+        "#b59790",
+        "#c38b7b",
+        "#87a9b0",
+        "#6b5e73"
+      ],
+      "hasIntro": true,
+      "hasLoop": false,
+      "backgrounds": [
+        {
+          "id": "1-eyes-wide.webp",
+          "label": "Eyes Wide",
+          "stillUrl": "./media/builtin/last-horizon/backgrounds/1-eyes-wide.webp",
+          "introUrl": "./media/builtin/last-horizon/backgrounds/intros/1-eyes-wide.mp4",
+          "loopUrl": null
+        },
+        {
+          "id": "2-blink.webp",
+          "label": "Blink",
+          "stillUrl": "./media/builtin/last-horizon/backgrounds/2-blink.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "3-bokeh.webp",
+          "label": "Bokeh",
+          "stillUrl": "./media/builtin/last-horizon/backgrounds/3-bokeh.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "4-new-horizons.webp",
+          "label": "New Horizons",
+          "stillUrl": "./media/builtin/last-horizon/backgrounds/4-new-horizons.webp",
+          "introUrl": null,
+          "loopUrl": null
+        }
+      ],
+      "files": {
+        "colorsToml": "mode = \"dark\"\n\naccent = \"#b59790\"\nselection = \"#584e51\"\nmuted = \"#584e51\"\n\nbackground = \"#0c0b0c\"\ndark_background = \"#090809\"\ndarker_background = \"#060606\"\nlighter_background = \"#0c0b0c\"\n\nforeground = \"#FAFCFB\"\ndark_foreground = \"#584e51\"\nlight_foreground = \"#cfd3cd\"\nbright_foreground = \"#e2dddc\"\n\nhyprland_active_border = \"rgba(8a8588ee) rgba(e2dddcee)\"\nhyprland_inactive_border = \"rgba(584e51aa)\"\nactive_border_color = \"#d6d3de\"\nactive_tab_background = \"#a5a0b6\"\n\nred = \"#c38b7b\"\nyellow = \"#6B5E73\"\ngreen = \"#87a9b0\"\ncyan = \"#a5a0b6\"\nblue = \"#b59790\"\nmagenta = \"#c4d8e2\"\n\nbright_red = \"#c38b7b\"\nbright_yellow = \"#6B5E73\"\nbright_green = \"#87a9b0\"\nbright_cyan = \"#a5a0b6\"\nbright_blue = \"#b59790\"\nbright_magenta = \"#c4d8e2\"\n",
+        "alacrittyToml": "",
+        "shellToml": "",
+        "hyprlandLua": "local active_border_color = { colors = { \"rgba(8a8588ee)\", \"rgba(e2dddcee)\" }, angle = 45 }\nlocal inactive_border_color = \"rgba(584e51aa)\"\n\nhl.config({\n  general = {\n    col = {\n      active_border = active_border_color,\n      inactive_border = inactive_border_color,\n    },\n  },\n  group = {\n    col = {\n      border_active = active_border_color,\n      border_inactive = inactive_border_color,\n    },\n  },\n})\n",
+        "btopTheme": "# Main background\ntheme[main_bg]=\"#0c0b0c\"\n\n# Main text color\ntheme[main_fg]=\"#e2dddc\"\n\n# Title color for boxes\ntheme[title]=\"#b59790\"\n\n# Highlight color for keyboard shortcuts\ntheme[hi_fg]=\"#c4d8e2\"\n\n# Background color of selected item in processes box\ntheme[selected_bg]=\"#e2dddc\"\n\n# Foreground color of selected item in processes box\ntheme[selected_fg]=\"#0c0b0c\"\n\n# Color of inactive/disabled text\ntheme[inactive_fg]=\"#584e51\"\n\n# Color of text appearing on top of graphs\ntheme[graph_text]=\"#e2dddc\"\n\n# Background color of the percentage meters\ntheme[meter_bg]=\"#1e1d1e\"\n\n# Misc colors for processes box\ntheme[proc_misc]=\"#e2dddc\"\n\n# CPU, Memory, Network, Proc box outline colors\ntheme[cpu_box]=\"#584e51\"\ntheme[mem_box]=\"#584e51\"\ntheme[net_box]=\"#584e51\"\ntheme[proc_box]=\"#584e51\"\n\n# Box divider line and small boxes line color\ntheme[div_line]=\"#6B5E73\"\n\n# Temperature graph color (Green -> Yellow -> Red)\ntheme[temp_start]=\"#87a9b0\"\ntheme[temp_mid]=\"#6B5E73\"\ntheme[temp_end]=\"#c38b7b\"\n\n# CPU graph colors (Blue -> Cyan -> Magenta)\ntheme[cpu_start]=\"#b59790\"\ntheme[cpu_mid]=\"#a5a0b6\"\ntheme[cpu_end]=\"#c4d8e2\"\n\n# Mem/Disk free meter (Reversed \"Available\" colors: Cyan -> Blue -> Purple)\ntheme[free_start]=\"#c4d8e2\"\ntheme[free_mid]=\"#b59790\"\ntheme[free_end]=\"#6B5E73\"\n\n# Mem/Disk cached meter\ntheme[cached_start]=\"#b59790\"\ntheme[cached_mid]=\"#c4d8e2\"\ntheme[cached_end]=\"#e2dddc\"\n\n# Mem/Disk available meter (Purple -> Blue -> Cyan)\ntheme[available_start]=\"#6B5E73\"\ntheme[available_mid]=\"#b59790\"\ntheme[available_end]=\"#a5a0b6\"\n\n# Mem/Disk used meter\ntheme[used_start]=\"#c38b7b\"\ntheme[used_mid]=\"#6B5E73\"\ntheme[used_end]=\"#584e51\"\n\n# Download graph colors\ntheme[download_start]=\"#87a9b0\"\ntheme[download_mid]=\"#a5a0b6\"\ntheme[download_end]=\"#cfd3cd\"\n\n# Upload graph colors\ntheme[upload_start]=\"#b59790\"\ntheme[upload_mid]=\"#c4d8e2\"\ntheme[upload_end]=\"#e2dddc\"\n\n# Process box color gradient\ntheme[process_start]=\"#c4d8e2\"\ntheme[process_mid]=\"#a5a0b6\"\ntheme[process_end]=\"#c38b7b\"\n\n# Graph gradient colors\ntheme[gradient_color_0]=\"#0c0b0c\"\ntheme[gradient_color_1]=\"#584e51\"\ntheme[gradient_color_2]=\"#6B5E73\"\ntheme[gradient_color_3]=\"#c38b7b\"\ntheme[gradient_color_4]=\"#87a9b0\"\ntheme[gradient_color_5]=\"#b59790\"\ntheme[gradient_color_6]=\"#a5a0b6\"\ntheme[gradient_color_7]=\"#FAFCFB\"\n",
+        "chromiumTheme": "12,11,12\n"
+      }
+    },
+    {
+      "id": "builtin:lumon",
+      "slug": "lumon",
+      "name": "Lumon",
+      "source": "builtin",
+      "author": "Omarchy",
+      "installCmd": "omarchy theme set \"Lumon\"",
+      "repoUrl": "https://github.com/basecamp/omarchy/tree/master/themes/lumon",
+      "previewUrl": "./media/builtin/lumon/preview.webp",
+      "modeHint": "dark",
+      "swatches": [
+        "#16242d",
+        "#d6e2ee",
+        "#8bc9eb",
+        "#4d86b0",
+        "#5e95bc",
+        "#6fa4c9"
+      ],
+      "hasIntro": true,
+      "hasLoop": true,
+      "backgrounds": [
+        {
+          "id": "01-united-in-severance.webp",
+          "label": "United In Severance",
+          "stillUrl": "./media/builtin/lumon/backgrounds/01-united-in-severance.webp",
+          "introUrl": "./media/builtin/lumon/backgrounds/intros/01-united-in-severance.mp4",
+          "loopUrl": "./media/builtin/lumon/backgrounds/loops/01-united-in-severance.mp4"
+        },
+        {
+          "id": "02-opinions-equally.webp",
+          "label": "Opinions Equally",
+          "stillUrl": "./media/builtin/lumon/backgrounds/02-opinions-equally.webp",
+          "introUrl": "./media/builtin/lumon/backgrounds/intros/02-opinions-equally.mp4",
+          "loopUrl": null
+        },
+        {
+          "id": "omarchy.webp",
+          "label": "Omarchy",
+          "stillUrl": "./media/builtin/lumon/backgrounds/omarchy.webp",
+          "introUrl": null,
+          "loopUrl": null
+        }
+      ],
+      "files": {
+        "colorsToml": "mode = \"dark\"\n\naccent = \"#8bc9eb\"\nselection = \"#243d56\"\nmuted = \"#304860\"\n\nbackground = \"#16242d\"\ndark_background = \"#101b21\"\ndarker_background = \"#0b1216\"\nlighter_background = \"#1b2d40\"\n\nforeground = \"#d6e2ee\"\ndark_foreground = \"#4d86b0\"\nlight_foreground = \"#d6e2ee\"\nbright_foreground = \"#f2fcff\"\n\nactive_border_color = \"#f2fcff\"\nactive_tab_background = \"#6fb8e3\"\n\nred = \"#4d86b0\"\nyellow = \"#6fa4c9\"\norange = \"#8bc9eb\"\ngreen = \"#5e95bc\"\ncyan = \"#b4e4f6\"\nblue = \"#6fb8e3\"\nmagenta = \"#8bc9eb\"\nbrown = \"#456475\"\n\nbright_red = \"#73a6cb\"\nbright_yellow = \"#9dcae5\"\nbright_green = \"#86b7d8\"\nbright_cyan = \"#d1eef8\"\nbright_blue = \"#f2fcff\"\nbright_magenta = \"#b1d8ee\"\n",
+        "alacrittyToml": "",
+        "shellToml": "",
+        "hyprlandLua": "local active_border_color = \"rgb(f2fcff)\"\nlocal active_shadow_color = \"rgb(6fb8e3)\"\nlocal inactive_border_color = \"rgba(30486099)\"\nlocal inactive_shadow_color = \"rgba(30486077)\"\n\nhl.config({\n  general = {\n    col = {\n      active_border = active_border_color,\n      inactive_border = inactive_border_color,\n    }\n  },\n\n  group = {\n    col = {\n      border_active = active_border_color,\n      border_inactive = inactive_border_color,\n    },\n  },\n\n  decoration = {\n    shadow = {\n      enabled = true,\n      range = 6,\n      render_power = 4,\n      color = active_shadow_color,\n      color_inactive = inactive_shadow_color,\n    },\n  },\n})\n",
+        "btopTheme": "# Main background, empty for terminal default, need to be empty if you want transparent background\ntheme[main_bg]=\"\"\ntheme_background=false\n\n# Main text color\ntheme[main_fg]=\"#c7d2de\"\n\n# Title color for boxes\ntheme[title]=\"#9fcfe9\"\n\n# Highlight color for keyboard shortcuts\ntheme[hi_fg]=\"#b5deef\"\n\n# Background color of selected item in processes box\ntheme[selected_bg]=\"#355066\"\n\n# Foreground color of selected item in processes box\ntheme[selected_fg]=\"#c7d2de\"\n\n# Color of inactive/disabled text\ntheme[inactive_fg]=\"#355066\"\n\n# Misc colors for processes box including mini cpu graphs, details memory graph and details status text\ntheme[proc_misc]=\"#9fcfe9\"\n\n# Box outline and divider line color\ntheme[cpu_box]=\"#79abd2\"\ntheme[mem_box]=\"#79abd2\"\ntheme[net_box]=\"#79abd2\"\ntheme[proc_box]=\"#79abd2\"\ntheme[div_line]=\"#355066\"\n\n# Gradient for all meters and graphs\ntheme[temp_start]=\"#b5deef\"\ntheme[temp_mid]=\"#92c7e7\"\ntheme[temp_end]=\"#79abd2\"\n\ntheme[cpu_start]=\"#b5deef\"\ntheme[cpu_mid]=\"#92c7e7\"\ntheme[cpu_end]=\"#79abd2\"\n\ntheme[free_start]=\"#92c7e7\"\ntheme[free_mid]=\"#86b6da\"\ntheme[free_end]=\"#86b6da\"\n\ntheme[cached_start]=\"#86b6da\"\ntheme[cached_mid]=\"#86b6da\"\ntheme[cached_end]=\"#86b6da\"\n\ntheme[available_start]=\"#b5deef\"\ntheme[available_mid]=\"#b5deef\"\ntheme[available_end]=\"#b5deef\"\n\ntheme[used_start]=\"#79abd2\"\ntheme[used_mid]=\"#79abd2\"\ntheme[used_end]=\"#79abd2\"\n\ntheme[download_start]=\"#86b6da\"\ntheme[download_mid]=\"#b5deef\"\ntheme[download_end]=\"#92c7e7\"\n\ntheme[upload_start]=\"#86b6da\"\ntheme[upload_mid]=\"#b5deef\"\ntheme[upload_end]=\"#92c7e7\"\n",
+        "chromiumTheme": "14,31,41\n"
+      }
+    },
+    {
+      "id": "builtin:lupine",
+      "slug": "lupine",
+      "name": "Lupine",
+      "source": "builtin",
+      "author": "Omarchy",
+      "installCmd": "omarchy theme set \"Lupine\"",
+      "repoUrl": "https://github.com/basecamp/omarchy/tree/master/themes/lupine",
+      "previewUrl": "./media/builtin/lupine/preview.webp",
+      "modeHint": "light",
+      "swatches": [
+        "#fafafa",
+        "#212121",
+        "#3264eb",
+        "#c900c4",
+        "#4a2fd0",
+        "#026fde"
+      ],
+      "hasIntro": true,
+      "hasLoop": true,
+      "backgrounds": [
+        {
+          "id": "01-cherry-blossom-bokeh.webp",
+          "label": "Cherry Blossom Bokeh",
+          "stillUrl": "./media/builtin/lupine/backgrounds/01-cherry-blossom-bokeh.webp",
+          "introUrl": "./media/builtin/lupine/backgrounds/intros/01-cherry-blossom-bokeh.mp4",
+          "loopUrl": "./media/builtin/lupine/backgrounds/loops/01-cherry-blossom-bokeh.mp4"
+        },
+        {
+          "id": "02-cherry-blossom-white.webp",
+          "label": "Cherry Blossom White",
+          "stillUrl": "./media/builtin/lupine/backgrounds/02-cherry-blossom-white.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "03-pastel-clouds.webp",
+          "label": "Pastel Clouds",
+          "stillUrl": "./media/builtin/lupine/backgrounds/03-pastel-clouds.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "04-elegant-blue-wave.webp",
+          "label": "Elegant Blue Wave",
+          "stillUrl": "./media/builtin/lupine/backgrounds/04-elegant-blue-wave.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "05-abstract-wave.webp",
+          "label": "Abstract Wave",
+          "stillUrl": "./media/builtin/lupine/backgrounds/05-abstract-wave.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "06-omarchy.webp",
+          "label": "Omarchy",
+          "stillUrl": "./media/builtin/lupine/backgrounds/06-omarchy.webp",
+          "introUrl": null,
+          "loopUrl": null
+        }
+      ],
+      "files": {
+        "colorsToml": "mode = \"light\"\n\naccent = \"#3264eb\"\nselection = \"#d0d0d0\"\nmuted = \"#9e9e9e\"\n\nbackground = \"#fafafa\"\ndark_background = \"#ececec\"\ndarker_background = \"#dedede\"\nlighter_background = \"#f5f5f5\"\n\nforeground = \"#212121\"\ndark_foreground = \"#757575\"\nlight_foreground = \"#424242\"\nbright_foreground = \"#000000\"\n\nred = \"#c900c4\"\nyellow = \"#026fde\"\norange = \"#026fde\"\ngreen = \"#4a2fd0\"\ncyan = \"#0c67de\"\nblue = \"#3264eb\"\nmagenta = \"#8a4ad7\"\nbrown = \"#013a6f\"\n\nbright_red = \"#f930fb\"\nbright_yellow = \"#358fff\"\nbright_green = \"#9f85e0\"\nbright_cyan = \"#3986ff\"\nbright_blue = \"#5482ff\"\nbright_magenta = \"#b363ff\"\n",
+        "alacrittyToml": "",
+        "shellToml": "",
+        "hyprlandLua": "",
+        "btopTheme": "",
+        "chromiumTheme": ""
+      }
+    },
+    {
+      "id": "builtin:matte-black",
+      "slug": "matte-black",
+      "name": "Matte Black",
+      "source": "builtin",
+      "author": "Omarchy",
+      "installCmd": "omarchy theme set \"Matte Black\"",
+      "repoUrl": "https://github.com/basecamp/omarchy/tree/master/themes/matte-black",
+      "previewUrl": "./media/builtin/matte-black/preview.webp",
+      "modeHint": "dark",
+      "swatches": [
+        "#121212",
+        "#bebebe",
+        "#e68e0d",
+        "#d35f5f",
+        "#ffc107",
+        "#b91c1c"
+      ],
+      "hasIntro": true,
+      "hasLoop": false,
+      "backgrounds": [
+        {
+          "id": "0-ship-at-sea.webp",
+          "label": "Ship At Sea",
+          "stillUrl": "./media/builtin/matte-black/backgrounds/0-ship-at-sea.webp",
+          "introUrl": "./media/builtin/matte-black/backgrounds/intros/0-ship-at-sea.mp4",
+          "loopUrl": null
+        },
+        {
+          "id": "1-dark-waters.webp",
+          "label": "Dark Waters",
+          "stillUrl": "./media/builtin/matte-black/backgrounds/1-dark-waters.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "2-dot-hands.webp",
+          "label": "Dot Hands",
+          "stillUrl": "./media/builtin/matte-black/backgrounds/2-dot-hands.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "omarchy.webp",
+          "label": "Omarchy",
+          "stillUrl": "./media/builtin/matte-black/backgrounds/omarchy.webp",
+          "introUrl": null,
+          "loopUrl": null
+        }
+      ],
+      "files": {
+        "colorsToml": "mode = \"dark\"\n\naccent = \"#e68e0d\"\nselection = \"#2a2a2a\"\nmuted = \"#333333\"\n\nbackground = \"#121212\"\ndark_background = \"#0d0d0d\"\ndarker_background = \"#090909\"\nlighter_background = \"#1e1e1e\"\n\nforeground = \"#bebebe\"\ndark_foreground = \"#555555\"\nlight_foreground = \"#8a8a8d\"\nbright_foreground = \"#bebebe\"\n\nred = \"#D35F5F\"\nyellow = \"#b91c1c\"\norange = \"#c63d3d\"\ngreen = \"#FFC107\"\ncyan = \"#bebebe\"\nblue = \"#e68e0d\"\nmagenta = \"#D35F5F\"\nbrown = \"#631e1e\"\n\nbright_red = \"#B91C1C\"\nbright_yellow = \"#b90a0a\"\nbright_green = \"#FFC107\"\nbright_cyan = \"#eaeaea\"\nbright_blue = \"#f59e0b\"\nbright_magenta = \"#B91C1C\"\n",
+        "alacrittyToml": "",
+        "shellToml": "",
+        "hyprlandLua": "",
+        "btopTheme": "",
+        "chromiumTheme": ""
+      }
+    },
+    {
+      "id": "builtin:miasma",
+      "slug": "miasma",
+      "name": "Miasma",
+      "source": "builtin",
+      "author": "Omarchy",
+      "installCmd": "omarchy theme set \"Miasma\"",
+      "repoUrl": "https://github.com/basecamp/omarchy/tree/master/themes/miasma",
+      "previewUrl": "./media/builtin/miasma/preview.webp",
+      "modeHint": "dark",
+      "swatches": [
+        "#222222",
+        "#c2c2b0",
+        "#78824b",
+        "#685742",
+        "#5f875f",
+        "#b36d43"
+      ],
+      "hasIntro": true,
+      "hasLoop": false,
+      "backgrounds": [
+        {
+          "id": "01-nature-of-fear.webp",
+          "label": "Nature Of Fear",
+          "stillUrl": "./media/builtin/miasma/backgrounds/01-nature-of-fear.webp",
+          "introUrl": "./media/builtin/miasma/backgrounds/intros/01-nature-of-fear.mp4",
+          "loopUrl": null
+        },
+        {
+          "id": "02-crowned.webp",
+          "label": "Crowned",
+          "stillUrl": "./media/builtin/miasma/backgrounds/02-crowned.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "omarchy.webp",
+          "label": "Omarchy",
+          "stillUrl": "./media/builtin/miasma/backgrounds/omarchy.webp",
+          "introUrl": null,
+          "loopUrl": null
+        }
+      ],
+      "files": {
+        "colorsToml": "mode = \"dark\"\n\naccent = \"#78824b\"\nselection = \"#383838\"\nmuted = \"#666666\"\n\nbackground = \"#222222\"\ndark_background = \"#191919\"\ndarker_background = \"#121212\"\nlighter_background = \"#2c2c2c\"\n\nforeground = \"#c2c2b0\"\ndark_foreground = \"#555555\"\nlight_foreground = \"#8a8a7e\"\nbright_foreground = \"#c2c2b0\"\n\nred = \"#685742\"\nyellow = \"#b36d43\"\norange = \"#8d6242\"\ngreen = \"#5f875f\"\ncyan = \"#c9a554\"\nblue = \"#78824b\"\nmagenta = \"#bb7744\"\nbrown = \"#463121\"\n\nbright_red = \"#685742\"\nbright_yellow = \"#b36d43\"\nbright_green = \"#5f875f\"\nbright_cyan = \"#c9a554\"\nbright_blue = \"#78824b\"\nbright_magenta = \"#bb7744\"\n",
+        "alacrittyToml": "",
+        "shellToml": "",
+        "hyprlandLua": "",
+        "btopTheme": "",
+        "chromiumTheme": ""
+      }
+    },
+    {
+      "id": "builtin:nord",
+      "slug": "nord",
+      "name": "Nord",
+      "source": "builtin",
+      "author": "Omarchy",
+      "installCmd": "omarchy theme set \"Nord\"",
+      "repoUrl": "https://github.com/basecamp/omarchy/tree/master/themes/nord",
+      "previewUrl": "./media/builtin/nord/preview.webp",
+      "modeHint": "dark",
+      "swatches": [
+        "#2e3440",
+        "#d8dee9",
+        "#81a1c1",
+        "#bf616a",
+        "#a3be8c",
+        "#ebcb8b"
+      ],
+      "hasIntro": true,
+      "hasLoop": false,
+      "backgrounds": [
+        {
+          "id": "0-city-view.webp",
+          "label": "City View",
+          "stillUrl": "./media/builtin/nord/backgrounds/0-city-view.webp",
+          "introUrl": "./media/builtin/nord/backgrounds/intros/0-city-view.mp4",
+          "loopUrl": null
+        },
+        {
+          "id": "1-black-moon.webp",
+          "label": "Black Moon",
+          "stillUrl": "./media/builtin/nord/backgrounds/1-black-moon.webp",
+          "introUrl": "./media/builtin/nord/backgrounds/intros/1-black-moon.mp4",
+          "loopUrl": null
+        },
+        {
+          "id": "2-night-hawks.webp",
+          "label": "Night Hawks",
+          "stillUrl": "./media/builtin/nord/backgrounds/2-night-hawks.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "omarchy.webp",
+          "label": "Omarchy",
+          "stillUrl": "./media/builtin/nord/backgrounds/omarchy.webp",
+          "introUrl": null,
+          "loopUrl": null
+        }
+      ],
+      "files": {
+        "colorsToml": "mode = \"dark\"\n\naccent = \"#81a1c1\"\nselection = \"#434c5e\"\nmuted = \"#4c566a\"\n\nbackground = \"#2e3440\"\ndark_background = \"#222730\"\ndarker_background = \"#191c23\"\nlighter_background = \"#3b4252\"\n\nforeground = \"#d8dee9\"\ndark_foreground = \"#667080\"\nlight_foreground = \"#adb5c4\"\nbright_foreground = \"#d8dee9\"\n\nred = \"#bf616a\"\nyellow = \"#ebcb8b\"\norange = \"#d5967a\"\ngreen = \"#a3be8c\"\ncyan = \"#88c0d0\"\nblue = \"#81a1c1\"\nmagenta = \"#b48ead\"\nbrown = \"#6a4b3d\"\n\nbright_red = \"#bf616a\"\nbright_yellow = \"#ebcb8b\"\nbright_green = \"#a3be8c\"\nbright_cyan = \"#8fbcbb\"\nbright_blue = \"#81a1c1\"\nbright_magenta = \"#b48ead\"\n",
+        "alacrittyToml": "",
+        "shellToml": "",
+        "hyprlandLua": "",
+        "btopTheme": "",
+        "chromiumTheme": ""
+      }
+    },
+    {
+      "id": "builtin:retro-82",
+      "slug": "retro-82",
+      "name": "Retro 82",
+      "source": "builtin",
+      "author": "Omarchy",
+      "installCmd": "omarchy theme set \"Retro 82\"",
+      "repoUrl": "https://github.com/basecamp/omarchy/tree/master/themes/retro-82",
+      "previewUrl": "./media/builtin/retro-82/preview.webp",
+      "modeHint": "dark",
+      "swatches": [
+        "#05182e",
+        "#f6dcac",
+        "#faa968",
+        "#f85525",
+        "#028391",
+        "#e97b3c"
+      ],
+      "hasIntro": true,
+      "hasLoop": false,
+      "backgrounds": [
+        {
+          "id": "1-in-the-groove.webp",
+          "label": "In The Groove",
+          "stillUrl": "./media/builtin/retro-82/backgrounds/1-in-the-groove.webp",
+          "introUrl": "./media/builtin/retro-82/backgrounds/intros/1-in-the-groove.mp4",
+          "loopUrl": null
+        },
+        {
+          "id": "2-dusk-guardian.webp",
+          "label": "Dusk Guardian",
+          "stillUrl": "./media/builtin/retro-82/backgrounds/2-dusk-guardian.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "3-glassy-lines.webp",
+          "label": "Glassy Lines",
+          "stillUrl": "./media/builtin/retro-82/backgrounds/3-glassy-lines.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "4-gateway.webp",
+          "label": "Gateway",
+          "stillUrl": "./media/builtin/retro-82/backgrounds/4-gateway.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "5-zen-boat.webp",
+          "label": "Zen Boat",
+          "stillUrl": "./media/builtin/retro-82/backgrounds/5-zen-boat.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "6-abstract-pyramids.webp",
+          "label": "Abstract Pyramids",
+          "stillUrl": "./media/builtin/retro-82/backgrounds/6-abstract-pyramids.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "7-the-journey.webp",
+          "label": "The Journey",
+          "stillUrl": "./media/builtin/retro-82/backgrounds/7-the-journey.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "8-glitter-glass.webp",
+          "label": "Glitter Glass",
+          "stillUrl": "./media/builtin/retro-82/backgrounds/8-glitter-glass.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "omarchy.webp",
+          "label": "Omarchy",
+          "stillUrl": "./media/builtin/retro-82/backgrounds/omarchy.webp",
+          "introUrl": null,
+          "loopUrl": null
+        }
+      ],
+      "files": {
+        "colorsToml": "mode = \"dark\"\n\naccent = \"#faa968\"\nselection = \"#134e5a\"\nmuted = \"#2a6b78\"\n\nbackground = \"#05182e\"\ndark_background = \"#031222\"\ndarker_background = \"#020c17\"\nlighter_background = \"#0a2540\"\n\nforeground = \"#f6dcac\"\ndark_foreground = \"#3f8f8a\"\nlight_foreground = \"#a7c9c6\"\nbright_foreground = \"#f6dcac\"\n\nred = \"#f85525\"\nyellow = \"#e97b3c\"\norange = \"#faa968\"\ngreen = \"#028391\"\ncyan = \"#8cbfb8\"\nblue = \"#3f8f8a\"\nmagenta = \"#3f8f8a\"\nbrown = \"#743d1e\"\n\nbright_red = \"#f85525\"\nbright_yellow = \"#e97b3c\"\nbright_green = \"#028391\"\nbright_cyan = \"#8cbfb8\"\nbright_blue = \"#faa968\"\nbright_magenta = \"#3f8f8a\"\n",
+        "alacrittyToml": "",
+        "shellToml": "",
+        "hyprlandLua": "local active_border_color = \"rgb(faa968)\"\n\nhl.config({\n  general = {\n    col = {\n      active_border = active_border_color,\n    },\n  },\n\n  group = {\n    col = {\n      border_active = active_border_color,\n    },\n  },\n})\n",
+        "btopTheme": "# Main background, empty for terminal default, need to be empty if you want transparent background\ntheme[main_bg]=\"\"\n\n# Main text color\ntheme[main_fg]=\"#f6dcac\"\n\n# Title color for boxes\ntheme[title]=\"#3f8f8a\"\n\n# Highlight color for keyboard shortcuts\ntheme[hi_fg]=\"#8cbfb8\"\n\n# Background color of selected item in processes box\ntheme[selected_bg]=\"#134e5a\"\n\n# Foreground color of selected item in processes box\ntheme[selected_fg]=\"#f6dcac\"\n\n# Color of inactive/disabled text\ntheme[inactive_fg]=\"#134e5a\"\n\n# Misc colors for processes box including mini cpu graphs, details memory graph and details status text\ntheme[proc_misc]=\"#3f8f8a\"\n\n# Box outline and divider line color\ntheme[cpu_box]=\"#e97b3c\"\ntheme[mem_box]=\"#e97b3c\"\ntheme[net_box]=\"#e97b3c\"\ntheme[proc_box]=\"#e97b3c\"\ntheme[div_line]=\"#134e5a\"\n\n# Gradient for all meters and graphs\ntheme[temp_start]=\"#a7c9c6\"\ntheme[temp_mid]=\"#8cbfb8\"\ntheme[temp_end]=\"#028391\"\n\ntheme[cpu_start]=\"#a7c9c6\"\ntheme[cpu_mid]=\"#e97b3c\"\ntheme[cpu_end]=\"#f85525\"\n\ntheme[free_start]=\"#faa968\"\ntheme[free_mid]=\"#e97b3c\"\ntheme[free_end]=\"#f85525\"\n\ntheme[cached_start]=\"#faa968\"\ntheme[cached_mid]=\"#e97b3c\"\ntheme[cached_end]=\"#f85525\"\n\ntheme[available_start]=\"#faa968\"\ntheme[available_mid]=\"#e97b3c\"\ntheme[available_end]=\"#f85525\"\n\ntheme[used_start]=\"#faa968\"\ntheme[used_mid]=\"#e97b3c\"\ntheme[used_end]=\"#f85525\"\n\ntheme[download_start]=\"#faa968\"\ntheme[download_mid]=\"#e97b3c\"\ntheme[download_end]=\"#f85525\"\n\ntheme[upload_start]=\"#faa968\"\ntheme[upload_mid]=\"#e97b3c\"\ntheme[upload_end]=\"#f85525\"\n",
+        "chromiumTheme": "0,23,46\n"
+      }
+    },
+    {
+      "id": "builtin:ristretto",
+      "slug": "ristretto",
+      "name": "Ristretto",
+      "source": "builtin",
+      "author": "Omarchy",
+      "installCmd": "omarchy theme set \"Ristretto\"",
+      "repoUrl": "https://github.com/basecamp/omarchy/tree/master/themes/ristretto",
+      "previewUrl": "./media/builtin/ristretto/preview.webp",
+      "modeHint": "dark",
+      "swatches": [
+        "#2c2525",
+        "#e6d9db",
+        "#f38d70",
+        "#fd6883",
+        "#adda78",
+        "#f9cc6c"
+      ],
+      "hasIntro": true,
+      "hasLoop": true,
+      "backgrounds": [
+        {
+          "id": "0-launch.webp",
+          "label": "Launch",
+          "stillUrl": "./media/builtin/ristretto/backgrounds/0-launch.webp",
+          "introUrl": "./media/builtin/ristretto/backgrounds/intros/0-launch.mp4",
+          "loopUrl": "./media/builtin/ristretto/backgrounds/loops/0-launch.mp4"
+        },
+        {
+          "id": "1-color-curves.webp",
+          "label": "Color Curves",
+          "stillUrl": "./media/builtin/ristretto/backgrounds/1-color-curves.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "2-coffee-beans.webp",
+          "label": "Coffee Beans",
+          "stillUrl": "./media/builtin/ristretto/backgrounds/2-coffee-beans.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "3-industrial-moon.webp",
+          "label": "Industrial Moon",
+          "stillUrl": "./media/builtin/ristretto/backgrounds/3-industrial-moon.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "omarchy.webp",
+          "label": "Omarchy",
+          "stillUrl": "./media/builtin/ristretto/backgrounds/omarchy.webp",
+          "introUrl": null,
+          "loopUrl": null
+        }
+      ],
+      "files": {
+        "colorsToml": "mode = \"dark\"\n\naccent = \"#f38d70\"\nselection = \"#403e41\"\nmuted = \"#72696a\"\n\nbackground = \"#2c2525\"\ndark_background = \"#211b1b\"\ndarker_background = \"#181414\"\nlighter_background = \"#3d2f2a\"\n\nforeground = \"#e6d9db\"\ndark_foreground = \"#72696a\"\nlight_foreground = \"#c3b7b8\"\nbright_foreground = \"#e6d9db\"\n\nred = \"#fd6883\"\nyellow = \"#f9cc6c\"\norange = \"#fb9a77\"\ngreen = \"#adda78\"\ncyan = \"#85dacc\"\nblue = \"#f38d70\"\nmagenta = \"#a8a9eb\"\nbrown = \"#7d4d3b\"\n\nbright_red = \"#ff8297\"\nbright_yellow = \"#fcd675\"\nbright_green = \"#c8e292\"\nbright_cyan = \"#9bf1e1\"\nbright_blue = \"#f8a788\"\nbright_magenta = \"#bebffd\"\n",
+        "alacrittyToml": "",
+        "shellToml": "",
+        "hyprlandLua": "",
+        "btopTheme": "",
+        "chromiumTheme": ""
+      }
+    },
+    {
+      "id": "builtin:rose-pine",
+      "slug": "rose-pine",
+      "name": "Rose Pine",
+      "source": "builtin",
+      "author": "Omarchy",
+      "installCmd": "omarchy theme set \"Rose Pine\"",
+      "repoUrl": "https://github.com/basecamp/omarchy/tree/master/themes/rose-pine",
+      "previewUrl": "./media/builtin/rose-pine/preview.webp",
+      "modeHint": "light",
+      "swatches": [
+        "#faf4ed",
+        "#575279",
+        "#56949f",
+        "#b4637a",
+        "#286983",
+        "#ea9d34"
+      ],
+      "hasIntro": true,
+      "hasLoop": true,
+      "backgrounds": [
+        {
+          "id": "1-funky-shapes.webp",
+          "label": "Funky Shapes",
+          "stillUrl": "./media/builtin/rose-pine/backgrounds/1-funky-shapes.webp",
+          "introUrl": "./media/builtin/rose-pine/backgrounds/intros/1-funky-shapes.mp4",
+          "loopUrl": "./media/builtin/rose-pine/backgrounds/loops/1-funky-shapes.mp4"
+        },
+        {
+          "id": "2-dot-map.webp",
+          "label": "Dot Map",
+          "stillUrl": "./media/builtin/rose-pine/backgrounds/2-dot-map.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "3-omarchy-plants.webp",
+          "label": "Omarchy Plants",
+          "stillUrl": "./media/builtin/rose-pine/backgrounds/3-omarchy-plants.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "omarchy.webp",
+          "label": "Omarchy",
+          "stillUrl": "./media/builtin/rose-pine/backgrounds/omarchy.webp",
+          "introUrl": null,
+          "loopUrl": null
+        }
+      ],
+      "files": {
+        "colorsToml": "mode = \"light\"\n\naccent = \"#56949f\"\nselection = \"#dfdad9\"\nmuted = \"#cecacd\"\n\nbackground = \"#faf4ed\"\ndark_background = \"#ede7e1\"\ndarker_background = \"#e1dbd5\"\nlighter_background = \"#f2e9e1\"\n\nforeground = \"#575279\"\ndark_foreground = \"#9893a5\"\nlight_foreground = \"#6e6a86\"\nbright_foreground = \"#575279\"\n\nred = \"#b4637a\"\nyellow = \"#ea9d34\"\norange = \"#cf8057\"\ngreen = \"#286983\"\ncyan = \"#d7827e\"\nblue = \"#56949f\"\nmagenta = \"#907aa9\"\nbrown = \"#67402b\"\n\nbright_red = \"#b4637a\"\nbright_yellow = \"#ea9d34\"\nbright_green = \"#286983\"\nbright_cyan = \"#d7827e\"\nbright_blue = \"#56949f\"\nbright_magenta = \"#907aa9\"\n",
+        "alacrittyToml": "",
+        "shellToml": "",
+        "hyprlandLua": "",
+        "btopTheme": "",
+        "chromiumTheme": "210,196,219\n"
+      }
+    },
+    {
+      "id": "builtin:solitude",
+      "slug": "solitude",
+      "name": "Solitude",
+      "source": "builtin",
+      "author": "Omarchy",
+      "installCmd": "omarchy theme set \"Solitude\"",
+      "repoUrl": "https://github.com/basecamp/omarchy/tree/master/themes/solitude",
+      "previewUrl": "./media/builtin/solitude/preview.webp",
+      "modeHint": "dark",
+      "swatches": [
+        "#101315",
+        "#cacccc",
+        "#798186",
+        "#565d60",
+        "#9fa5a9",
+        "#d9dbdc"
+      ],
+      "hasIntro": true,
+      "hasLoop": false,
+      "backgrounds": [
+        {
+          "id": "1-on-pole.webp",
+          "label": "On Pole",
+          "stillUrl": "./media/builtin/solitude/backgrounds/1-on-pole.webp",
+          "introUrl": "./media/builtin/solitude/backgrounds/intros/1-on-pole.mp4",
+          "loopUrl": null
+        },
+        {
+          "id": "2-wreakage.webp",
+          "label": "Wreakage",
+          "stillUrl": "./media/builtin/solitude/backgrounds/2-wreakage.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "3-climb.webp",
+          "label": "Climb",
+          "stillUrl": "./media/builtin/solitude/backgrounds/3-climb.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "4-ether.webp",
+          "label": "Ether",
+          "stillUrl": "./media/builtin/solitude/backgrounds/4-ether.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "5-eyed.webp",
+          "label": "Eyed",
+          "stillUrl": "./media/builtin/solitude/backgrounds/5-eyed.webp",
+          "introUrl": null,
+          "loopUrl": null
+        }
+      ],
+      "files": {
+        "colorsToml": "mode = \"dark\"\n\naccent = \"#798186\"\nselection = \"#343d41\"\nmuted = \"#4b4e55\"\n\nbackground = \"#101315\"\ndark_background = \"#0c0e10\"\ndarker_background = \"#080a0b\"\nlighter_background = \"#101315\"\n\nforeground = \"#cacccc\"\ndark_foreground = \"#4b4e55\"\nlight_foreground = \"#cbc2be\"\nbright_foreground = \"#a5aeb4\"\n\nhyprland_active_border = \"rgba(798186ee) rgba(caccccee)\"\nhyprland_inactive_border = \"rgb(1e1e1e)\"\nactive_border_color = \"#a8adb0\"\nactive_tab_background = \"#798186\"\n\nred = \"#565d60\"\nyellow = \"#d9dbdc\"\ngreen = \"#9fa5a9\"\ncyan = \"#707070\"\nblue = \"#798186\"\nmagenta = \"#aeaeae\"\n\nbright_red = \"#de6145\"\nbright_yellow = \"#c9c2b4\"\nbright_green = \"#343d41\"\nbright_cyan = \"#707070\"\nbright_blue = \"#5d6367\"\nbright_magenta = \"#9a9a9a\"\n",
+        "alacrittyToml": "",
+        "shellToml": "",
+        "hyprlandLua": "local active_border_color = { colors = { \"rgba(798186ee)\", \"rgba(caccccee)\" }, angle = 45 }\nlocal inactive_border_color = \"rgb(1e1e1e)\"\n\nhl.config({\n  general = {\n    col = {\n      active_border = active_border_color,\n      inactive_border = inactive_border_color,\n    },\n  },\n  group = {\n    col = {\n      border_active = active_border_color,\n      border_inactive = inactive_border_color,\n    },\n  },\n  decoration = {\n    rounding = 6,\n    rounding_power = 3,\n  },\n})\n",
+        "btopTheme": "# Main background, empty for terminal default, need to be empty if you want transparent background\ntheme[main_bg]=\"#101315\"\n\n# Main text color\ntheme[main_fg]=\"#cacccc\"\n\n# Title color for boxes\ntheme[title]=\"#cacccc\"\n\n# Highlight color for keyboard shortcuts\ntheme[hi_fg]=\"#565d60\"\n\n# Background color of selected item in processes box\ntheme[selected_bg]=\"#a3a6a7\"\n\n# Foreground color of selected item in processes box\ntheme[selected_fg]=\"#101315\"\n\n# Color of inactive/disabled text\ntheme[inactive_fg]=\"#565d60\"\n\n# Color of text appearing on top of graphs, i.e uptime and current network graph scaling\ntheme[graph_text]=\"#cbc2be\"\n\n# Background color of the percentage meters\ntheme[meter_bg]=\"#343d41\"\n\n# Misc colors for processes box including mini cpu graphs, details memory graph and details status text\ntheme[proc_misc]=\"#a3a6a7\"\n\n# CPU, Memory, Network, Proc box outline colors\ntheme[cpu_box]=\"#343d41\"\ntheme[mem_box]=\"#343d41\"\ntheme[net_box]=\"#343d41\"\ntheme[proc_box]=\"#343d41\"\n\n# Box divider line and small boxes line color\ntheme[div_line]=\"#343d41\"\n\n# Temperature graph color (Normal -> Warm -> Hot)\ntheme[temp_start]=\"#d9dbdc\"\ntheme[temp_mid]=\"#9fa5a9\"\ntheme[temp_end]=\"#de6145\"\n\n# CPU graph colors\ntheme[cpu_start]=\"#d9dbdc\"\ntheme[cpu_mid]=\"#9fa5a9\"\ntheme[cpu_end]=\"#de6145\"\n\n# Mem/Disk free meter\ntheme[free_start]=\"#d9dbdc\"\ntheme[free_mid]=\"#9fa5a9\"\ntheme[free_end]=\"#de6145\"\n\n# Mem/Disk cached meter\ntheme[cached_start]=\"#d9dbdc\"\ntheme[cached_mid]=\"#a5aeb4\"\ntheme[cached_end]=\"#798186\"\n\n# Mem/Disk available meter\ntheme[available_start]=\"#d9dbdc\"\ntheme[available_mid]=\"#a5aeb4\"\ntheme[available_end]=\"#798186\"\n\n# Mem/Disk used meter\ntheme[used_start]=\"#d9dbdc\"\ntheme[used_mid]=\"#9fa5a9\"\ntheme[used_end]=\"#de6145\"\n\n# Download graph colors\ntheme[download_start]=\"#d9dbdc\"\ntheme[download_mid]=\"#9fa5a9\"\ntheme[download_end]=\"#de6145\"\n\n# Upload graph colors\ntheme[upload_start]=\"#d9dbdc\"\ntheme[upload_mid]=\"#9fa5a9\"\ntheme[upload_end]=\"#de6145\"\n\n# Process box color gradient for threads, mem and cpu usage\ntheme[process_start]=\"#d9dbdc\"\ntheme[process_mid]=\"#9fa5a9\"\ntheme[process_end]=\"#de6145\"\n\n# Graph gradient colors\ntheme[gradient_color_0]=\"#101315\"\ntheme[gradient_color_1]=\"#343d41\"\ntheme[gradient_color_2]=\"#4b4e55\"\ntheme[gradient_color_3]=\"#798186\"\ntheme[gradient_color_4]=\"#9fa5a9\"\ntheme[gradient_color_5]=\"#a5aeb4\"\ntheme[gradient_color_6]=\"#d9dbdc\"\ntheme[gradient_color_7]=\"#de6145\"\n",
+        "chromiumTheme": ""
+      }
+    },
+    {
+      "id": "builtin:starship",
+      "slug": "starship",
+      "name": "Starship",
+      "source": "builtin",
+      "author": "Omarchy",
+      "installCmd": "omarchy theme set \"Starship\"",
+      "repoUrl": "https://github.com/basecamp/omarchy/tree/master/themes/starship",
+      "previewUrl": "./media/builtin/starship/preview.webp",
+      "modeHint": "dark",
+      "swatches": [
+        "#1c1c1e",
+        "#f5f5f7",
+        "#ff9f0a",
+        "#ff5f4a",
+        "#ff9f0a",
+        "#ffc27a"
+      ],
+      "hasIntro": true,
+      "hasLoop": false,
+      "backgrounds": [
+        {
+          "id": "1-starbase.webp",
+          "label": "Starbase",
+          "stillUrl": "./media/builtin/starship/backgrounds/1-starbase.webp",
+          "introUrl": "./media/builtin/starship/backgrounds/intros/1-starbase.mp4",
+          "loopUrl": null
+        },
+        {
+          "id": "2-flight14-dawn.webp",
+          "label": "Flight14 Dawn",
+          "stillUrl": "./media/builtin/starship/backgrounds/2-flight14-dawn.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "3-engine-cluster.webp",
+          "label": "Engine Cluster",
+          "stillUrl": "./media/builtin/starship/backgrounds/3-engine-cluster.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "4-morning-pad.webp",
+          "label": "Morning Pad",
+          "stillUrl": "./media/builtin/starship/backgrounds/4-morning-pad.webp",
+          "introUrl": null,
+          "loopUrl": null
+        }
+      ],
+      "files": {
+        "colorsToml": "mode = \"dark\"\n\naccent = \"#ff9f0a\"\nselection = \"#3a3a3c\"\nmuted = \"#8e8e93\"\n\nbackground = \"#1c1c1e\"\ndark_background = \"#161618\"\ndarker_background = \"#0e0e10\"\nlighter_background = \"#2c2c2e\"\n\nforeground = \"#f5f5f7\"\ndark_foreground = \"#98989d\"\nlight_foreground = \"#fbfbfd\"\nbright_foreground = \"#ffffff\"\n\nred = \"#ff5f4a\"\nyellow = \"#ffc27a\"\norange = \"#ff6a3d\"\ngreen = \"#ff9f0a\"\ncyan = \"#a6dcef\"\nblue = \"#8fb8de\"\nmagenta = \"#ff8fa3\"\nbrown = \"#b8a99a\"\n\nbright_red = \"#ff8373\"\nbright_yellow = \"#ffd8a8\"\nbright_green = \"#ffb340\"\nbright_cyan = \"#cdeefa\"\nbright_blue = \"#b5d0ea\"\nbright_magenta = \"#ffb3c1\"\n",
+        "alacrittyToml": "",
+        "shellToml": "",
+        "hyprlandLua": "",
+        "btopTheme": "",
+        "chromiumTheme": ""
+      }
+    },
+    {
+      "id": "builtin:tokyo-night",
+      "slug": "tokyo-night",
+      "name": "Tokyo Night",
+      "source": "builtin",
+      "author": "Omarchy",
+      "installCmd": "omarchy theme set \"Tokyo Night\"",
+      "repoUrl": "https://github.com/basecamp/omarchy/tree/master/themes/tokyo-night",
+      "previewUrl": "./media/builtin/tokyo-night/preview.webp",
+      "modeHint": "dark",
+      "swatches": [
+        "#1a1b26",
+        "#a9b1d6",
+        "#7aa2f7",
+        "#f7768e",
+        "#9ece6a",
+        "#e0af68"
+      ],
+      "hasIntro": true,
+      "hasLoop": false,
+      "backgrounds": [
+        {
+          "id": "0-liftoff.webp",
+          "label": "Liftoff",
+          "stillUrl": "./media/builtin/tokyo-night/backgrounds/0-liftoff.webp",
+          "introUrl": "./media/builtin/tokyo-night/backgrounds/intros/0-liftoff.mp4",
+          "loopUrl": null
+        },
+        {
+          "id": "1-winding-road.webp",
+          "label": "Winding Road",
+          "stillUrl": "./media/builtin/tokyo-night/backgrounds/1-winding-road.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "2-quattro.webp",
+          "label": "Quattro",
+          "stillUrl": "./media/builtin/tokyo-night/backgrounds/2-quattro.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "3-swirl-buck.webp",
+          "label": "Swirl Buck",
+          "stillUrl": "./media/builtin/tokyo-night/backgrounds/3-swirl-buck.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "4-sunset-lake.webp",
+          "label": "Sunset Lake",
+          "stillUrl": "./media/builtin/tokyo-night/backgrounds/4-sunset-lake.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "5-omakub.webp",
+          "label": "Omakub",
+          "stillUrl": "./media/builtin/tokyo-night/backgrounds/5-omakub.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "6-oma-cityscape.webp",
+          "label": "Oma Cityscape",
+          "stillUrl": "./media/builtin/tokyo-night/backgrounds/6-oma-cityscape.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "7-oma.webp",
+          "label": "Oma",
+          "stillUrl": "./media/builtin/tokyo-night/backgrounds/7-oma.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "omarchy.webp",
+          "label": "Omarchy",
+          "stillUrl": "./media/builtin/tokyo-night/backgrounds/omarchy.webp",
+          "introUrl": null,
+          "loopUrl": null
+        }
+      ],
+      "files": {
+        "colorsToml": "mode = \"dark\"\n\naccent = \"#7aa2f7\"\nselection = \"#292e42\"\nmuted = \"#414868\"\n\nsplash_accent = \"#a8cd76\"\nsplash_foreground = \"#c0caf5\"\n\nbackground = \"#1a1b26\"\ndark_background = \"#13141c\"\ndarker_background = \"#0e0e14\"\nlighter_background = \"#24283b\"\n\nforeground = \"#a9b1d6\"\ndark_foreground = \"#565f89\"\nlight_foreground = \"#b4bee6\"\nbright_foreground = \"#c0caf5\"\n\nred = \"#f7768e\"\nyellow = \"#e0af68\"\norange = \"#eb927b\"\ngreen = \"#9ece6a\"\ncyan = \"#449dab\"\nblue = \"#7aa2f7\"\nmagenta = \"#ad8ee6\"\nbrown = \"#75493d\"\n\nbright_red = \"#ff7a93\"\nbright_yellow = \"#ff9e64\"\nbright_green = \"#b9f27c\"\nbright_cyan = \"#0db9d7\"\nbright_blue = \"#7da6ff\"\nbright_magenta = \"#bb9af7\"\n",
+        "alacrittyToml": "",
+        "shellToml": "",
+        "hyprlandLua": "",
+        "btopTheme": "",
+        "chromiumTheme": ""
+      }
+    },
+    {
+      "id": "builtin:vantablack",
+      "slug": "vantablack",
+      "name": "Vantablack",
+      "source": "builtin",
+      "author": "Omarchy",
+      "installCmd": "omarchy theme set \"Vantablack\"",
+      "repoUrl": "https://github.com/basecamp/omarchy/tree/master/themes/vantablack",
+      "previewUrl": "./media/builtin/vantablack/preview.webp",
+      "modeHint": "dark",
+      "swatches": [
+        "#000000",
+        "#ffffff",
+        "#8d8d8d",
+        "#a4a4a4",
+        "#b6b6b6",
+        "#cecece"
+      ],
+      "hasIntro": true,
+      "hasLoop": true,
+      "backgrounds": [
+        {
+          "id": "0-dot-hands.webp",
+          "label": "Dot Hands",
+          "stillUrl": "./media/builtin/vantablack/backgrounds/0-dot-hands.webp",
+          "introUrl": "./media/builtin/vantablack/backgrounds/intros/0-dot-hands.mp4",
+          "loopUrl": "./media/builtin/vantablack/backgrounds/loops/0-dot-hands.mp4"
+        },
+        {
+          "id": "1-twisted-stairs.webp",
+          "label": "Twisted Stairs",
+          "stillUrl": "./media/builtin/vantablack/backgrounds/1-twisted-stairs.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "2-layers-deep.webp",
+          "label": "Layers Deep",
+          "stillUrl": "./media/builtin/vantablack/backgrounds/2-layers-deep.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "3-layers-stacked.webp",
+          "label": "Layers Stacked",
+          "stillUrl": "./media/builtin/vantablack/backgrounds/3-layers-stacked.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "omarchy.webp",
+          "label": "Omarchy",
+          "stillUrl": "./media/builtin/vantablack/backgrounds/omarchy.webp",
+          "introUrl": null,
+          "loopUrl": null
+        }
+      ],
+      "files": {
+        "colorsToml": "mode = \"dark\"\n\naccent = \"#8d8d8d\"\nselection = \"#1a1a1a\"\nmuted = \"#7a7a7a\"\n\nbackground = \"#000000\"\ndark_background = \"#090909\"\ndarker_background = \"#070707\"\nlighter_background = \"#1a1a1a\"\n\nforeground = \"#ffffff\"\ndark_foreground = \"#505050\"\nlight_foreground = \"#ececec\"\nbright_foreground = \"#ffffff\"\n\nred = \"#a4a4a4\"\nyellow = \"#cecece\"\norange = \"#b9b9b9\"\ngreen = \"#b6b6b6\"\ncyan = \"#b0b0b0\"\nblue = \"#8d8d8d\"\nmagenta = \"#9b9b9b\"\nbrown = \"#5c5c5c\"\n\nbright_red = \"#a4a4a4\"\nbright_yellow = \"#cecece\"\nbright_green = \"#b6b6b6\"\nbright_cyan = \"#b0b0b0\"\nbright_blue = \"#8d8d8d\"\nbright_magenta = \"#9b9b9b\"\n",
+        "alacrittyToml": "",
+        "shellToml": "",
+        "hyprlandLua": "",
+        "btopTheme": "",
+        "chromiumTheme": ""
+      }
+    },
+    {
+      "id": "builtin:white",
+      "slug": "white",
+      "name": "White",
+      "source": "builtin",
+      "author": "Omarchy",
+      "installCmd": "omarchy theme set \"White\"",
+      "repoUrl": "https://github.com/basecamp/omarchy/tree/master/themes/white",
+      "previewUrl": "./media/builtin/white/preview.webp",
+      "modeHint": "light",
+      "swatches": [
+        "#ffffff",
+        "#000000",
+        "#6e6e6e",
+        "#2a2a2a",
+        "#3a3a3a",
+        "#4a4a4a"
+      ],
+      "hasIntro": true,
+      "hasLoop": true,
+      "backgrounds": [
+        {
+          "id": "1-white.webp",
+          "label": "White",
+          "stillUrl": "./media/builtin/white/backgrounds/1-white.webp",
+          "introUrl": "./media/builtin/white/backgrounds/intros/1-white.mp4",
+          "loopUrl": "./media/builtin/white/backgrounds/loops/1-white.mp4"
+        },
+        {
+          "id": "2-white.webp",
+          "label": "White",
+          "stillUrl": "./media/builtin/white/backgrounds/2-white.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "3-white.webp",
+          "label": "White",
+          "stillUrl": "./media/builtin/white/backgrounds/3-white.webp",
+          "introUrl": null,
+          "loopUrl": null
+        },
+        {
+          "id": "omarchy.webp",
+          "label": "Omarchy",
+          "stillUrl": "./media/builtin/white/backgrounds/omarchy.webp",
+          "introUrl": null,
+          "loopUrl": null
+        }
+      ],
+      "files": {
+        "colorsToml": "mode = \"light\"\n\naccent = \"#6e6e6e\"\nselection = \"#c0c0c0\"\nmuted = \"#808080\"\n\nbackground = \"#ffffff\"\ndark_background = \"#f5f5f5\"\ndarker_background = \"#e8e8e8\"\nlighter_background = \"#c0c0c0\"\n\nforeground = \"#000000\"\ndark_foreground = \"#c0c0c0\"\nlight_foreground = \"#000000\"\nbright_foreground = \"#000000\"\n\nred = \"#2a2a2a\"\nyellow = \"#4a4a4a\"\ngreen = \"#3a3a3a\"\ncyan = \"#3e3e3e\"\nblue = \"#1a1a1a\"\nmagenta = \"#2e2e2e\"\n\nbright_red = \"#2a2a2a\"\nbright_yellow = \"#4a4a4a\"\nbright_green = \"#3a3a3a\"\nbright_cyan = \"#3e3e3e\"\nbright_blue = \"#1a1a1a\"\nbright_magenta = \"#2e2e2e\"\n",
+        "alacrittyToml": "",
+        "shellToml": "",
+        "hyprlandLua": "",
+        "btopTheme": "",
+        "chromiumTheme": ""
+      }
+    }
+  ],
+  "locals": []
+}
