@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Columns2, Palette, X } from "lucide-react";
 import type {
   BarPopoverId,
   DesktopWindow,
@@ -117,6 +118,24 @@ export const App: React.FC = () => {
   const [loadingThemeId, setLoadingThemeId] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [dragOver, setDragOver] = useState(false);
+  const [showWelcome, setShowWelcome] = useState<boolean>(() => {
+    const hasHash = window.location.hash.replace(/^#/, "").trim().length > 0;
+    if (hasHash) return false;
+    try {
+      return window.localStorage.getItem("omarchy_playground_welcomed") !== "1";
+    } catch {
+      return true;
+    }
+  });
+
+  const dismissWelcome = useCallback(() => {
+    setShowWelcome(false);
+    try {
+      window.localStorage.setItem("omarchy_playground_welcomed", "1");
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
 
   const nextWinId = useRef(10);
   const toastTimer = useRef<number>(0);
@@ -275,6 +294,7 @@ export const App: React.FC = () => {
         setBgIndexA(0);
       }
       setActiveOverlay(null);
+      dismissWelcome();
       showToast(
         `${resolved.name} · ${resolved.hasIntro ? "MP4 intro" : "slanted reveal"}`
       );
@@ -305,8 +325,9 @@ export const App: React.FC = () => {
         setActiveThemeId(next.id);
         setBgIndexA(0);
       }
+      dismissWelcome();
     },
-    [quickCycleList, activeThemeId, compareThemeBId]
+    [quickCycleList, activeThemeId, compareThemeBId, dismissWelcome]
   );
 
   const spawnWindow = useCallback(
@@ -615,10 +636,12 @@ export const App: React.FC = () => {
         stepTheme("A", -1);
       } else if (e.key.toLowerCase() === "t") {
         e.preventDefault();
+        dismissWelcome();
         setCatalogTarget("primary");
         setActiveOverlay("themes");
       } else if (e.key.toLowerCase() === "b") {
         e.preventDefault();
+        dismissWelcome();
         setActiveOverlay("backgrounds");
       } else if (e.key.toLowerCase() === "w") {
         e.preventDefault();
@@ -630,6 +653,7 @@ export const App: React.FC = () => {
         showToast("Replaying built-in intro");
       } else if (e.key.toLowerCase() === "c") {
         e.preventDefault();
+        dismissWelcome();
         setCompareMode((c) => !c);
       } else if (e.key === "?") {
         e.preventDefault();
@@ -794,20 +818,26 @@ export const App: React.FC = () => {
             background={currentBgA}
             bgIndex={bgIndexA}
             bgCount={themeA.backgrounds.length}
+            themeCount={catalog.length}
             bgPickerOpen={activeOverlay === "backgrounds"}
             hasWindows={wsHasWindows}
             onPrevTheme={() => stepTheme("A", -1)}
             onNextTheme={() => stepTheme("A", 1)}
             onOpenCatalog={() => {
+              dismissWelcome();
               setCatalogTarget("primary");
               setActiveOverlay("themes");
             }}
-            onToggleBgs={() =>
-              setActiveOverlay((o) => (o === "backgrounds" ? null : "backgrounds"))
-            }
+            onToggleBgs={() => {
+              dismissWelcome();
+              setActiveOverlay((o) => (o === "backgrounds" ? null : "backgrounds"));
+            }}
             onNextBg={cycleNextBgA}
             onReplayIntro={() => setIntroReplayNonce((n) => n + 1)}
-            onToggleCompare={() => setCompareMode(true)}
+            onToggleCompare={() => {
+              dismissWelcome();
+              setCompareMode(true);
+            }}
             onToggleCleanDesktop={handleToggleCleanDesktop}
             onSpawnTerminal={() => spawnWindow("terminal")}
             onSpawnBrowser={() => spawnWindow("browser")}
@@ -872,6 +902,86 @@ export const App: React.FC = () => {
         background={currentBgA}
         onUnlock={() => setActiveOverlay(null)}
       />
+
+      {/* Native Quattro First-Visit Welcome Notification */}
+      {showWelcome && !compareMode && !activeOverlay && (
+        <aside
+          className="quattro-welcome"
+          role="status"
+          style={{
+            top: showBar ? `${compiledA.shell.barHeight + 12}px` : "12px",
+            backgroundColor: compiledA.shell.notifBg,
+            color: compiledA.shell.notifText,
+            borderColor: compiledA.shell.notifBorder,
+          }}
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="quattro-welcome-head">
+            <div className="quattro-welcome-title">
+              <span
+                className="quattro-toast-dot"
+                style={{ backgroundColor: compiledA.palette.accent }}
+              />
+              <strong>Omarchy Theme Playground</strong>
+              <span className="quattro-welcome-tag" style={{ color: compiledA.palette.lightForeground }}>
+                Rust/WASM
+              </span>
+            </div>
+            <button
+              type="button"
+              className="quattro-welcome-close"
+              onClick={dismissWelcome}
+              style={{ color: compiledA.palette.lightForeground }}
+              aria-label="Dismiss welcome hint"
+            >
+              <X size={13} />
+            </button>
+          </div>
+          <p className="quattro-welcome-body" style={{ color: compiledA.palette.lightForeground }}>
+            Live desktop renderer in your browser. Press{" "}
+            <kbd style={{ borderColor: `${compiledA.palette.muted}77`, backgroundColor: compiledA.palette.darkerBackground }}>
+              ←
+            </kbd>{" "}
+            <kbd style={{ borderColor: `${compiledA.palette.muted}77`, backgroundColor: compiledA.palette.darkerBackground }}>
+              →
+            </kbd>{" "}
+            to switch themes, or jump right in:
+          </p>
+          <div className="quattro-welcome-actions">
+            <button
+              type="button"
+              className="quattro-welcome-btn is-primary"
+              style={{
+                backgroundColor: compiledA.palette.accent,
+                color: compiledA.palette.background,
+              }}
+              onClick={() => {
+                dismissWelcome();
+                setCatalogTarget("primary");
+                setActiveOverlay("themes");
+              }}
+            >
+              <Palette size={12} />
+              <span>Browse {catalog.length} Themes</span>
+            </button>
+            <button
+              type="button"
+              className="quattro-welcome-btn"
+              style={{
+                borderColor: `${compiledA.palette.foreground}44`,
+                color: compiledA.palette.brightForeground,
+              }}
+              onClick={() => {
+                dismissWelcome();
+                setCompareMode(true);
+              }}
+            >
+              <Columns2 size={12} style={{ color: compiledA.palette.accent }} />
+              <span>Compare Side-by-Side</span>
+            </button>
+          </div>
+        </aside>
+      )}
 
       {/* Authentic Omarchy Quattro Notification Toast */}
       {toast && (

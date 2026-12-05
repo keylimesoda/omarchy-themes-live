@@ -22,6 +22,7 @@ interface QuickControlDockProps {
   background: ThemeBackground | null;
   bgIndex: number;
   bgCount: number;
+  themeCount: number;
   bgPickerOpen: boolean;
   hasWindows: boolean;
   onPrevTheme: () => void;
@@ -45,6 +46,7 @@ export const QuickControlDock: React.FC<QuickControlDockProps> = ({
   background,
   bgIndex,
   bgCount,
+  themeCount,
   bgPickerOpen,
   hasWindows,
   onPrevTheme,
@@ -184,22 +186,30 @@ export const QuickControlDock: React.FC<QuickControlDockProps> = ({
 
       <button
         type="button"
-        className="dock-btn"
+        className="dock-btn dock-compare-btn"
         onClick={onToggleCompare}
+        style={{
+          borderColor: `${palette.accent}66`,
+          color: palette.brightForeground,
+        }}
         title="Interactive Side-by-Side Comparison (C or Alt+C)"
       >
-        <Columns2 size={13} />
+        <Columns2 size={13} style={{ color: palette.accent }} />
         <span>Compare</span>
       </button>
 
       <button
         type="button"
-        className="dock-btn"
+        className="dock-btn dock-primary-btn"
         onClick={onOpenCatalog}
+        style={{
+          backgroundColor: palette.accent,
+          color: palette.background,
+        }}
         title="Test-Drive All Themes (T)"
       >
         <Palette size={13} />
-        <span>Themes</span>
+        <span>{themeCount} Themes</span>
       </button>
 
       <button

@@ -1336,6 +1336,20 @@ input:focus-visible {
   white-space: nowrap;
 }
 
+.dock-compare-btn {
+  border: 1px solid;
+  padding: 0 9px;
+}
+
+.dock-primary-btn {
+  padding: 0 10px;
+  font-weight: 700;
+}
+
+.dock-primary-btn:hover {
+  filter: brightness(1.08);
+}
+
 .dock-sep {
   width: 1px;
   height: 16px;
@@ -2008,7 +2022,95 @@ input:focus-visible {
   font-weight: 600;
 }
 
-/* ===== Toast & Drop Overlay ===== */
+/* ===== Toast, First-Visit Welcome Notification & Drop Overlay ===== */
+
+.quattro-welcome {
+  position: fixed;
+  right: 12px;
+  z-index: 75;
+  width: 344px;
+  max-width: calc(100vw - 24px);
+  padding: 12px 14px;
+  border: 1px solid;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.52);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  animation: popIn 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.quattro-welcome-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.quattro-welcome-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+}
+
+.quattro-welcome-tag {
+  font-size: 10px;
+  opacity: 0.72;
+}
+
+.quattro-welcome-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+}
+
+.quattro-welcome-close:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.quattro-welcome-body {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+.quattro-welcome-body kbd {
+  display: inline-block;
+  padding: 0 5px;
+  border: 1px solid;
+  font-size: 10.5px;
+}
+
+.quattro-welcome-actions {
+  display: flex;
+  gap: 7px;
+  padding-top: 2px;
+}
+
+.quattro-welcome-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.quattro-welcome-btn.is-primary {
+  font-weight: 700;
+}
+
+.quattro-welcome-btn:hover {
+  filter: brightness(1.08);
+}
 
 .quattro-toast {
   position: fixed;
