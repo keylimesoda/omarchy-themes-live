@@ -152,10 +152,10 @@ export const ThemeCatalogDrawer: React.FC<ThemeCatalogDrawerProps> = ({
         <div className="catalog-header" style={{ borderColor: `${palette.muted}3a` }}>
           <div className="catalog-title-block">
             <h2 style={{ color: palette.brightForeground }}>
-              {compareTargetLabel ? `Choose Theme for ${compareTargetLabel}` : "Omarchy Theme Catalog"}
+              {compareTargetLabel ? `Choose Theme for ${compareTargetLabel}` : "Omarchy Theme Playground"}
             </h2>
             <span style={{ color: palette.lightForeground }}>
-              {counts.all} themes · Rust WASM live compiler · ↑↓ Enter to apply
+              {counts.all} themes · Renders directly from real theme files in Rust/WASM · ↑↓ Enter to apply
             </span>
           </div>
           <button

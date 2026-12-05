@@ -186,20 +186,20 @@ export const QuickControlDock: React.FC<QuickControlDockProps> = ({
         type="button"
         className="dock-btn"
         onClick={onToggleCompare}
-        title="Compare Two Themes Side-by-Side (C or Alt+C)"
+        title="Interactive Side-by-Side Comparison (C or Alt+C)"
       >
         <Columns2 size={13} />
-        <span>H2H</span>
+        <span>Compare</span>
       </button>
 
       <button
         type="button"
         className="dock-btn"
         onClick={onOpenCatalog}
-        title="Browse All 210 Themes (T)"
+        title="Test-Drive All Themes (T)"
       >
         <Palette size={13} />
-        <span>Catalog</span>
+        <span>Themes</span>
       </button>
 
       <button

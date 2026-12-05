@@ -1,17 +1,18 @@
-# Omarchy Themes Live
+# Omarchy Theme Playground
 
-An interactive, in-browser **Omarchy 4 Quattro** desktop & live theme catalog powered by a **Rust → WebAssembly** theme compiler.
+A **live Omarchy 4 Quattro desktop renderer** that runs entirely in your browser, powered by **Rust/WebAssembly**.
 
-Instead of static PNG screenshots, step directly into a simulated Omarchy desktop: preview real `colors.toml` + `shell.toml` + `hyprland.lua` palettes, watch built-in `.mp4` intro & loop wallpapers, trigger Omarchy's slanted `-0.18` background reveal, spawn dummy tiled windows with Omarchy hotkeys, load any public GitHub theme repository or local theme folder, and compare two themes Head-to-Head (H2H).
+Instead of static screenshots, test-drive your next desktop directly from real theme files (`colors.toml`, `shell.toml`, `hyprland.lua`, `btop.theme`, `chromium.theme`)—complete with built-in `.mp4` animated wallpapers, Omarchy's slanted `-0.18` background reveal, authentic Omarchy About & GTK Chromium windows, and **interactive side-by-side comparison**. No installation required.
+
+**Live Playground:** https://keylimesoda.github.io/omarchy-themes-live/
 
 ## Highlights
 
-- **210 Indexed Themes**:
-  - **24 Built-in Omarchy themes** (all 24 with real H.264 `.mp4` intro videos, 12 with ambient `.mp4` loops)
-  - **18 Locally installed themes** from `~/.config/omarchy/themes`
-  - **168 Community themes** indexed from [`omacom/omarchy-theme-registry`](https://github.com/omacom/omarchy-theme-registry) (hydrated live from GitHub on selection)
+- **192 Pre-Indexed Themes (Instant Switching, Zero API Limits)**:
+  - **24 Built-in Omarchy themes** (all 24 with built-in H.264 `.mp4` intro videos, 12 with ambient `.mp4` loops)
+  - **168 Official community themes** pre-indexed from [`omacom/omarchy-theme-registry`](https://github.com/omacom/omarchy-theme-registry) (including 9 community themes with video intros)
   - **Paste any GitHub repo URL** (`owner/omarchy-my-theme`) or **drag-and-drop a local theme folder** directly onto the desktop
-- **Rust → WebAssembly Theme Compiler** (`wasm/omarchy-theme-engine`):
+- **Renders Directly From Real Theme Files (Rust/WASM)** (`wasm/omarchy-theme-engine`):
   - Compiles `colors.toml` (plus legacy `alacritty.toml` fallback), `shell.toml`, `hyprland.lua` (solid & multi-stop gradient borders + shadows), `btop.theme`, and `chromium.theme` into normalized Quattro tokens and WCAG contrast diagnostics client-side.
 - **Authentic Omarchy Background & Intro Engine**:
   - Reproduces `BackgroundIntro.qml` (outgoing cover snapshot + `420ms OutCubic` fade on first video frame → intro `.mp4` → loop `.mp4` / still) and `Background.qml` (`840ms OutCubic` slanted `-0.18` center-cut reveal).
@@ -23,9 +24,9 @@ Instead of static PNG screenshots, step directly into a simulated Omarchy deskto
   - **Neovim** (syntax-highlighted live `colors.toml`, `hyprland.lua`, and `shell.toml` with inline hex swatches)
   - **About Omarchy** (install command copy, contrast metrics, clickable palette swatches, wallpaper strip)
   - **Dummy Quattro Bar Widgets** (non-active preview popovers for Calendar, Weather, Keyboard, Agents, Bluetooth, Audio, Network, Display, Power + Omarchy Menu + Lock Screen preview)
-- **Opt-in Head-to-Head (H2H) Compare Mode (`C` or `Alt+C`)**:
-  - **Split-Curtain Wipe**: drag a precision divider across the live desktop to compare Theme A vs Theme B pixel-for-pixel across bar, borders, windows, and wallpapers.
-  - **Dual 50/50 Desktops**: two synchronized full desktops side-by-side, with **Swap A↔B**, **Random Matchup**, and **Keep Winner**.
+- **Interactive Side-by-Side Comparison (`C` or `Alt+C`)**:
+  - **Comparison Slider**: drag a precision divider across the live desktop to wipe between Light and Dark themes pixel-for-pixel across the Quattro bar, borders, windows, and animated wallpapers.
+  - **Dual 50/50 Desktops**: two synchronized desktops side-by-side, with **Swap A↔B**, **Random Matchup**, and **Keep Winner**.
 
 ## Quick Start
 
