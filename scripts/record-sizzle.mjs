@@ -564,48 +564,73 @@ try {
     everyNthFrame: 1,
   });
 
-  // === ACT 1 (0.0s - 3.2s): THE REVEAL — Unthemed Chrome browser window -> smoothly expands, KEEPING browser bar ===
-  console.log("Act 1 (0-3.2s): Unthemed browser reveal -> smooth fill (chrome stays visible)");
-  await sleep(1800);
+  // === ACT 1 (0.0s - 3.0s): THE REVEAL — Unthemed Chrome browser window -> smoothly expands, KEEPING browser bar ===
+  console.log("Act 1: Unthemed browser reveal -> smooth fill (chrome stays visible)");
+  await sleep(1650);
   await evalJs(`document.getElementById("shell").classList.add("is-expanded")`);
-  await sleep(1300);
+  await sleep(1100);
 
-  // === ACT 2 (3.2s - 7.8s): SMOOTH THEME SWITCHING + WALLPAPER FILMSTRIP + SLANTED REVEAL ===
-  console.log("Act 2 (3.2-7.8s): Retro 82 MP4 intro + horizontal wallpaper picker + slanted -0.18 reveal");
-  await switchThemeClean("retro-82");
-  await sleep(1850);
+  // === ACT 2 (3.0s - 7.5s): CLICK '192 THEMES' PICKER -> SHOW GRID -> PICK RETRO 82 ===
+  console.log("Act 2: Open 192 Themes Playground picker -> scroll & pick Retro 82");
+  await smoothClickIframeEl('.dock-primary-btn', 440);
+  await sleep(950);
+  // Smoothly scroll the catalog grid slightly so viewers see dozens of pre-indexed themes + swatches
+  await evalJs(`(() => {
+    const grid = document.getElementById("app").contentDocument.querySelector(".catalog-grid");
+    if (grid) grid.scrollTo({ top: 240, behavior: "smooth" });
+  })()`);
+  await sleep(750);
+  // Find Retro 82 card center inside the catalog and smoothly glide cursor to click it!
+  const retroPt = await evalJs(`(() => {
+    const iframe = document.getElementById("app");
+    const ir = iframe.getBoundingClientRect();
+    const cards = Array.from(iframe.contentDocument.querySelectorAll(".theme-card"));
+    const retro = cards.find(c => c.textContent.includes("Retro 82"));
+    if (!retro) return null;
+    retro.scrollIntoView({ block: "center" });
+    const r = retro.getBoundingClientRect();
+    return { x: ir.left + r.left + r.width / 2, y: ir.top + r.top + r.height / 2 };
+  })()`);
+  if (retroPt.result?.value) {
+    const pt = retroPt.result.value;
+    await glideCursorTo(pt.x, pt.y, 440, false);
+    await setCursorVisual(pt.x, pt.y, true, true);
+    await send("Input.dispatchMouseEvent", { type: "mousePressed", x: Math.round(pt.x), y: Math.round(pt.y), button: "left", clickCount: 1 });
+    await sleep(90);
+    await send("Input.dispatchMouseEvent", { type: "mouseReleased", x: Math.round(pt.x), y: Math.round(pt.y), button: "left", clickCount: 1 });
+    await setCursorVisual(pt.x, pt.y, true, false);
+  } else {
+    await switchThemeClean("retro-82");
+  }
+  await sleep(1750);
 
-  // Glide cursor smoothly to the BG button to open horizontal filmstrip
+  // === ACT 3: HORIZONTAL WALLPAPER FILMSTRIP + SLANTED -0.18 REVEAL ===
+  console.log("Act 3: Horizontal wallpaper picker + slanted -0.18 reveal");
   await smoothClickIframeEl('button[title^="Pick Wallpaper"]', 420);
-  await sleep(650);
-  // Glide cursor to 2nd wallpaper ("Dusk Guardian") -> watch Omarchy's 840ms slanted -0.18 reveal!
-  await smoothClickIframeEl('.bg-tray-item:nth-child(2)', 420);
-  await sleep(1250);
-  // Close tray cleanly
-  await smoothClickIframeEl('.bg-tray-close', 320);
+  await sleep(600);
+  await smoothClickIframeEl('.bg-tray-item:nth-child(2)', 400);
+  await sleep(1150);
+  await smoothClickIframeEl('.bg-tray-close', 300);
   await setCursorVisual(curX, curY, false, false);
-  await sleep(350);
+  await sleep(300);
 
-  // === ACT 3 (7.8s - 11.8s): DARK -> LIGHT (UNTHEMED DARK CHROME ABOVE BRIGHT LIGHT DESKTOP!) + EXACT ABOUT SHEEN ===
-  console.log("Act 3 (7.8-11.8s): Catppuccin Latte (Light) + exact Omarchy About with diagonal sheen");
+  // === ACT 4: DARK -> LIGHT (UNTHEMED DARK CHROME ABOVE BRIGHT LIGHT DESKTOP!) + EXACT ABOUT SHEEN ===
+  console.log("Act 4: Catppuccin Latte (Light) + exact Omarchy About with diagonal sheen");
   await switchThemeClean("catppuccin-latte");
-  await sleep(1400);
-  // Click About button in dock -> centered Omarchy About pops up with diagonal white glint!
-  await smoothClickIframeEl('button[title^="About Omarchy"]', 400);
+  await sleep(1300);
+  await smoothClickIframeEl('button[title^="About Omarchy"]', 380);
   await setCursorVisual(curX, curY, false, false);
-  await sleep(1950);
-  // Close About cleanly via Alt+W
+  await sleep(1900);
   await evalJs(`document.getElementById("app").contentWindow.dispatchEvent(new KeyboardEvent("keydown", { key: "w", altKey: true, bubbles: true }))`);
-  await sleep(350);
+  await sleep(300);
 
-  // === ACT 4 (11.8s - 18.0s): INTERACTIVE SIDE-BY-SIDE COMPARISON SLIDER ===
-  console.log("Act 4 (11.8-18.0s): Interactive side-by-side comparison slider + Dual desktops");
-  await smoothClickIframeEl('button[title^="Interactive Side-by-Side"]', 420);
-  await sleep(550);
+  // === ACT 5: INTERACTIVE SIDE-BY-SIDE COMPARISON SLIDER + DUAL DESKTOPS ===
+  console.log("Act 5: Interactive side-by-side comparison slider + Dual desktops");
+  await smoothClickIframeEl('button[title^="Interactive Side-by-Side"]', 400);
+  await sleep(500);
 
-  // Glide cursor onto center divider knob and smoothly drag Light vs Dark
   const sliderY = Math.round(82 + (HEIGHT - 82) * 0.5);
-  await glideCursorTo(WIDTH * 0.5, sliderY, 380, false);
+  await glideCursorTo(WIDTH * 0.5, sliderY, 360, false);
   await setCursorVisual(WIDTH * 0.5, sliderY, true, true);
   await send("Input.dispatchMouseEvent", {
     type: "mousePressed",
@@ -615,11 +640,11 @@ try {
     clickCount: 1,
   });
 
-  await glideCursorTo(WIDTH * 0.16, sliderY, 950, true);
-  await sleep(220);
-  await glideCursorTo(WIDTH * 0.84, sliderY, 1350, true);
-  await sleep(220);
-  await glideCursorTo(WIDTH * 0.5, sliderY, 900, true);
+  await glideCursorTo(WIDTH * 0.16, sliderY, 880, true);
+  await sleep(180);
+  await glideCursorTo(WIDTH * 0.84, sliderY, 1250, true);
+  await sleep(180);
+  await glideCursorTo(WIDTH * 0.5, sliderY, 840, true);
 
   await send("Input.dispatchMouseEvent", {
     type: "mouseReleased",
@@ -629,17 +654,16 @@ try {
     clickCount: 1,
   });
   await setCursorVisual(WIDTH * 0.5, sliderY, true, false);
-  await sleep(450);
+  await sleep(420);
 
-  // Briefly toggle Dual 50/50 Desktops
-  await smoothClickIframeEl('.h2h-center-controls button', 380);
+  await smoothClickIframeEl('.h2h-center-controls button', 360);
   await setCursorVisual(curX, curY, false, false);
-  await sleep(1350);
+  await sleep(1300);
 
-  // === ACT 5 (18.0s - 21.5s): CLEAN END CARD INSIDE THE UNTHEMED BROWSER ===
-  console.log("Act 5 (18.0-21.5s): Call to action end card inside browser");
+  // === ACT 6: CLEAN END CARD INSIDE THE UNTHEMED BROWSER ===
+  console.log("Act 6: Call to action end card inside browser");
   await evalJs(`document.getElementById("endcard").classList.add("is-visible")`);
-  await sleep(3000);
+  await sleep(2700);
 
   recording = false;
   await send("Page.stopScreencast");
