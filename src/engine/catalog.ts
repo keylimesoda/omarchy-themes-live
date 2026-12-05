@@ -25,13 +25,13 @@ export function buildInitialCatalog(): ThemeRecord[] {
     addedAt: r.addedAt,
     installCmd: r.installCmd,
     previewUrl: r.previewUrl,
-    modeHint: null,
-    swatches: [],
-    hasIntro: false,
-    hasLoop: false,
-    backgrounds: [],
-    files: null,
-    loaded: false,
+    modeHint: r.modeHint ?? null,
+    swatches: Array.isArray(r.swatches) ? r.swatches : [],
+    hasIntro: Boolean(r.hasIntro),
+    hasLoop: Boolean(r.hasLoop),
+    backgrounds: Array.isArray(r.backgrounds) ? r.backgrounds : [],
+    files: r.files ?? null,
+    loaded: Boolean(r.loaded && r.files),
   }));
 
   return [...builtins, ...locals, ...registry];
