@@ -20,6 +20,7 @@ import { H2HCompareStage } from "./components/H2HCompareStage";
 import { QuickControlDock } from "./components/QuickControlDock";
 import { ThemeCatalogDrawer } from "./components/ThemeCatalogDrawer";
 import { BackgroundPickerOverlay } from "./components/BackgroundPickerOverlay";
+import { InstallPopover } from "./components/InstallPopover";
 import { KeybindingsModal, LockScreenOverlay } from "./components/Overlays";
 
 const WINDOW_TITLES: Record<WindowKind, string> = {
@@ -118,6 +119,7 @@ export const App: React.FC = () => {
   const [loadingThemeId, setLoadingThemeId] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [dragOver, setDragOver] = useState(false);
+  const [installJustCopied, setInstallJustCopied] = useState(false);
   const [showWelcome, setShowWelcome] = useState<boolean>(() => {
     const hasHash = window.location.hash.replace(/^#/, "").trim().length > 0;
     if (hasHash) return false;
@@ -258,6 +260,29 @@ export const App: React.FC = () => {
         : `Copied shareable link (#${themeA.slug})`
     );
   }, [compareMode, themeA.slug, themeB.slug, showToast]);
+
+  const handleCopyText = useCallback(
+    (text: string, label: string) => {
+      navigator.clipboard?.writeText(text).catch(() => {});
+      showToast(`Copied ${label}`);
+    },
+    [showToast]
+  );
+
+  const handleTriggerInstall = useCallback(
+    (targetTheme?: ThemeRecord) => {
+      const t = targetTheme || themeA;
+      dismissWelcome();
+      if (activeOverlay === "install" && !targetTheme) {
+        setActiveOverlay(null);
+        return;
+      }
+      navigator.clipboard?.writeText(t.installCmd).catch(() => {});
+      setInstallJustCopied(true);
+      setActiveOverlay("install");
+    },
+    [themeA, activeOverlay, dismissWelcome]
+  );
 
   // Apply root CSS variables for browser chrome (scrollbars, selection, caret)
   useEffect(() => {
@@ -651,6 +676,9 @@ export const App: React.FC = () => {
         e.preventDefault();
         setIntroReplayNonce((n) => n + 1);
         showToast("Replaying built-in intro");
+      } else if (e.key.toLowerCase() === "i") {
+        e.preventDefault();
+        handleTriggerInstall();
       } else if (e.key.toLowerCase() === "c") {
         e.preventDefault();
         dismissWelcome();
@@ -677,7 +705,9 @@ export const App: React.FC = () => {
     stepTheme,
     cycleNextBgA,
     cycleNextBgBoth,
+    handleTriggerInstall,
     showToast,
+    dismissWelcome,
   ]);
 
   const wsHasWindows = windows.some((w) => w.workspace === activeWorkspace);
@@ -687,7 +717,9 @@ export const App: React.FC = () => {
     <div
       className="app-shell"
       onClick={() => {
-        if (activeOverlay === "backgrounds") setActiveOverlay(null);
+        if (activeOverlay === "backgrounds" || activeOverlay === "install") {
+          setActiveOverlay(null);
+        }
       }}
       onDragOver={(e) => {
         e.preventDefault();
@@ -750,12 +782,13 @@ export const App: React.FC = () => {
           onRandomMatchup={handleRandomMatchup}
           onCopyShareLink={handleCopyShareLink}
           onKeepWinner={(side) => {
+            const winner = side === "A" ? themeA : themeB;
             if (side === "B") {
               setActiveThemeId(compareThemeBId);
               setBgIndexA(bgIndexB);
             }
             setCompareMode(false);
-            showToast(`Kept ${side === "A" ? themeA.name : themeB.name}`);
+            handleTriggerInstall(winner);
           }}
           onExit={() => setCompareMode(false)}
           onSelectWorkspace={setActiveWorkspace}
@@ -820,6 +853,7 @@ export const App: React.FC = () => {
             bgCount={themeA.backgrounds.length}
             themeCount={catalog.length}
             bgPickerOpen={activeOverlay === "backgrounds"}
+            installOpen={activeOverlay === "install"}
             hasWindows={wsHasWindows}
             onPrevTheme={() => stepTheme("A", -1)}
             onNextTheme={() => stepTheme("A", 1)}
@@ -832,6 +866,7 @@ export const App: React.FC = () => {
               dismissWelcome();
               setActiveOverlay((o) => (o === "backgrounds" ? null : "backgrounds"));
             }}
+            onToggleInstall={() => handleTriggerInstall()}
             onNextBg={cycleNextBgA}
             onReplayIntro={() => setIntroReplayNonce((n) => n + 1)}
             onToggleCompare={() => {
@@ -885,6 +920,16 @@ export const App: React.FC = () => {
         onToggleIntros={() => setPlayIntros((p) => !p)}
         onToggleLoops={() => setPlayLoops((p) => !p)}
         onReplayIntro={() => setIntroReplayNonce((n) => n + 1)}
+      />
+
+      {/* 1-Click Install Command Tray */}
+      <InstallPopover
+        open={activeOverlay === "install"}
+        theme={themeA}
+        compiled={compiledA}
+        justCopied={installJustCopied}
+        onClose={() => setActiveOverlay(null)}
+        onCopyText={handleCopyText}
       />
 
       {/* Keybindings Legend */}

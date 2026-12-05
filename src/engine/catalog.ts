@@ -23,7 +23,10 @@ export function buildInitialCatalog(): ThemeRecord[] {
     repoName: r.repoName,
     repoUrl: r.repoUrl,
     addedAt: r.addedAt,
-    installCmd: r.installCmd,
+    installCmd:
+      r.repoUrl && String(r.installCmd || "").indexOf("http") === -1
+        ? `omarchy theme install ${r.repoUrl}`
+        : r.installCmd,
     previewUrl: r.previewUrl,
     modeHint: r.modeHint ?? null,
     swatches: Array.isArray(r.swatches) ? r.swatches : [],

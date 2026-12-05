@@ -230,7 +230,7 @@ for (let offset = 0; offset < rawRegistry.length; offset += BATCH_SIZE) {
       repoUrl: base.repoUrl,
       addedAt: base.addedAt || null,
       stars: repo.stargazerCount || 0,
-      installCmd: base.installCmd,
+      installCmd: base.repoUrl ? `omarchy theme install ${base.repoUrl}` : base.installCmd,
       previewUrl,
       modeHint,
       swatches,

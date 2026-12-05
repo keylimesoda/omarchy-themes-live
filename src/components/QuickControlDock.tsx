@@ -3,6 +3,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Columns2,
+  Download,
   Eye,
   EyeOff,
   Globe,
@@ -24,11 +25,13 @@ interface QuickControlDockProps {
   bgCount: number;
   themeCount: number;
   bgPickerOpen: boolean;
+  installOpen: boolean;
   hasWindows: boolean;
   onPrevTheme: () => void;
   onNextTheme: () => void;
   onOpenCatalog: () => void;
   onToggleBgs: () => void;
+  onToggleInstall: () => void;
   onNextBg: () => void;
   onReplayIntro: () => void;
   onToggleCompare: () => void;
@@ -48,11 +51,13 @@ export const QuickControlDock: React.FC<QuickControlDockProps> = ({
   bgCount,
   themeCount,
   bgPickerOpen,
+  installOpen,
   hasWindows,
   onPrevTheme,
   onNextTheme,
   onOpenCatalog,
   onToggleBgs,
+  onToggleInstall,
   onNextBg,
   onReplayIntro,
   onToggleCompare,
@@ -182,6 +187,21 @@ export const QuickControlDock: React.FC<QuickControlDockProps> = ({
         title={hasWindows ? "Hide Windows to Admire Wallpaper" : "Restore Windows"}
       >
         {hasWindows ? <EyeOff size={13} /> : <Eye size={13} style={{ color: palette.accent }} />}
+      </button>
+
+      <button
+        type="button"
+        className={`dock-btn dock-compare-btn ${installOpen ? "is-active" : ""}`}
+        onClick={onToggleInstall}
+        style={{
+          borderColor: installOpen ? palette.green : `${palette.green}77`,
+          backgroundColor: installOpen ? `${palette.green}22` : "transparent",
+          color: palette.brightForeground,
+        }}
+        title="Copy Install Command for This Theme (I)"
+      >
+        <Download size={13} style={{ color: palette.green }} />
+        <span>Install</span>
       </button>
 
       <button

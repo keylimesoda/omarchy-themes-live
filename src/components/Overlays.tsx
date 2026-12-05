@@ -21,7 +21,8 @@ const BINDING_GROUPS: Array<{
       ["Alt+Ctrl+Space  /  B", "SUPER+CTRL+SPACE", "Open Background Switcher"],
       ["W", "omarchy-theme-bg-next", "Cycle Next Wallpaper (Slanted Cut / Intro)"],
       ["R", "Replay Intro", "Replay Built-in MP4 Intro Video"],
-      ["Alt+C  /  C", "Compare H2H", "Toggle Head-to-Head Theme Comparison"],
+      ["I", "Install Theme", "Copy Install Command for Current Theme"],
+      ["Alt+C  /  C", "Compare H2H", "Toggle Interactive Side-by-Side Comparison"],
     ],
   },
   {

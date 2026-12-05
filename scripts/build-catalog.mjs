@@ -209,7 +209,7 @@ if (registry.length === 0) {
           repoName,
           repoUrl: entry.repo,
           addedAt: entry.added_at || null,
-          installCmd: `omarchy theme install ${entry.slug}`,
+          installCmd: `omarchy theme install ${entry.repo}`,
           previewUrl: `https://raw.githubusercontent.com/${owner}/${repoName}/HEAD/preview.png`,
         });
       } catch {

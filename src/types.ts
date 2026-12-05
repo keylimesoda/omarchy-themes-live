@@ -170,6 +170,7 @@ export type BarPopoverId =
 export type OverlayModalId =
   | "themes"
   | "backgrounds"
+  | "install"
   | "keybindings"
   | "lock"
   | null;
