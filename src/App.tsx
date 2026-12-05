@@ -168,6 +168,39 @@ export const App: React.FC = () => {
     }
   }, [themeA, themeB, compareMode]);
 
+  // Respond to manual URL hash edits or browser Back/Forward navigation
+  useEffect(() => {
+    const onHashChange = () => {
+      const hash = decodeURIComponent(window.location.hash.replace(/^#/, "")).trim();
+      if (!hash) return;
+      const vsIdx = hash.indexOf("-vs-");
+      if (vsIdx > 0) {
+        const slugA = hash.slice(0, vsIdx);
+        const slugB = hash.slice(vsIdx + 4);
+        const foundA = catalog.find((t) => t.slug === slugA || t.id === slugA);
+        const foundB = catalog.find((t) => t.slug === slugB || t.id === slugB);
+        if (foundA) {
+          setActiveThemeId(foundA.id);
+          setBgIndexA(0);
+        }
+        if (foundB) {
+          setCompareThemeBId(foundB.id);
+          setBgIndexB(0);
+        }
+        setCompareMode(true);
+        return;
+      }
+      const found = catalog.find((t) => t.slug === hash || t.id === hash);
+      if (found) {
+        setCompareMode(false);
+        setActiveThemeId(found.id);
+        setBgIndexA(0);
+      }
+    };
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, [catalog]);
+
   // Auto-hydrate deep-linked community themes or #gh/owner/repo URLs on initial load
   useEffect(() => {
     if (initialRoute.pendingGh) {

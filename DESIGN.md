@@ -1,4 +1,4 @@
-# Design System — Omarchy Themes Live
+# Design System — Omarchy Theme Playground
 
 ## Surface Mode & Visual Authority
 - **Mode:** `Experience` (full-viewport simulated desktop; the active theme and wallpaper lead from pixel one while catalog chrome recedes until summoned).

@@ -1,4 +1,4 @@
-# Omarchy Themes Live — Product Context
+# Omarchy Theme Playground — Product Context
 
 ## What this is
 An interactive, live in-browser **Omarchy 4 Quattro** desktop & theme catalog. Instead of static PNG galleries, visitors step directly into a faithful simulated Omarchy desktop powered by a Rust-compiled WebAssembly theme engine, experiencing real `colors.toml` + `shell.toml` + `hyprland.lua` palettes, built-in `.mp4` intro & loop wallpapers, Omarchy's slanted `-0.18` background reveal, authentic tiling hotkeys, dummy Quattro bar widgets, and optional side-by-side Head-to-Head (H2H) theme comparison.

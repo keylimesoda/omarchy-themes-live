@@ -39,7 +39,7 @@ const STAGE_HTML = `<!doctype html>
     width: 1920px;
     height: 1080px;
     overflow: hidden;
-    background: radial-gradient(circle at 50% 25%, #18202c 0%, #0b0e14 68%, #07090d 100%);
+    background: radial-gradient(circle at 50% 22%, #1d222b 0%, #0e1015 70%, #090a0e 100%);
     font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
@@ -51,57 +51,52 @@ const STAGE_HTML = `<!doctype html>
     align-items: center;
     justify-content: center;
   }
+  /* Neutral, unthemed desktop Chrome browser shell — stays visible the whole video! */
   .browser-shell {
     position: relative;
-    width: 1700px;
-    height: 980px;
-    border-radius: 14px;
+    width: 1740px;
+    height: 988px;
+    border-radius: 12px;
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow: 0 40px 120px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 36px 110px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(0, 0, 0, 0.65);
     display: flex;
     flex-direction: column;
-    background: #14171d;
+    background: #202124;
     transition:
-      width 760ms cubic-bezier(0.22, 1, 0.36, 1),
-      height 760ms cubic-bezier(0.22, 1, 0.36, 1),
-      border-radius 760ms cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 600ms ease;
+      width 950ms cubic-bezier(0.22, 1, 0.36, 1),
+      height 950ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-radius 950ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 700ms ease;
   }
-  .browser-shell.is-maximized {
+  .browser-shell.is-expanded {
     width: 1920px;
     height: 1080px;
     border-radius: 0px;
     border-color: transparent;
   }
   .browser-chrome {
-    height: 94px;
-    background: #1b1f27;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    height: 82px;
+    background: #35363a;
+    border-bottom: 1px solid #1e1f22;
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
-    overflow: hidden;
-    transition: height 760ms cubic-bezier(0.22, 1, 0.36, 1), opacity 520ms ease;
-  }
-  .browser-shell.is-maximized .browser-chrome {
-    height: 0px;
-    opacity: 0;
-    border-bottom-width: 0;
+    user-select: none;
   }
   .tab-bar {
-    height: 44px;
-    padding: 8px 16px 0;
+    height: 38px;
+    padding: 6px 14px 0;
     display: flex;
     align-items: flex-end;
-    gap: 14px;
-    background: #13161c;
+    gap: 12px;
+    background: #202124;
   }
   .traffic-lights {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding-bottom: 11px;
+    padding-bottom: 10px;
     padding-left: 4px;
   }
   .dot { width: 12px; height: 12px; border-radius: 999px; }
@@ -109,78 +104,89 @@ const STAGE_HTML = `<!doctype html>
   .dot.yellow { background: #febc2e; }
   .dot.green { background: #28c840; }
   .tab {
-    height: 36px;
-    padding: 0 18px;
-    border-radius: 10px 10px 0 0;
-    background: #1b1f27;
-    color: #f0f4f8;
+    height: 32px;
+    padding: 0 16px;
+    border-radius: 9px 9px 0 0;
+    background: #35363a;
+    color: #e8eaed;
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    font-size: 14px;
-    font-weight: 600;
+    gap: 9px;
+    font-size: 13px;
+    font-weight: 500;
   }
-  .tab-badge {
-    width: 10px;
-    height: 10px;
-    background: #8bc9eb;
+  .tab-favicon {
+    width: 12px;
+    height: 12px;
+    border: 2px solid #9aa0a6;
     border-radius: 2px;
   }
+  .tab-close {
+    color: #9aa0a6;
+    font-size: 14px;
+    margin-left: 8px;
+  }
   .tab-ghost {
-    height: 34px;
-    padding: 0 16px;
-    color: #7e8794;
+    height: 30px;
+    padding: 0 12px;
+    color: #9aa0a6;
     display: inline-flex;
     align-items: center;
-    font-size: 13px;
+    font-size: 12px;
   }
   .nav-bar {
-    height: 50px;
-    padding: 0 18px;
+    height: 44px;
+    padding: 0 14px;
     display: flex;
     align-items: center;
-    gap: 14px;
-    background: #1b1f27;
+    gap: 12px;
+    background: #35363a;
   }
   .nav-icons {
     display: flex;
     gap: 12px;
-    color: #9aa3b2;
-    font-size: 17px;
-    font-weight: 600;
-    user-select: none;
+    color: #bdc1c6;
+    font-size: 16px;
+    font-weight: 500;
   }
   .url-pill {
     flex: 1;
-    height: 34px;
+    height: 30px;
     border-radius: 999px;
-    background: #101319;
-    border: 1px solid rgba(139, 201, 235, 0.35);
-    padding: 0 18px;
+    background: #202124;
+    border: 1px solid #4a4c52;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13.5px;
+    color: #e8eaed;
+  }
+  .url-lock {
+    color: #9aa0a6;
+    font-size: 12px;
+  }
+  .url-dim { color: #9aa0a6; }
+  .url-host { color: #f1f3f4; font-weight: 500; }
+  .url-hash { color: #8ab4f8; font-family: "JetBrainsMono Nerd Font", ui-monospace, monospace; font-size: 13px; }
+  .chrome-right-icons {
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 15px;
-    color: #e6eef8;
-    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, monospace;
-  }
-  .url-lock {
-    color: #5eead4;
-    font-size: 13px;
-  }
-  .url-dim { color: #7e8a9c; }
-  .url-host { color: #ffffff; font-weight: 700; }
-  .wasm-chip {
-    margin-left: auto;
-    padding: 4px 11px;
-    border-radius: 999px;
-    background: rgba(139, 201, 235, 0.16);
-    border: 1px solid rgba(139, 201, 235, 0.48);
-    color: #9bd6f7;
+    color: #bdc1c6;
     font-size: 12px;
+  }
+  .chrome-avatar {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: #5f6368;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.04em;
-    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, monospace;
   }
   .viewport-wrap {
     position: relative;
@@ -188,6 +194,7 @@ const STAGE_HTML = `<!doctype html>
     min-height: 0;
     width: 100%;
     background: #101315;
+    overflow: hidden;
   }
   iframe {
     width: 100%;
@@ -197,43 +204,45 @@ const STAGE_HTML = `<!doctype html>
   }
   .cursor-ring {
     position: fixed;
-    width: 34px;
-    height: 34px;
+    width: 30px;
+    height: 30px;
     border-radius: 999px;
-    border: 2.5px solid #ffffff;
-    background: rgba(139, 201, 235, 0.25);
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
-    transform: translate(-50%, -50%);
+    border: 2.5px solid rgba(255, 255, 255, 0.95);
+    background: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+    transform: translate(-50%, -50%) scale(1);
     pointer-events: none;
     opacity: 0;
     z-index: 90;
-    transition: opacity 180ms ease;
+    transition: opacity 180ms ease, transform 120ms ease;
   }
   .cursor-ring.is-visible { opacity: 1; }
+  .cursor-ring.is-down { transform: translate(-50%, -50%) scale(0.82); background: rgba(138, 180, 248, 0.35); }
 
+  /* End card sits cleanly inside the unthemed browser viewport */
   .end-card {
-    position: fixed;
+    position: absolute;
     inset: 0;
-    z-index: 100;
+    z-index: 80;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 22px;
+    gap: 20px;
     background: rgba(11, 15, 22, 0.88);
     backdrop-filter: blur(18px);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 380ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .end-card.is-visible { opacity: 1; }
   .end-logo {
-    width: 280px;
+    width: 260px;
     height: auto;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
   }
   .end-headline {
-    font-size: 62px;
+    font-size: 58px;
     font-weight: 800;
     letter-spacing: -0.03em;
     color: #f6f9fc;
@@ -241,33 +250,41 @@ const STAGE_HTML = `<!doctype html>
     line-height: 1.1;
   }
   .end-sub {
-    font-size: 27px;
+    font-size: 25px;
     font-weight: 500;
     color: #a9bacd;
-    letter-spacing: -0.01em;
   }
   .end-url-row {
-    margin-top: 14px;
+    margin-top: 12px;
     display: flex;
     align-items: center;
     gap: 14px;
   }
   .end-url {
-    padding: 14px 28px;
+    padding: 13px 26px;
     background: #8bc9eb;
     color: #0b1216;
     font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, monospace;
-    font-size: 22px;
+    font-size: 21px;
     font-weight: 800;
-    letter-spacing: -0.01em;
   }
   .end-meta {
-    padding: 14px 22px;
+    padding: 13px 20px;
     border: 1px solid rgba(139, 201, 235, 0.45);
     color: #d6e2ee;
     font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, monospace;
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 600;
+  }
+  /* 1px invisible rAF pulse keeps Chromium screencast emitting steady 30fps frames */
+  #fps-heartbeat {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    width: 1px;
+    height: 1px;
+    opacity: 0.01;
+    pointer-events: none;
   }
 </style>
 </head>
@@ -282,53 +299,75 @@ const STAGE_HTML = `<!doctype html>
             <span class="dot green"></span>
           </div>
           <div class="tab">
-            <span class="tab-badge"></span>
+            <span class="tab-favicon"></span>
             <span>Omarchy Theme Playground</span>
+            <span class="tab-close">×</span>
           </div>
-          <div class="tab-ghost">github.com/omacom/omarchy-theme-registry</div>
+          <div class="tab-ghost">+</div>
         </div>
         <div class="nav-bar">
           <div class="nav-icons"><span>←</span><span>→</span><span>↻</span></div>
           <div class="url-pill">
             <span class="url-lock">🔒</span>
-            <span><span class="url-dim">https://</span><span class="url-host">keylimesoda.github.io/omarchy-themes-live/</span><span id="url-hash" class="url-dim">#lumon</span></span>
+            <span><span class="url-dim">https://</span><span class="url-host">keylimesoda.github.io/omarchy-themes-live/</span><span id="url-hash" class="url-hash">#lumon</span></span>
           </div>
-          <div class="wasm-chip">RUST / WASM · WEBSITE</div>
+          <div class="chrome-right-icons">
+            <span class="chrome-avatar">R</span>
+            <span>⋮</span>
+          </div>
         </div>
       </div>
       <div class="viewport-wrap">
         <iframe id="app" src="/index.html#lumon"></iframe>
+        <div id="endcard" class="end-card">
+          <svg class="end-logo" fill="none" viewBox="0 0 1215 285" xmlns="http://www.w3.org/2000/svg">
+            <g fill="#8bc9eb">
+              <path clip-rule="evenodd" fill-rule="evenodd" d="m720 120h-15v15h-14.998v14.999l-60.002.001v15.002l90-.002v.002h.002l-.002 89.998h-15v15h-13v15h-17v-89.998h-45v90l-45-.002v-89.998h-14.998v-30h14.998v-15.002h-14.998v-30.001h14.998v-75h15v-14.997h15v-15.002h105.002zm-90-.001h45v-74.997h-45z"/>
+              <path clip-rule="evenodd" fill-rule="evenodd" d="m105 30.002h15v14.997h15v180.001h-15v15h-15v15.002h-75v-15.002h-15v-15h-15v-180.001h15v-14.997h15v-15.002h75zm-60 194.998h45v-179.998h-45z"/>
+              <path d="m300 15h60v15h15v14.999h15v180.001h-15v15h-15v15h-15l-.004-209.998h-44.994v-.002h-.002v210.002h-45v-210h-44.998v179.997h-.002v30.003h-15v-15.002h-15v-15h-14.998v-180.001h14.998v-14.999h15v-15h60v-15h45z"/>
+              <path clip-rule="evenodd" fill-rule="evenodd" d="m555 225h-15v15h-15v15h-15v-105.001l-44.998.001v105.002h-45.002v-105.002h-15v-30.001h15v-75h15.002v-14.997h15v-15.002h105zm-89.998-105.001h44.998v-74.997h-44.998z"/>
+              <path d="m885 75h-15v15h-15v15h-15v-59.998h-45v179.998h45v-59.998h15v14.997h15v15.001h15v30h-15v15h-15v15.002l-105-.002v-210.001h14.998v-14.997h15.002v-15.002h105z"/>
+              <path d="m960 119.999h45v-104.999h15v15h15v14.999h15v75.001h15v15h-15v90h-15v15h-15v15h-15v-105h-45v105.002l-45-.002v-105h-30v-15h15v-15.001h15v-75h15v-14.997h15v-15.002h15z"/>
+              <path d="m1125 119.999h45v-104.999h15v15h15v15h15v180h-15v15h-15v15.002l-75-.002v-15h-15v-15h-15v-45.001h15v-14.997-.002h30v60h45v-75h-90v-105.001h15v-14.997h15v-15.002h15z"/>
+            </g>
+          </svg>
+          <div class="end-headline">Find your next Omarchy theme.</div>
+          <div class="end-sub">Real themes. Live previews. No installation.</div>
+          <div class="end-url-row">
+            <div class="end-url">keylimesoda.github.io/omarchy-themes-live</div>
+            <div class="end-meta">Rust / WASM · 192 Themes</div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
   <div id="cursor" class="cursor-ring"></div>
+  <div id="fps-heartbeat"></div>
 
-  <div id="endcard" class="end-card">
-    <svg class="end-logo" fill="none" viewBox="0 0 1215 285" xmlns="http://www.w3.org/2000/svg">
-      <g fill="#8bc9eb">
-        <path clip-rule="evenodd" fill-rule="evenodd" d="m720 120h-15v15h-14.998v14.999l-60.002.001v15.002l90-.002v.002h.002l-.002 89.998h-15v15h-13v15h-17v-89.998h-45v90l-45-.002v-89.998h-14.998v-30h14.998v-15.002h-14.998v-30.001h14.998v-75h15v-14.997h15v-15.002h105.002zm-90-.001h45v-74.997h-45z"/>
-        <path clip-rule="evenodd" fill-rule="evenodd" d="m105 30.002h15v14.997h15v180.001h-15v15h-15v15.002h-75v-15.002h-15v-15h-15v-180.001h15v-14.997h15v-15.002h75zm-60 194.998h45v-179.998h-45z"/>
-        <path d="m300 15h60v15h15v14.999h15v180.001h-15v15h-15v15h-15l-.004-209.998h-44.994v-.002h-.002v210.002h-45v-210h-44.998v179.997h-.002v30.003h-15v-15.002h-15v-15h-14.998v-180.001h14.998v-14.999h15v-15h60v-15h45z"/>
-        <path clip-rule="evenodd" fill-rule="evenodd" d="m555 225h-15v15h-15v15h-15v-105.001l-44.998.001v105.002h-45.002v-105.002h-15v-30.001h15v-75h15.002v-14.997h15v-15.002h105zm-89.998-105.001h44.998v-74.997h-44.998z"/>
-        <path d="m885 75h-15v15h-15v15h-15v-59.998h-45v179.998h45v-59.998h15v14.997h15v15.001h15v30h-15v15h-15v15.002l-105-.002v-210.001h14.998v-14.997h15.002v-15.002h105z"/>
-        <path d="m960 119.999h45v-104.999h15v15h15v14.999h15v75.001h15v15h-15v90h-15v15h-15v15h-15v-105h-45v105.002l-45-.002v-105h-30v-15h15v-15.001h15v-75h15v-14.997h15v-15.002h15z"/>
-        <path d="m1125 119.999h45v-104.999h15v15h15v15h15v180h-15v15h-15v15.002l-75-.002v-15h-15v-15h-15v-45.001h15v-14.997-.002h30v60h45v-75h-90v-105.001h15v-14.997h15v-15.002h15z"/>
-      </g>
-    </svg>
-    <div class="end-headline">Find your next Omarchy theme.</div>
-    <div class="end-sub">Real themes. Live previews. No installation.</div>
-    <div class="end-url-row">
-      <div class="end-url">keylimesoda.github.io/omarchy-themes-live</div>
-      <div class="end-meta">Rust / WASM · 192 Themes</div>
-    </div>
-  </div>
+  <script>
+    // Continuously sync unthemed address bar hash with the live iframe hash + steady compositor heartbeat
+    const hb = document.getElementById("fps-heartbeat");
+    const hashEl = document.getElementById("url-hash");
+    const iframe = document.getElementById("app");
+    let tick = 0;
+    function pulse() {
+      tick = (tick + 1) % 2;
+      hb.style.backgroundColor = tick ? "#010101" : "#020202";
+      try {
+        const h = iframe.contentWindow.location.hash || "#lumon";
+        if (hashEl.textContent !== h) hashEl.textContent = h;
+      } catch {}
+      requestAnimationFrame(pulse);
+    }
+    requestAnimationFrame(pulse);
+  </script>
 </body>
 </html>`;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-// Lightweight static server for dist/ + /__sizzle_stage.html with HTTP Range support for MP4 videos
 const server = http.createServer((req, res) => {
   const urlPath = (req.url || "/").split("?")[0];
   if (urlPath === "/__sizzle_stage.html") {
@@ -347,8 +386,7 @@ const server = http.createServer((req, res) => {
 
   const stat = fs.statSync(full);
   const ext = path.extname(full).toLowerCase();
-  const contentType = MIME[ext] || "application/octet-stream";
-  res.setHeader("Content-Type", contentType);
+  res.setHeader("Content-Type", MIME[ext] || "application/octet-stream");
   res.setHeader("Accept-Ranges", "bytes");
 
   const range = req.headers.range;
@@ -441,6 +479,70 @@ try {
   const evalJs = (expression) =>
     send("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true });
 
+  // Cursor state + smooth ease-in-out glide helper
+  let curX = WIDTH * 0.5;
+  let curY = HEIGHT * 0.62;
+  const setCursorVisual = (x, y, visible = true, down = false) =>
+    evalJs(`(() => {
+      const c = document.getElementById("cursor");
+      c.style.left = "${Math.round(x)}px";
+      c.style.top = "${Math.round(y)}px";
+      c.classList.toggle("is-visible", ${visible});
+      c.classList.toggle("is-down", ${down});
+    })()`);
+
+  const glideCursorTo = async (toX, toY, durationMs = 480, dragging = false) => {
+    const fromX = curX;
+    const fromY = curY;
+    const steps = Math.max(8, Math.round(durationMs / 24));
+    for (let i = 1; i <= steps; i++) {
+      const t = easeInOutCubic(i / steps);
+      curX = fromX + (toX - fromX) * t;
+      curY = fromY + (toY - fromY) * t;
+      await setCursorVisual(curX, curY, true, dragging);
+      if (dragging) {
+        await send("Input.dispatchMouseEvent", {
+          type: "mouseMoved",
+          x: Math.round(curX),
+          y: Math.round(curY),
+          button: "left",
+          buttons: 1,
+        });
+      }
+      await sleep(24);
+    }
+  };
+
+  const getIframeElCenter = async (selector) => {
+    const res = await evalJs(`(() => {
+      const iframe = document.getElementById("app");
+      const ir = iframe.getBoundingClientRect();
+      const el = iframe.contentDocument.querySelector(${JSON.stringify(selector)});
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      return { x: ir.left + r.left + r.width / 2, y: ir.top + r.top + r.height / 2 };
+    })()`);
+    return res.result?.value || null;
+  };
+
+  const smoothClickIframeEl = async (selector, glideMs = 420) => {
+    const pt = await getIframeElCenter(selector);
+    if (!pt) return;
+    await glideCursorTo(pt.x, pt.y, glideMs, false);
+    await setCursorVisual(pt.x, pt.y, true, true);
+    await send("Input.dispatchMouseEvent", { type: "mousePressed", x: Math.round(pt.x), y: Math.round(pt.y), button: "left", clickCount: 1 });
+    await sleep(90);
+    await send("Input.dispatchMouseEvent", { type: "mouseReleased", x: Math.round(pt.x), y: Math.round(pt.y), button: "left", clickCount: 1 });
+    await setCursorVisual(pt.x, pt.y, true, false);
+  };
+
+  const switchThemeClean = async (slug) => {
+    await evalJs(`(() => {
+      const win = document.getElementById("app").contentWindow;
+      win.location.hash = ${JSON.stringify("#" + slug)};
+    })()`);
+  };
+
   await send("Page.enable");
   await send("Runtime.enable");
   await send("Emulation.setDeviceMetricsOverride", {
@@ -450,11 +552,9 @@ try {
     mobile: false,
   });
 
-  // Load stage with real browser chrome + Lumon inside iframe
   await send("Page.navigate", { url: `http://127.0.0.1:${PORT}/__sizzle_stage.html` });
-  await sleep(950);
+  await sleep(1000);
 
-  // Start recording!
   recording = true;
   await send("Page.startScreencast", {
     format: "jpeg",
@@ -464,114 +564,95 @@ try {
     everyNthFrame: 1,
   });
 
-  // === ACT 1 (0.0s - 3.0s): THE REVEAL — Unmistakable browser chrome -> smooth maximize ===
-  console.log("0-3s: The Reveal (browser chrome + address bar -> maximize)");
-  await sleep(1900);
-  await evalJs(`document.getElementById("shell").classList.add("is-maximized")`);
-  await sleep(1050);
+  // === ACT 1 (0.0s - 3.2s): THE REVEAL — Unthemed Chrome browser window -> smoothly expands, KEEPING browser bar ===
+  console.log("Act 1 (0-3.2s): Unthemed browser reveal -> smooth fill (chrome stays visible)");
+  await sleep(1800);
+  await evalJs(`document.getElementById("shell").classList.add("is-expanded")`);
+  await sleep(1300);
 
-  // === ACT 2 (3.0s - 7.0s): RAPID DRAMATIC THEME SWITCHING (Retro 82 -> Everforest/Tokyo -> Catppuccin Latte) ===
-  console.log("3-7s: Rapid dramatic theme switching");
-  // Helper inside iframe: click theme cleanly via catalog modal or quick hash? Clicking via catalog is instantaneous (1 frame!)
-  const selectThemeInIframe = async (nameSubstr) => {
-    await evalJs(`(() => {
-      const doc = document.getElementById("app").contentDocument;
-      doc.querySelector(".dock-theme-btn")?.click();
-    })()`);
-    await sleep(40);
-    await evalJs(`(() => {
-      const doc = document.getElementById("app").contentDocument;
-      Array.from(doc.querySelectorAll(".theme-card"))
-        .find(c => c.textContent.includes(${JSON.stringify(nameSubstr)}))?.click();
-    })()`);
-  };
+  // === ACT 2 (3.2s - 7.8s): SMOOTH THEME SWITCHING + WALLPAPER FILMSTRIP + SLANTED REVEAL ===
+  console.log("Act 2 (3.2-7.8s): Retro 82 MP4 intro + horizontal wallpaper picker + slanted -0.18 reveal");
+  await switchThemeClean("retro-82");
+  await sleep(1850);
 
-  // Switch 1: Retro 82 (amber/teal + vinyl MP4 intro)
-  await selectThemeInIframe("Retro 82");
-  await sleep(1450);
-
-  // Switch 2: Hackerman or Everforest or Gruvbox -> Gruvbox warm earth or Tokyo Night electric -> let's do Tokyo Night!
-  await selectThemeInIframe("Tokyo Night");
+  // Glide cursor smoothly to the BG button to open horizontal filmstrip
+  await smoothClickIframeEl('button[title^="Pick Wallpaper"]', 420);
+  await sleep(650);
+  // Glide cursor to 2nd wallpaper ("Dusk Guardian") -> watch Omarchy's 840ms slanted -0.18 reveal!
+  await smoothClickIframeEl('.bg-tray-item:nth-child(2)', 420);
   await sleep(1250);
+  // Close tray cleanly
+  await smoothClickIframeEl('.bg-tray-close', 320);
+  await setCursorVisual(curX, curY, false, false);
+  await sleep(350);
 
-  // Switch 3: Catppuccin Latte (dramatic Dark -> Light!)
-  await selectThemeInIframe("Catppuccin Latte");
-  await sleep(1250);
+  // === ACT 3 (7.8s - 11.8s): DARK -> LIGHT (UNTHEMED DARK CHROME ABOVE BRIGHT LIGHT DESKTOP!) + EXACT ABOUT SHEEN ===
+  console.log("Act 3 (7.8-11.8s): Catppuccin Latte (Light) + exact Omarchy About with diagonal sheen");
+  await switchThemeClean("catppuccin-latte");
+  await sleep(1400);
+  // Click About button in dock -> centered Omarchy About pops up with diagonal white glint!
+  await smoothClickIframeEl('button[title^="About Omarchy"]', 400);
+  await setCursorVisual(curX, curY, false, false);
+  await sleep(1950);
+  // Close About cleanly via Alt+W
+  await evalJs(`document.getElementById("app").contentWindow.dispatchEvent(new KeyboardEvent("keydown", { key: "w", altKey: true, bubbles: true }))`);
+  await sleep(350);
 
-  // === ACT 3 (7.0s - 12.0s): INTERACTIVE SIDE-BY-SIDE COMPARISON SLIDER ===
-  console.log("7-12s: Interactive side-by-side comparison slider");
-  await evalJs(`(() => {
-    const win = document.getElementById("app").contentWindow;
-    win.dispatchEvent(new KeyboardEvent("keydown", { key: "c", bubbles: true }));
-  })()`);
-  await sleep(450);
+  // === ACT 4 (11.8s - 18.0s): INTERACTIVE SIDE-BY-SIDE COMPARISON SLIDER ===
+  console.log("Act 4 (11.8-18.0s): Interactive side-by-side comparison slider + Dual desktops");
+  await smoothClickIframeEl('button[title^="Interactive Side-by-Side"]', 420);
+  await sleep(550);
 
-  // Show cursor ring and smoothly glide the comparison slider: 50% -> 16% -> 84% -> 50%
-  const moveCursor = (x, y, visible = true) =>
-    evalJs(`(() => {
-      const c = document.getElementById("cursor");
-      c.style.left = "${x}px";
-      c.style.top = "${y}px";
-      c.classList.toggle("is-visible", ${visible});
-    })()`);
-
-  const startX = Math.round(WIDTH * 0.5);
-  const midY = Math.round(HEIGHT * 0.5);
-  await moveCursor(startX, midY, true);
+  // Glide cursor onto center divider knob and smoothly drag Light vs Dark
+  const sliderY = Math.round(82 + (HEIGHT - 82) * 0.5);
+  await glideCursorTo(WIDTH * 0.5, sliderY, 380, false);
+  await setCursorVisual(WIDTH * 0.5, sliderY, true, true);
   await send("Input.dispatchMouseEvent", {
     type: "mousePressed",
-    x: startX,
-    y: midY,
+    x: Math.round(WIDTH * 0.5),
+    y: sliderY,
     button: "left",
     clickCount: 1,
   });
 
-  const dragWaypoints = [
-    ...Array.from({ length: 18 }, (_, i) => 0.50 - (0.34 * (i + 1)) / 18),
-    ...Array.from({ length: 32 }, (_, i) => 0.16 + (0.68 * (i + 1)) / 32),
-    ...Array.from({ length: 18 }, (_, i) => 0.84 - (0.34 * (i + 1)) / 18),
-  ];
-
-  for (const frac of dragWaypoints) {
-    const x = Math.round(WIDTH * frac);
-    await moveCursor(x, midY, true);
-    await send("Input.dispatchMouseEvent", {
-      type: "mouseMoved",
-      x,
-      y: midY,
-      button: "left",
-      buttons: 1,
-    });
-    await sleep(42);
-  }
+  await glideCursorTo(WIDTH * 0.16, sliderY, 950, true);
+  await sleep(220);
+  await glideCursorTo(WIDTH * 0.84, sliderY, 1350, true);
+  await sleep(220);
+  await glideCursorTo(WIDTH * 0.5, sliderY, 900, true);
 
   await send("Input.dispatchMouseEvent", {
     type: "mouseReleased",
-    x: startX,
-    y: midY,
+    x: Math.round(WIDTH * 0.5),
+    y: sliderY,
     button: "left",
     clickCount: 1,
   });
-  await moveCursor(startX, midY, false);
-  await sleep(550);
+  await setCursorVisual(WIDTH * 0.5, sliderY, true, false);
+  await sleep(450);
 
-  // === ACT 4 (12.0s - 15.0s): CLEAN CALL TO ACTION END CARD ===
-  console.log("12-15s: Call to action end card");
+  // Briefly toggle Dual 50/50 Desktops
+  await smoothClickIframeEl('.h2h-center-controls button', 380);
+  await setCursorVisual(curX, curY, false, false);
+  await sleep(1350);
+
+  // === ACT 5 (18.0s - 21.5s): CLEAN END CARD INSIDE THE UNTHEMED BROWSER ===
+  console.log("Act 5 (18.0-21.5s): Call to action end card inside browser");
   await evalJs(`document.getElementById("endcard").classList.add("is-visible")`);
-  await sleep(2700);
+  await sleep(3000);
 
   recording = false;
   await send("Page.stopScreencast");
   ws.close();
 
-  console.log(`Recorded ${frames.length} frames. Encoding 15s 1080p sizzle.mp4...`);
+  console.log(`Recorded ${frames.length} smooth frames. Encoding 1080p 30fps sizzle.mp4...`);
   const listPath = path.join(FRAMES_DIR, "concat.txt");
   const lines = [];
   for (let i = 0; i < frames.length; i++) {
     const cur = frames[i];
     const next = frames[i + 1];
-    const rawDur = next ? next.ts - cur.ts : 0.08;
-    const dur = Math.max(0.016, Math.min(0.65, rawDur));
+    const rawDur = next ? next.ts - cur.ts : 0.033;
+    const dur = Math.max(0.016, Math.min(0.25, rawDur));
     lines.push(`file '${cur.file.replace(/'/g, "'\\''")}'`);
     lines.push(`duration ${dur.toFixed(4)}`);
   }
