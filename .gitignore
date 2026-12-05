@@ -4,5 +4,5 @@ wasm/omarchy-theme-engine/target/
 .DS_Store
 *.log
 sizzle-frames/
-sizzle.mp4
+/sizzle.mp4
 *.tsbuildinfo
