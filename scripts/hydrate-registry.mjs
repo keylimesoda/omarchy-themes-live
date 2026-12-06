@@ -204,8 +204,8 @@ for (let offset = 0; offset < rawRegistry.length; offset += BATCH_SIZE) {
         id: e.name,
         label: titleCase(stem.replace(/^\d+[-_]?/, "") || stem),
         stillUrl: isVideo ? "" : url,
-        introUrl: introByStem.get(stem) || (isVideo ? url : null),
-        loopUrl: loopByStem.get(stem) || null,
+        introUrl: introByStem.get(stem) || null,
+        loopUrl: loopByStem.get(stem) || (isVideo ? url : null),
       });
     }
 

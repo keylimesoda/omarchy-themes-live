@@ -79,8 +79,8 @@ function scanThemeDir(dirPath, slug, source, urlPrefix, mediaOverrideDir = null)
         id: f,
         label: titleCase(stem.replace(/^\d+[-_]?/, "") || stem),
         stillUrl: isVideo ? "" : `${urlPrefix}/${encodeURIComponent(slug)}/backgrounds/${encodeURIComponent(f)}`,
-        introUrl: introByStem.get(stem) || (isVideo ? `${urlPrefix}/${encodeURIComponent(slug)}/backgrounds/${encodeURIComponent(f)}` : null),
-        loopUrl: loopByStem.get(stem) || null,
+        introUrl: introByStem.get(stem) || null,
+        loopUrl: loopByStem.get(stem) || (isVideo ? `${urlPrefix}/${encodeURIComponent(slug)}/backgrounds/${encodeURIComponent(f)}` : null),
       });
     }
   }

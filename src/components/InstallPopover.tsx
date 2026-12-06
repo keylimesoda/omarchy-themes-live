@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Check, Copy, ExternalLink, Link2, Terminal, X } from "lucide-react";
 import type { CompiledTheme, ThemeRecord } from "../types";
 
@@ -6,7 +6,6 @@ interface InstallPopoverProps {
   open: boolean;
   theme: ThemeRecord;
   compiled: CompiledTheme;
-  justCopied: boolean;
   onClose: () => void;
   onCopyText: (text: string, label: string) => void;
 }
@@ -15,29 +14,37 @@ export const InstallPopover: React.FC<InstallPopoverProps> = ({
   open,
   theme,
   compiled,
-  justCopied,
   onClose,
   onCopyText,
 }) => {
   const [copiedWhich, setCopiedWhich] = useState<"cmd" | "url" | null>(null);
+  const resetTimerRef = useRef<number>(0);
+
+  useEffect(() => {
+    window.clearTimeout(resetTimerRef.current);
+    setCopiedWhich(null);
+    return () => window.clearTimeout(resetTimerRef.current);
+  }, [open, theme.id]);
 
   if (!open) return null;
 
   const { palette, shell } = compiled;
   const isBuiltin = theme.source === "builtin";
-  const isCmdCopied = copiedWhich === "cmd" || (justCopied && copiedWhich === null);
+  const isCmdCopied = copiedWhich === "cmd";
 
   const copyCommand = () => {
     onCopyText(theme.installCmd, "install command");
     setCopiedWhich("cmd");
-    window.setTimeout(() => setCopiedWhich(null), 1800);
+    window.clearTimeout(resetTimerRef.current);
+    resetTimerRef.current = window.setTimeout(() => setCopiedWhich(null), 1800);
   };
 
   const copyRepoUrl = () => {
     if (!theme.repoUrl) return;
     onCopyText(theme.repoUrl, "repo URL");
     setCopiedWhich("url");
-    window.setTimeout(() => setCopiedWhich(null), 1800);
+    window.clearTimeout(resetTimerRef.current);
+    resetTimerRef.current = window.setTimeout(() => setCopiedWhich(null), 1800);
   };
 
   return (
@@ -65,7 +72,7 @@ export const InstallPopover: React.FC<InstallPopoverProps> = ({
               }}
             >
               <Check size={11} />
-              Copied to clipboard
+              Copied
             </span>
           ) : (
             <span style={{ color: palette.lightForeground, opacity: 0.72 }}>
@@ -111,27 +118,12 @@ export const InstallPopover: React.FC<InstallPopoverProps> = ({
         <div className="install-steps-row" style={{ color: palette.lightForeground }}>
           {isBuiltin ? (
             <span>
-              Already ships with Omarchy — paste in terminal or press{" "}
-              <kbd style={{ borderColor: `${palette.muted}66`, backgroundColor: palette.darkerBackground }}>
-                Super+Ctrl+T
-              </kbd>{" "}
-              on your desktop.
+              Included with Omarchy — switch to it from the Theme menu or run the command above.
             </span>
           ) : (
             <span>
-              Paste in your Omarchy terminal (
-              <kbd style={{ borderColor: `${palette.muted}66`, backgroundColor: palette.darkerBackground }}>
-                Super+Return
-              </kbd>{" "}
-              →{" "}
-              <kbd style={{ borderColor: `${palette.muted}66`, backgroundColor: palette.darkerBackground }}>
-                Ctrl+Shift+V
-              </kbd>{" "}
-              →{" "}
-              <kbd style={{ borderColor: `${palette.muted}66`, backgroundColor: palette.darkerBackground }}>
-                Enter
-              </kbd>
-              ).
+              Run with the <code>omarchy</code> CLI, or paste the repo URL into Omarchy&apos;s{" "}
+              <strong>Install → Style → Theme</strong> menu.
             </span>
           )}
         </div>
@@ -146,10 +138,10 @@ export const InstallPopover: React.FC<InstallPopoverProps> = ({
                 borderColor: `${palette.muted}55`,
                 color: copiedWhich === "url" ? palette.green : palette.foreground,
               }}
-              title="Copy only the GitHub URL for Super+Space → Install → Style → Theme"
+              title="Copy the GitHub repository URL"
             >
               {copiedWhich === "url" ? <Check size={11} /> : <Link2 size={11} />}
-              <span>{copiedWhich === "url" ? "URL Copied" : "Copy Repo URL (for GUI menu)"}</span>
+              <span>{copiedWhich === "url" ? "URL Copied" : "Copy Repo URL"}</span>
             </button>
             <a
               href={theme.repoUrl}

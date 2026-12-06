@@ -59,7 +59,7 @@ export const ThemeCatalogDrawer: React.FC<ThemeCatalogDrawerProps> = ({
       if (t.source === "builtin") builtin++;
       else if (t.source === "local") local++;
       else if (t.source === "registry") registry++;
-      if (t.hasIntro) animated++;
+      if (t.hasIntro || t.hasLoop) animated++;
     }
     return { all: themes.length, builtin, local, registry, animated };
   }, [themes]);
@@ -70,7 +70,7 @@ export const ThemeCatalogDrawer: React.FC<ThemeCatalogDrawerProps> = ({
       if (tab === "builtin" && t.source !== "builtin") return false;
       if (tab === "local" && t.source !== "local" && t.source !== "custom") return false;
       if (tab === "registry" && t.source !== "registry") return false;
-      if (tab === "animated" && !t.hasIntro) return false;
+      if (tab === "animated" && !t.hasIntro && !t.hasLoop) return false;
       if (tab === "dark" && t.modeHint !== "dark") return false;
       if (tab === "light" && t.modeHint !== "light") return false;
       if (!q) return true;
@@ -272,7 +272,7 @@ export const ThemeCatalogDrawer: React.FC<ThemeCatalogDrawerProps> = ({
               [
                 ["all", `All (${counts.all})`],
                 ["builtin", `Built-in (${counts.builtin})`],
-                ["animated", `MP4 Intros (${counts.animated})`],
+                ["animated", `Animated (${counts.animated})`],
                 ["local", `Installed (${counts.local})`],
                 ["registry", `Community (${counts.registry})`],
                 ["dark", "Dark"],
@@ -340,14 +340,21 @@ export const ThemeCatalogDrawer: React.FC<ThemeCatalogDrawerProps> = ({
                     />
                   )}
                   <div className="theme-card-badges">
-                    {t.hasIntro && (
+                    {t.hasIntro ? (
                       <span
                         className="card-badge"
                         style={{ backgroundColor: palette.accent, color: palette.background }}
                       >
                         <Film size={9} /> INTRO
                       </span>
-                    )}
+                    ) : t.hasLoop ? (
+                      <span
+                        className="card-badge"
+                        style={{ backgroundColor: palette.cyan, color: palette.background }}
+                      >
+                        <Film size={9} /> LOOP
+                      </span>
+                    ) : null}
                     <span
                       className="card-badge is-subtle"
                       style={{ backgroundColor: `${palette.darkerBackground}dd`, color: palette.foreground }}

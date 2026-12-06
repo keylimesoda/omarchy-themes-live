@@ -18,10 +18,12 @@ const BINDING_GROUPS: Array<{
     items: [
       ["Alt+Ctrl+T  /  T", "SUPER+CTRL+T", "Open Theme Catalog (210 themes)"],
       ["[  /  ]  or  ←  /  →", "Quick Browse", "Switch to Previous / Next Theme"],
-      ["Alt+Ctrl+Space  /  B", "SUPER+CTRL+SPACE", "Open Background Switcher"],
-      ["W", "omarchy-theme-bg-next", "Cycle Next Wallpaper (Slanted Cut / Intro)"],
+      ["Alt+Ctrl+Space  /  B", "SUPER+CTRL+SPACE", "Toggle Background Filmstrip Picker"],
+      ["↑ / ↓  or  ⇧W / W", "omarchy-theme-bg-next", "Previous / Next Wallpaper (Slanted Cut / Intro)"],
+      ["← / →  or  1–9 (in Picker)", "Quick Pick", "Step or Jump Directly to Wallpaper in Picker"],
+      ["H", "Clean Desktop", "Hide / Restore Windows to Inspect Wallpaper"],
       ["R", "Replay Intro", "Replay Built-in MP4 Intro Video"],
-      ["I", "Install Theme", "Copy Install Command for Current Theme"],
+      ["I", "Install Theme", "Open Install Command for Current Theme"],
       ["Alt+C  /  C", "Compare H2H", "Toggle Interactive Side-by-Side Comparison"],
     ],
   },
@@ -167,9 +169,19 @@ export const LockScreenOverlay: React.FC<LockScreenOverlayProps> = ({
       }}
       onClick={(e) => e.stopPropagation()}
     >
-      {background?.stillUrl && (
+      {background?.stillUrl ? (
         <img className="lock-bg" src={background.stillUrl} alt="" />
-      )}
+      ) : background?.loopUrl || background?.introUrl ? (
+        <video
+          className="lock-bg"
+          src={`${background.loopUrl || background.introUrl}#t=0.1`}
+          muted
+          playsInline
+          preload="metadata"
+        />
+      ) : theme.previewUrl ? (
+        <img className="lock-bg" src={theme.previewUrl} alt="" />
+      ) : null}
       <div
         className="lock-scrim"
         style={{ backgroundColor: shell.lockBg }}

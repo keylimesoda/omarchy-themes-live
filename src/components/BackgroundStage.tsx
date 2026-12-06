@@ -33,6 +33,7 @@ export const BackgroundStage: React.FC<BackgroundStageProps> = ({
   onStageStatus,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const settledImgRef = useRef<HTMLImageElement>(null);
   const introVideoRef = useRef<HTMLVideoElement>(null);
   const loopVideoRef = useRef<HTMLVideoElement>(null);
   const revealCallbackRef = useRef(onPaletteReveal);
@@ -41,21 +42,37 @@ export const BackgroundStage: React.FC<BackgroundStageProps> = ({
   statusCallbackRef.current = onStageStatus;
 
   const [settledStill, setSettledStill] = useState<string>(background?.stillUrl || "");
+  const [loadedStillUrl, setLoadedStillUrl] = useState<string>("");
   const [incomingStill, setIncomingStill] = useState<string | null>(null);
   const [cutClipPath, setCutClipPath] = useState<string | null>(null);
 
-  // Outgoing cover snapshot for intro video transitions (mirrors BackgroundIntro.qml)
+  // Outgoing cover snapshot for video transitions (mirrors BackgroundIntro.qml)
   const [coverSrc, setCoverSrc] = useState<string | null>(null);
   const [coverFading, setCoverFading] = useState<boolean>(false);
 
   const [activeIntroUrl, setActiveIntroUrl] = useState<string | null>(null);
   const [activeLoopUrl, setActiveLoopUrl] = useState<string | null>(null);
   const [introFinished, setIntroFinished] = useState<boolean>(false);
+  const [introWaitingForStill, setIntroWaitingForStill] = useState<boolean>(false);
 
   const prevKeyRef = useRef<string>("");
   const currentVisualStillRef = useRef<string>(background?.stillUrl || "");
+  const introActiveRef = useRef<boolean>(false);
   const cutRafRef = useRef<number>(0);
   const coverTimerRef = useRef<number>(0);
+  const coverClearTimerRef = useRef<number>(0);
+  const coverRaf1Ref = useRef<number>(0);
+  const coverRaf2Ref = useRef<number>(0);
+  const handoffTimerRef = useRef<number>(0);
+
+  const clearTransitionTimers = () => {
+    cancelAnimationFrame(cutRafRef.current);
+    cancelAnimationFrame(coverRaf1Ref.current);
+    cancelAnimationFrame(coverRaf2Ref.current);
+    window.clearTimeout(coverTimerRef.current);
+    window.clearTimeout(coverClearTimerRef.current);
+    window.clearTimeout(handoffTimerRef.current);
+  };
 
   const captureLiveVideoFrame = (): string | null => {
     const vid =
@@ -78,21 +95,41 @@ export const BackgroundStage: React.FC<BackgroundStageProps> = ({
     return currentVisualStillRef.current || null;
   };
 
+  const fadeOutCoverAfterFrames = () => {
+    window.clearTimeout(coverTimerRef.current);
+    revealCallbackRef.current?.();
+    if (coverSrc && !coverFading) {
+      cancelAnimationFrame(coverRaf1Ref.current);
+      cancelAnimationFrame(coverRaf2Ref.current);
+      window.clearTimeout(coverClearTimerRef.current);
+      // Wait 2 animation frames like BackgroundIntro.qml revealDelayFrames = 2
+      coverRaf1Ref.current = requestAnimationFrame(() => {
+        coverRaf2Ref.current = requestAnimationFrame(() => {
+          setCoverFading(true);
+          coverClearTimerRef.current = window.setTimeout(() => setCoverSrc(null), 430);
+        });
+      });
+    }
+  };
+
   useEffect(() => {
     const key = `${background?.stillUrl || ""}|${background?.introUrl || ""}|${background?.loopUrl || ""}|${playIntros ? 1 : 0}|${introReplayNonce}`;
     if (key === prevKeyRef.current) return;
     const isFirstMount = prevKeyRef.current === "";
     prevKeyRef.current = key;
 
-    cancelAnimationFrame(cutRafRef.current);
-    window.clearTimeout(coverTimerRef.current);
+    clearTransitionTimers();
+    setIntroWaitingForStill(false);
 
     if (!background) {
+      introActiveRef.current = false;
       setSettledStill("");
       setIncomingStill(null);
       setCutClipPath(null);
       setActiveIntroUrl(null);
       setActiveLoopUrl(null);
+      setCoverSrc(null);
+      setCoverFading(false);
       revealCallbackRef.current?.();
       statusCallbackRef.current?.("still");
       return;
@@ -103,6 +140,7 @@ export const BackgroundStage: React.FC<BackgroundStageProps> = ({
 
     if (shouldPlayIntro && background.introUrl) {
       const outgoingCover = isFirstMount ? null : captureLiveVideoFrame();
+      introActiveRef.current = true;
       setIncomingStill(null);
       setCutClipPath(null);
       setIntroFinished(false);
@@ -124,17 +162,48 @@ export const BackgroundStage: React.FC<BackgroundStageProps> = ({
       coverTimerRef.current = window.setTimeout(() => {
         revealCallbackRef.current?.();
         setCoverFading(true);
-        window.setTimeout(() => setCoverSrc(null), 440);
+        coverClearTimerRef.current = window.setTimeout(() => setCoverSrc(null), 440);
       }, 1800);
       return;
     }
 
-    // No intro video -> run Omarchy's signature 840ms OutCubic slanted center-cut reveal!
+    // No intro video -> resolve loop or run Omarchy's 840ms OutCubic slanted center-cut reveal
+    introActiveRef.current = false;
     setActiveIntroUrl(null);
     setIntroFinished(true);
+
+    // For video-only backgrounds (no stillUrl), keep the video mounted even if loops are paused
+    // (and fall back to introUrl if a legacy video-only entry only had introUrl)
+    const videoFallbackUrl = background.loopUrl || (!nextStill ? background.introUrl : null);
+    const nextLoopUrl = videoFallbackUrl && (playLoops || !nextStill) ? videoFallbackUrl : null;
+    setActiveLoopUrl(nextLoopUrl);
+
+    // Video-only background transition: hold outgoing cover until the video renders its first frame
+    if (!nextStill && nextLoopUrl) {
+      const outgoingCover = isFirstMount ? null : captureLiveVideoFrame();
+      setSettledStill("");
+      currentVisualStillRef.current = "";
+      setIncomingStill(null);
+      setCutClipPath(null);
+      if (outgoingCover) {
+        setCoverSrc(outgoingCover);
+        setCoverFading(false);
+        coverTimerRef.current = window.setTimeout(() => {
+          revealCallbackRef.current?.();
+          setCoverFading(true);
+          coverClearTimerRef.current = window.setTimeout(() => setCoverSrc(null), 440);
+        }, 1800);
+      } else {
+        setCoverSrc(null);
+        setCoverFading(false);
+        revealCallbackRef.current?.();
+      }
+      statusCallbackRef.current?.(playLoops ? "loop" : "still");
+      return;
+    }
+
     setCoverSrc(null);
     setCoverFading(false);
-    setActiveLoopUrl(playLoops && background.loopUrl ? background.loopUrl : null);
 
     if (isFirstMount || !nextStill || !currentVisualStillRef.current || nextStill === currentVisualStillRef.current) {
       setSettledStill(nextStill);
@@ -210,50 +279,128 @@ export const BackgroundStage: React.FC<BackgroundStageProps> = ({
     };
   }, [background, playIntros, playLoops, introReplayNonce]);
 
-  // React to playLoops toggle while settled
+  // Clean up any pending timers on unmount
   useEffect(() => {
-    if (!introFinished) return;
-    if (playLoops && background?.loopUrl) {
-      setActiveLoopUrl(background.loopUrl);
-      statusCallbackRef.current?.("loop");
+    return () => {
+      clearTransitionTimers();
+    };
+  }, []);
+
+  // React to playLoops toggle while settled (guarded by introActiveRef so it never races with Effect #1)
+  useEffect(() => {
+    if (introActiveRef.current || !introFinished) return;
+    const hasStill = Boolean(background?.stillUrl);
+    const loopCandidate = background?.loopUrl || (!hasStill ? background?.introUrl : null);
+
+    if (loopCandidate && (playLoops || !hasStill)) {
+      setActiveLoopUrl(loopCandidate);
+      statusCallbackRef.current?.(playLoops ? "loop" : "still");
     } else {
       setActiveLoopUrl(null);
       statusCallbackRef.current?.("still");
     }
-  }, [playLoops, background?.loopUrl, introFinished]);
+  }, [playLoops, background?.loopUrl, background?.stillUrl, background?.introUrl, introFinished]);
+
+  // Play or pause mounted loop video when playLoops toggles (keeps video-only backgrounds visible when paused)
+  useEffect(() => {
+    const vid = loopVideoRef.current;
+    if (!vid || !activeLoopUrl) return;
+    if (playLoops) {
+      vid.play().catch(() => {});
+    } else {
+      vid.pause();
+    }
+  }, [playLoops, activeLoopUrl, introFinished]);
+
+  // Complete deferred intro -> still handoff as soon as the underlying still finishes loading
+  useEffect(() => {
+    if (!introWaitingForStill) return;
+    if (!settledStill || loadedStillUrl === settledStill) {
+      window.clearTimeout(handoffTimerRef.current);
+      setIntroWaitingForStill(false);
+      introActiveRef.current = false;
+      setIntroFinished(true);
+      setActiveIntroUrl(null);
+      statusCallbackRef.current?.("still");
+    }
+  }, [introWaitingForStill, settledStill, loadedStillUrl]);
 
   const handleIntroPlaying = () => {
-    window.clearTimeout(coverTimerRef.current);
-    revealCallbackRef.current?.();
-    if (coverSrc && !coverFading) {
-      // Wait 2 animation frames like BackgroundIntro.qml revealDelayFrames = 2
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          setCoverFading(true);
-          window.setTimeout(() => setCoverSrc(null), 430);
-        });
-      });
-    }
+    fadeOutCoverAfterFrames();
+  };
+
+  const handleLoopPlaying = () => {
+    fadeOutCoverAfterFrames();
   };
 
   const handleIntroEnded = () => {
-    setIntroFinished(true);
-    setActiveIntroUrl(null);
-    if (playLoops && background?.loopUrl) {
-      setActiveLoopUrl(background.loopUrl);
+    window.clearTimeout(handoffTimerRef.current);
+    const nextLoop = background?.loopUrl || null;
+    const hasStill = Boolean(background?.stillUrl);
+
+    if (nextLoop && (playLoops || !hasStill)) {
+      introActiveRef.current = false;
+      setIntroWaitingForStill(false);
+      setIntroFinished(true);
+      setActiveIntroUrl(null);
+      setActiveLoopUrl(nextLoop);
+      statusCallbackRef.current?.(playLoops ? "loop" : "still");
+      return;
+    }
+
+    if (hasStill && background?.stillUrl) {
+      const imgReady =
+        loadedStillUrl === background.stillUrl ||
+        Boolean(settledImgRef.current?.complete && settledImgRef.current.naturalWidth > 0);
+      if (imgReady) {
+        introActiveRef.current = false;
+        setIntroWaitingForStill(false);
+        setIntroFinished(true);
+        setActiveIntroUrl(null);
+        statusCallbackRef.current?.("still");
+      } else {
+        // Hold the intro's last frame until the underlying still finishes loading (zero blank flash)
+        setIntroWaitingForStill(true);
+        handoffTimerRef.current = window.setTimeout(() => {
+          introActiveRef.current = false;
+          setIntroWaitingForStill(false);
+          setIntroFinished(true);
+          setActiveIntroUrl(null);
+          statusCallbackRef.current?.("still");
+        }, 1500);
+      }
+      return;
+    }
+
+    // Video-only intro with no stillUrl and no loopUrl: never drop to an empty backdrop
+    introActiveRef.current = false;
+    setIntroWaitingForStill(false);
+    if (playLoops && background?.introUrl) {
+      setIntroFinished(true);
+      setActiveIntroUrl(null);
+      setActiveLoopUrl(background.introUrl);
       statusCallbackRef.current?.("loop");
     } else {
+      // Keep the ended intro video mounted on its final frame
       statusCallbackRef.current?.("still");
     }
   };
 
   const handleIntroError = () => {
-    window.clearTimeout(coverTimerRef.current);
+    clearTransitionTimers();
+    introActiveRef.current = false;
+    setIntroWaitingForStill(false);
     setIntroFinished(true);
     setActiveIntroUrl(null);
     setCoverSrc(null);
+    setCoverFading(false);
+    if (background?.loopUrl && (playLoops || !background?.stillUrl)) {
+      setActiveLoopUrl(background.loopUrl);
+      statusCallbackRef.current?.(playLoops ? "loop" : "still");
+    } else {
+      statusCallbackRef.current?.("still");
+    }
     revealCallbackRef.current?.();
-    statusCallbackRef.current?.("still");
   };
 
   const fallbackGradient = `radial-gradient(circle at 22% 28%, ${compiled.palette.selection} 0%, ${compiled.palette.background} 52%, ${compiled.palette.darkerBackground} 100%)`;
@@ -278,15 +425,18 @@ export const BackgroundStage: React.FC<BackgroundStageProps> = ({
       {/* Settled base still image */}
       {settledStill && (
         <img
+          ref={settledImgRef}
           data-bg-surface="true"
           className="bg-media"
           src={settledStill}
           alt={background?.label || "Wallpaper"}
           draggable={false}
+          onLoad={() => setLoadedStillUrl(settledStill)}
+          onError={() => setLoadedStillUrl(settledStill)}
         />
       )}
 
-      {/* Ambient loop video (when settled & loop enabled) */}
+      {/* Ambient loop video (when settled & loop enabled, or video-only background) */}
       {activeLoopUrl && introFinished && (
         <video
           ref={loopVideoRef}
@@ -294,10 +444,17 @@ export const BackgroundStage: React.FC<BackgroundStageProps> = ({
           key={activeLoopUrl}
           className="bg-media"
           src={activeLoopUrl}
-          autoPlay
+          autoPlay={playLoops}
           loop
           muted
           playsInline
+          onPlaying={handleLoopPlaying}
+          onLoadedData={() => {
+            if (!playLoops) {
+              loopVideoRef.current?.pause();
+              fadeOutCoverAfterFrames();
+            }
+          }}
         />
       )}
 

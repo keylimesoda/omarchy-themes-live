@@ -119,7 +119,6 @@ export const App: React.FC = () => {
   const [loadingThemeId, setLoadingThemeId] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [dragOver, setDragOver] = useState(false);
-  const [installJustCopied, setInstallJustCopied] = useState(false);
   const [showWelcome, setShowWelcome] = useState<boolean>(() => {
     const hasHash = window.location.hash.replace(/^#/, "").trim().length > 0;
     if (hasHash) return false;
@@ -270,18 +269,15 @@ export const App: React.FC = () => {
   );
 
   const handleTriggerInstall = useCallback(
-    (targetTheme?: ThemeRecord) => {
-      const t = targetTheme || themeA;
+    (forceOpen = false) => {
       dismissWelcome();
-      if (activeOverlay === "install" && !targetTheme) {
+      if (activeOverlay === "install" && !forceOpen) {
         setActiveOverlay(null);
         return;
       }
-      navigator.clipboard?.writeText(t.installCmd).catch(() => {});
-      setInstallJustCopied(true);
       setActiveOverlay("install");
     },
-    [themeA, activeOverlay, dismissWelcome]
+    [activeOverlay, dismissWelcome]
   );
 
   // Apply root CSS variables for browser chrome (scrollbars, selection, caret)
@@ -435,19 +431,58 @@ export const App: React.FC = () => {
     );
   }, [focusedWindowId]);
 
-  const cycleNextBgA = useCallback(() => {
-    if (themeA.backgrounds.length === 0) return;
-    setBgIndexA((i) => (i + 1) % themeA.backgrounds.length);
-  }, [themeA.backgrounds.length]);
+  const stepBgA = useCallback(
+    (dir: -1 | 1, announce = false) => {
+      const len = themeA.backgrounds.length;
+      if (len === 0) return;
+      const nextIdx = (bgIndexA + dir + len) % len;
+      setBgIndexA(nextIdx);
+      if (announce) {
+        const nextBg = themeA.backgrounds[nextIdx];
+        if (nextBg) {
+          const mediaTag = nextBg.introUrl
+            ? " · MP4 intro"
+            : nextBg.loopUrl
+            ? " · Loop"
+            : "";
+          showToast(`${nextBg.label} (${nextIdx + 1}/${len})${mediaTag}`);
+        }
+      }
+    },
+    [themeA.backgrounds, bgIndexA, showToast]
+  );
 
-  const cycleNextBgBoth = useCallback(() => {
-    if (themeA.backgrounds.length > 0) {
-      setBgIndexA((i) => (i + 1) % themeA.backgrounds.length);
+  const stepBgBoth = useCallback(
+    (dir: -1 | 1, announce = false) => {
+      const lenA = themeA.backgrounds.length;
+      const lenB = themeB.backgrounds.length;
+      if (lenA > 0) {
+        setBgIndexA((i) => (i + dir + lenA) % lenA);
+      }
+      if (lenB > 0) {
+        setBgIndexB((i) => (i + dir + lenB) % lenB);
+      }
+      if (announce && (lenA > 0 || lenB > 0)) {
+        showToast(dir === 1 ? "Next wallpaper on both sides" : "Previous wallpaper on both sides");
+      }
+    },
+    [themeA.backgrounds.length, themeB.backgrounds.length, showToast]
+  );
+
+  const cycleNextBgA = useCallback(() => stepBgA(1, activeOverlay !== "backgrounds"), [stepBgA, activeOverlay]);
+  const cyclePrevBgA = useCallback(() => stepBgA(-1, activeOverlay !== "backgrounds"), [stepBgA, activeOverlay]);
+  const cycleNextBgBoth = useCallback(() => stepBgBoth(1, true), [stepBgBoth]);
+  const cyclePrevBgBoth = useCallback(() => stepBgBoth(-1, true), [stepBgBoth]);
+
+  const handleReplayIntro = useCallback(() => {
+    const activeBg = themeA.backgrounds[bgIndexA] || themeA.backgrounds[0] || null;
+    if (!activeBg?.introUrl) {
+      showToast("No intro video on this wallpaper");
+      return;
     }
-    if (themeB.backgrounds.length > 0) {
-      setBgIndexB((i) => (i + 1) % themeB.backgrounds.length);
-    }
-  }, [themeA.backgrounds.length, themeB.backgrounds.length]);
+    setIntroReplayNonce((n) => n + 1);
+    showToast(`Replaying intro · ${activeBg.label}`);
+  }, [themeA.backgrounds, bgIndexA, showToast]);
 
   const handleRunThemeCommand = useCallback(
     (query: string) => {
@@ -649,6 +684,56 @@ export const App: React.FC = () => {
         }
       }
 
+      // Fast keyboard navigation while the Background Picker filmstrip is open
+      if (!inInput && activeOverlay === "backgrounds" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const lower = e.key.toLowerCase();
+        if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "]" || (lower === "w" && !e.shiftKey)) {
+          e.preventDefault();
+          if (compareMode) stepBgBoth(1, false);
+          else stepBgA(1, false);
+          return;
+        }
+        if (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "[" || (lower === "w" && e.shiftKey)) {
+          e.preventDefault();
+          if (compareMode) stepBgBoth(-1, false);
+          else stepBgA(-1, false);
+          return;
+        }
+        if (e.key === "Home") {
+          e.preventDefault();
+          if (themeA.backgrounds.length > 0) setBgIndexA(0);
+          return;
+        }
+        if (e.key === "End") {
+          e.preventDefault();
+          if (themeA.backgrounds.length > 0) setBgIndexA(themeA.backgrounds.length - 1);
+          return;
+        }
+        if (/^[1-9]$/.test(e.key)) {
+          const targetIdx = Number(e.key) - 1;
+          if (targetIdx < themeA.backgrounds.length) {
+            e.preventDefault();
+            setBgIndexA(targetIdx);
+          }
+          return;
+        }
+        if (lower === "r") {
+          e.preventDefault();
+          handleReplayIntro();
+          return;
+        }
+        if (lower === "h") {
+          e.preventDefault();
+          handleToggleCleanDesktop();
+          return;
+        }
+        if (lower === "b" || e.key === "Enter") {
+          e.preventDefault();
+          setActiveOverlay(null);
+          return;
+        }
+      }
+
       // Fast single-key shortcuts when no text input or modal is open
       if (inInput || activeOverlay) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -659,6 +744,14 @@ export const App: React.FC = () => {
       } else if (e.key === "[" || e.key === "ArrowLeft") {
         e.preventDefault();
         stepTheme("A", -1);
+      } else if (e.key === "ArrowDown" || (e.key.toLowerCase() === "w" && !e.shiftKey)) {
+        e.preventDefault();
+        if (compareMode) cycleNextBgBoth();
+        else cycleNextBgA();
+      } else if (e.key === "ArrowUp" || (e.key.toLowerCase() === "w" && e.shiftKey)) {
+        e.preventDefault();
+        if (compareMode) cyclePrevBgBoth();
+        else cyclePrevBgA();
       } else if (e.key.toLowerCase() === "t") {
         e.preventDefault();
         dismissWelcome();
@@ -668,14 +761,12 @@ export const App: React.FC = () => {
         e.preventDefault();
         dismissWelcome();
         setActiveOverlay("backgrounds");
-      } else if (e.key.toLowerCase() === "w") {
+      } else if (e.key.toLowerCase() === "h") {
         e.preventDefault();
-        if (compareMode) cycleNextBgBoth();
-        else cycleNextBgA();
+        handleToggleCleanDesktop();
       } else if (e.key.toLowerCase() === "r") {
         e.preventDefault();
-        setIntroReplayNonce((n) => n + 1);
-        showToast("Replaying built-in intro");
+        handleReplayIntro();
       } else if (e.key.toLowerCase() === "i") {
         e.preventDefault();
         handleTriggerInstall();
@@ -697,14 +788,21 @@ export const App: React.FC = () => {
     compareMode,
     focusedWindowId,
     gapsEnabled,
+    themeA.backgrounds.length,
     spawnWindow,
     closeWindow,
     toggleFloat,
     toggleFullscreen,
     toggleTransparency,
     stepTheme,
+    stepBgA,
+    stepBgBoth,
     cycleNextBgA,
+    cyclePrevBgA,
     cycleNextBgBoth,
+    cyclePrevBgBoth,
+    handleReplayIntro,
+    handleToggleCleanDesktop,
     handleTriggerInstall,
     showToast,
     dismissWelcome,
@@ -782,13 +880,12 @@ export const App: React.FC = () => {
           onRandomMatchup={handleRandomMatchup}
           onCopyShareLink={handleCopyShareLink}
           onKeepWinner={(side) => {
-            const winner = side === "A" ? themeA : themeB;
             if (side === "B") {
               setActiveThemeId(compareThemeBId);
               setBgIndexA(bgIndexB);
             }
             setCompareMode(false);
-            handleTriggerInstall(winner);
+            handleTriggerInstall(true);
           }}
           onExit={() => setCompareMode(false)}
           onSelectWorkspace={setActiveWorkspace}
@@ -799,6 +896,7 @@ export const App: React.FC = () => {
           onToggleFullscreen={toggleFullscreen}
           onMoveFloat={moveFloat}
           onSpawnWindow={spawnWindow}
+          onPrevBgBoth={cyclePrevBgBoth}
           onNextBgBoth={cycleNextBgBoth}
           onRunThemeCommand={handleRunThemeCommand}
           onOpenBackgrounds={() => setActiveOverlay("backgrounds")}
@@ -867,8 +965,9 @@ export const App: React.FC = () => {
               setActiveOverlay((o) => (o === "backgrounds" ? null : "backgrounds"));
             }}
             onToggleInstall={() => handleTriggerInstall()}
+            onPrevBg={cyclePrevBgA}
             onNextBg={cycleNextBgA}
-            onReplayIntro={() => setIntroReplayNonce((n) => n + 1)}
+            onReplayIntro={handleReplayIntro}
             onToggleCompare={() => {
               dismissWelcome();
               setCompareMode(true);
@@ -915,19 +1014,22 @@ export const App: React.FC = () => {
         activeBgIndex={bgIndexA}
         playIntros={playIntros}
         playLoops={playLoops}
+        hasWindows={wsHasWindows}
         onClose={() => setActiveOverlay(null)}
         onSelectBg={(idx) => setBgIndexA(idx)}
+        onPrevBg={() => stepBgA(-1, false)}
+        onNextBg={() => stepBgA(1, false)}
         onToggleIntros={() => setPlayIntros((p) => !p)}
         onToggleLoops={() => setPlayLoops((p) => !p)}
-        onReplayIntro={() => setIntroReplayNonce((n) => n + 1)}
+        onToggleCleanDesktop={handleToggleCleanDesktop}
+        onReplayIntro={handleReplayIntro}
       />
 
-      {/* 1-Click Install Command Tray */}
+      {/* Install Command Tray */}
       <InstallPopover
         open={activeOverlay === "install"}
         theme={themeA}
         compiled={compiledA}
-        justCopied={installJustCopied}
         onClose={() => setActiveOverlay(null)}
         onCopyText={handleCopyText}
       />

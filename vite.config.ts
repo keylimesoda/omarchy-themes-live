@@ -34,9 +34,7 @@ function createMediaMiddleware(prefix: string, rootDir: string) {
       return;
     }
     if (!fs.existsSync(resolved) || fs.statSync(resolved).isDirectory()) {
-      res.statusCode = 404;
-      res.end("Not found");
-      return;
+      return next();
     }
 
     const stat = fs.statSync(resolved);

@@ -1,5 +1,5 @@
-import React from "react";
-import { Film, Play, Repeat, X } from "lucide-react";
+import React, { useEffect, useRef } from "react";
+import { ChevronLeft, ChevronRight, Eye, EyeOff, Film, Play, Repeat, X } from "lucide-react";
 import type { CompiledTheme, ThemeRecord } from "../types";
 
 interface BackgroundPickerOverlayProps {
@@ -9,10 +9,14 @@ interface BackgroundPickerOverlayProps {
   activeBgIndex: number;
   playIntros: boolean;
   playLoops: boolean;
+  hasWindows: boolean;
   onClose: () => void;
   onSelectBg: (idx: number) => void;
+  onPrevBg: () => void;
+  onNextBg: () => void;
   onToggleIntros: () => void;
   onToggleLoops: () => void;
+  onToggleCleanDesktop: () => void;
   onReplayIntro: () => void;
 }
 
@@ -23,15 +27,46 @@ export const BackgroundPickerOverlay: React.FC<BackgroundPickerOverlayProps> = (
   activeBgIndex,
   playIntros,
   playLoops,
+  hasWindows,
   onClose,
   onSelectBg,
+  onPrevBg,
+  onNextBg,
   onToggleIntros,
   onToggleLoops,
+  onToggleCleanDesktop,
   onReplayIntro,
 }) => {
+  const stripRef = useRef<HTMLDivElement>(null);
+  const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
+
+  useEffect(() => {
+    if (!open) return;
+    const activeEl = itemRefs.current[activeBgIndex];
+    if (activeEl) {
+      activeEl.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+    }
+  }, [open, activeBgIndex, theme.id]);
+
+  useEffect(() => {
+    if (!open) return;
+    const el = stripRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      if (el.scrollWidth <= el.clientWidth) return;
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        el.scrollLeft += e.deltaY;
+      }
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, [open, theme.id]);
+
   if (!open) return null;
   const { palette, shell } = compiled;
-  const currentBg = theme.backgrounds[activeBgIndex];
+  const bgCount = theme.backgrounds.length;
+  const currentBg = theme.backgrounds[activeBgIndex] || theme.backgrounds[0] || null;
 
   return (
     <div
@@ -45,13 +80,58 @@ export const BackgroundPickerOverlay: React.FC<BackgroundPickerOverlayProps> = (
     >
       <div className="bg-tray-header" style={{ borderColor: `${palette.muted}3a` }}>
         <div className="bg-tray-title">
+          {bgCount > 1 && (
+            <div className="bg-tray-nav" style={{ borderColor: `${palette.muted}44` }}>
+              <button
+                type="button"
+                className="bg-tray-nav-btn"
+                onClick={onPrevBg}
+                title="Previous Wallpaper (← or ↑)"
+                aria-label="Previous wallpaper"
+              >
+                <ChevronLeft size={13} />
+              </button>
+              <span className="bg-tray-counter" style={{ color: palette.accent }}>
+                {activeBgIndex + 1}/{bgCount}
+              </span>
+              <button
+                type="button"
+                className="bg-tray-nav-btn"
+                onClick={onNextBg}
+                title="Next Wallpaper (→ or ↓)"
+                aria-label="Next wallpaper"
+              >
+                <ChevronRight size={13} />
+              </button>
+            </div>
+          )}
           <strong style={{ color: palette.brightForeground }}>{theme.name}</strong>
-          <span style={{ color: palette.lightForeground }}>
-            {theme.backgrounds.length} wallpaper{theme.backgrounds.length === 1 ? "" : "s"}
-          </span>
+          {currentBg ? (
+            <span className="bg-tray-current-label" style={{ color: palette.lightForeground }}>
+              {currentBg.label}
+            </span>
+          ) : (
+            <span style={{ color: palette.lightForeground }}>
+              {bgCount} wallpaper{bgCount === 1 ? "" : "s"}
+            </span>
+          )}
         </div>
 
         <div className="bg-tray-controls">
+          <button
+            type="button"
+            className="bg-tray-toggle"
+            onClick={onToggleCleanDesktop}
+            style={{
+              backgroundColor: !hasWindows ? palette.selection : "transparent",
+              color: !hasWindows ? palette.accent : palette.foreground,
+              borderColor: !hasWindows ? palette.accent : `${palette.muted}66`,
+            }}
+            title={hasWindows ? "Hide Windows to Inspect Wallpaper (H)" : "Restore Windows (H)"}
+          >
+            {hasWindows ? <EyeOff size={11} /> : <Eye size={11} />}
+            <span>{hasWindows ? "Hide UI" : "Show UI"}</span>
+          </button>
           <button
             type="button"
             className="bg-tray-toggle"
@@ -107,12 +187,16 @@ export const BackgroundPickerOverlay: React.FC<BackgroundPickerOverlayProps> = (
         </div>
       </div>
 
-      <div className="bg-tray-strip">
+      <div ref={stripRef} className="bg-tray-strip">
         {theme.backgrounds.map((bg, idx) => {
           const selected = idx === activeBgIndex;
+          const videoThumbUrl = !bg.stillUrl ? bg.loopUrl || bg.introUrl : null;
           return (
             <button
               key={bg.id}
+              ref={(el) => {
+                itemRefs.current[idx] = el;
+              }}
               type="button"
               className={`bg-tray-item ${selected ? "is-selected" : ""}`}
               onClick={() => onSelectBg(idx)}
@@ -120,9 +204,27 @@ export const BackgroundPickerOverlay: React.FC<BackgroundPickerOverlayProps> = (
                 borderColor: selected ? palette.accent : `${palette.foreground}33`,
                 backgroundColor: palette.darkerBackground,
               }}
-              title={bg.label}
+              title={`${idx + 1}. ${bg.label}${bg.introUrl ? " · Intro" : ""}${bg.loopUrl ? " · Loop" : ""}`}
             >
-              {bg.stillUrl && <img src={bg.stillUrl} alt={bg.label} />}
+              {bg.stillUrl ? (
+                <img src={bg.stillUrl} alt={bg.label} loading="lazy" />
+              ) : videoThumbUrl ? (
+                <video
+                  src={`${videoThumbUrl}#t=0.1`}
+                  muted
+                  playsInline
+                  preload="metadata"
+                />
+              ) : null}
+              <span
+                className="bg-tray-index"
+                style={{
+                  backgroundColor: selected ? palette.accent : `${palette.darkerBackground}cc`,
+                  color: selected ? palette.background : palette.foreground,
+                }}
+              >
+                {idx + 1}
+              </span>
               <span className="bg-tray-tags">
                 {bg.introUrl && (
                   <span style={{ backgroundColor: palette.accent, color: palette.background }}>
@@ -140,12 +242,40 @@ export const BackgroundPickerOverlay: React.FC<BackgroundPickerOverlayProps> = (
           );
         })}
 
-        {theme.backgrounds.length === 0 && (
+        {bgCount === 0 && (
           <div className="bg-tray-empty" style={{ color: palette.lightForeground }}>
             No wallpaper files in this theme — rendering palette backdrop.
           </div>
         )}
       </div>
+
+      {bgCount > 0 && (
+        <div
+          className="bg-tray-footer"
+          style={{ borderColor: `${palette.muted}2e`, color: palette.lightForeground }}
+        >
+          <span>
+            <kbd style={{ borderColor: `${palette.muted}55` }}>←</kbd>{" "}
+            <kbd style={{ borderColor: `${palette.muted}55` }}>→</kbd> step
+          </span>
+          {bgCount > 1 && (
+            <span>
+              <kbd style={{ borderColor: `${palette.muted}55` }}>1–{Math.min(9, bgCount)}</kbd> jump
+            </span>
+          )}
+          <span>
+            <kbd style={{ borderColor: `${palette.muted}55` }}>H</kbd> {hasWindows ? "hide windows" : "show windows"}
+          </span>
+          {currentBg?.introUrl && (
+            <span>
+              <kbd style={{ borderColor: `${palette.muted}55` }}>R</kbd> replay intro
+            </span>
+          )}
+          <span>
+            <kbd style={{ borderColor: `${palette.muted}55` }}>Esc</kbd> close
+          </span>
+        </div>
+      )}
     </div>
   );
 };

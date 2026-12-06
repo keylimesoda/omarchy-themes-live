@@ -106,8 +106,8 @@ export async function hydrateGitHubTheme(base: ThemeRecord): Promise<ThemeRecord
         id: rel,
         label: titleCase(stem.replace(/^\d+[-_]?/, "") || stem),
         stillUrl: isVideo ? "" : `${rawBase}/${encoded}`,
-        introUrl: introByStem.get(stem) || (isVideo ? `${rawBase}/${encoded}` : null),
-        loopUrl: loopByStem.get(stem) || null,
+        introUrl: introByStem.get(stem) || null,
+        loopUrl: loopByStem.get(stem) || (isVideo ? `${rawBase}/${encoded}` : null),
       });
     }
   }
@@ -252,8 +252,8 @@ export async function loadLocalDroppedFiles(fileList: FileList | File[]): Promis
     id: b.id,
     label: titleCase(b.stem.replace(/^\d+[-_]?/, "") || b.stem),
     stillUrl: b.isVideo ? "" : b.url,
-    introUrl: introByStem.get(b.stem) || (b.isVideo ? b.url : null),
-    loopUrl: loopByStem.get(b.stem) || null,
+    introUrl: introByStem.get(b.stem) || null,
+    loopUrl: loopByStem.get(b.stem) || (b.isVideo ? b.url : null),
   }));
 
   const slug = folderName.toLowerCase().replace(/[^a-z0-9-]+/g, "-");

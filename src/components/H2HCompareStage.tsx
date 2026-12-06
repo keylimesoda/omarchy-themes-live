@@ -5,6 +5,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Columns2,
+  Image as ImageIcon,
   Link2,
   Shuffle,
   SlidersHorizontal,
@@ -57,6 +58,7 @@ interface H2HCompareStageProps {
   onToggleFullscreen: (id: string) => void;
   onMoveFloat: (id: string, x: number, y: number) => void;
   onSpawnWindow: (kind: WindowKind) => void;
+  onPrevBgBoth: () => void;
   onNextBgBoth: () => void;
   onRunThemeCommand: (q: string) => void;
   onOpenBackgrounds: () => void;
@@ -101,6 +103,7 @@ export const H2HCompareStage: React.FC<H2HCompareStageProps> = ({
   onToggleFullscreen,
   onMoveFloat,
   onSpawnWindow,
+  onPrevBgBoth,
   onNextBgBoth,
   onRunThemeCommand,
   onOpenBackgrounds,
@@ -310,6 +313,26 @@ export const H2HCompareStage: React.FC<H2HCompareStageProps> = ({
           </button>
           <button type="button" className="dock-icon-btn" onClick={onSwap} title="Swap A ↔ B">
             <ArrowLeftRight size={13} />
+          </button>
+          <button
+            type="button"
+            className="dock-icon-btn"
+            onClick={onPrevBgBoth}
+            title="Previous Wallpaper on Both Sides (↑ or Shift+W)"
+          >
+            <ChevronLeft size={13} />
+          </button>
+          <button
+            type="button"
+            className="dock-icon-btn"
+            onClick={onNextBgBoth}
+            onContextMenu={(e) => {
+              e.preventDefault();
+              onPrevBgBoth();
+            }}
+            title="Next Wallpaper on Both Sides (↓ or W) · Right-click for previous"
+          >
+            <ImageIcon size={13} style={{ color: compiledA.palette.cyan }} />
           </button>
           <button type="button" className="dock-icon-btn" onClick={onRandomMatchup} title="Random Matchup">
             <Shuffle size={13} />

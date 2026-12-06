@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import {
   ChevronLeft,
   ChevronRight,
@@ -32,6 +32,7 @@ interface QuickControlDockProps {
   onOpenCatalog: () => void;
   onToggleBgs: () => void;
   onToggleInstall: () => void;
+  onPrevBg: () => void;
   onNextBg: () => void;
   onReplayIntro: () => void;
   onToggleCompare: () => void;
@@ -58,6 +59,7 @@ export const QuickControlDock: React.FC<QuickControlDockProps> = ({
   onOpenCatalog,
   onToggleBgs,
   onToggleInstall,
+  onPrevBg,
   onNextBg,
   onReplayIntro,
   onToggleCompare,
@@ -69,6 +71,23 @@ export const QuickControlDock: React.FC<QuickControlDockProps> = ({
   onOpenKeys,
 }) => {
   const { shell, palette } = compiled;
+  const bgStepperRef = useRef<HTMLDivElement>(null);
+  const wheelHandlersRef = useRef({ bgCount, onPrevBg, onNextBg });
+  wheelHandlersRef.current = { bgCount, onPrevBg, onNextBg };
+
+  useEffect(() => {
+    const el = bgStepperRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      const { bgCount: count, onPrevBg: prev, onNextBg: next } = wheelHandlersRef.current;
+      if (count <= 1) return;
+      e.preventDefault();
+      if (e.deltaY > 0) next();
+      else if (e.deltaY < 0) prev();
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, []);
 
   return (
     <div
@@ -117,25 +136,51 @@ export const QuickControlDock: React.FC<QuickControlDockProps> = ({
 
       <span className="dock-sep" style={{ backgroundColor: `${palette.muted}44` }} />
 
-      {/* Wallpaper horizontal picker (right-click cycles directly) */}
-      <button
-        type="button"
-        className={`dock-btn ${bgPickerOpen ? "is-active" : ""}`}
-        onClick={onToggleBgs}
-        onContextMenu={(e) => {
-          e.preventDefault();
-          onNextBg();
-        }}
-        style={
-          bgPickerOpen
-            ? { backgroundColor: palette.selection, color: palette.accent }
-            : undefined
-        }
-        title="Pick Wallpaper (B) · Right-click or W to cycle next"
-      >
-        <ImageIcon size={13} style={{ color: palette.cyan }} />
-        <span>{bgCount > 0 ? `${bgIndex + 1}/${bgCount}` : "BG"}</span>
-      </button>
+      {/* Fast wallpaper stepper + horizontal picker */}
+      <div ref={bgStepperRef} className="dock-bg-stepper">
+        {bgCount > 1 && (
+          <button
+            type="button"
+            className="dock-icon-btn dock-bg-step-btn"
+            onClick={onPrevBg}
+            title="Previous Wallpaper ( ↑ or Shift+W )"
+            aria-label="Previous wallpaper"
+          >
+            <ChevronLeft size={14} />
+          </button>
+        )}
+
+        <button
+          type="button"
+          className={`dock-btn ${bgPickerOpen ? "is-active" : ""}`}
+          onClick={onToggleBgs}
+          onContextMenu={(e) => {
+            e.preventDefault();
+            onNextBg();
+          }}
+          style={
+            bgPickerOpen
+              ? { backgroundColor: palette.selection, color: palette.accent }
+              : undefined
+          }
+          title={`Wallpaper Picker (B)${background ? ` · ${background.label}` : ""} · ↑/↓ or Scroll to cycle`}
+        >
+          <ImageIcon size={13} style={{ color: palette.cyan }} />
+          <span>{bgCount > 0 ? `${bgIndex + 1}/${bgCount}` : "BG"}</span>
+        </button>
+
+        {bgCount > 1 && (
+          <button
+            type="button"
+            className="dock-icon-btn dock-bg-step-btn"
+            onClick={onNextBg}
+            title="Next Wallpaper ( ↓ or W )"
+            aria-label="Next wallpaper"
+          >
+            <ChevronRight size={14} />
+          </button>
+        )}
+      </div>
 
       {background?.introUrl && (
         <button
@@ -184,7 +229,7 @@ export const QuickControlDock: React.FC<QuickControlDockProps> = ({
         type="button"
         className="dock-icon-btn"
         onClick={onToggleCleanDesktop}
-        title={hasWindows ? "Hide Windows to Admire Wallpaper" : "Restore Windows"}
+        title={hasWindows ? "Hide Windows to Admire Wallpaper (H)" : "Restore Windows (H)"}
       >
         {hasWindows ? <EyeOff size={13} /> : <Eye size={13} style={{ color: palette.accent }} />}
       </button>
@@ -198,7 +243,7 @@ export const QuickControlDock: React.FC<QuickControlDockProps> = ({
           backgroundColor: installOpen ? `${palette.green}22` : "transparent",
           color: palette.brightForeground,
         }}
-        title="Copy Install Command for This Theme (I)"
+        title="Install Command & Repo Link (I)"
       >
         <Download size={13} style={{ color: palette.green }} />
         <span>Install</span>
