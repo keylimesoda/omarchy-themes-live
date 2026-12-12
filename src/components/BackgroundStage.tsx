@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { CompiledTheme, ThemeBackground } from "../types";
 
 interface BackgroundStageProps {
@@ -63,6 +63,9 @@ export const BackgroundStage: React.FC<BackgroundStageProps> = ({
 
   const prevKeyRef = useRef<string>("");
   const currentVisualStillRef = useRef<string>(background?.stillUrl || "");
+  const activeIncomingSrcRef = useRef<string | null>(null);
+  const playLoopsRef = useRef<boolean>(playLoops);
+  playLoopsRef.current = playLoops;
   const introActiveRef = useRef<boolean>(false);
   const cutAnimRef = useRef<Animation | null>(null);
   const transitionNonceRef = useRef<number>(0);
@@ -72,9 +75,7 @@ export const BackgroundStage: React.FC<BackgroundStageProps> = ({
   const coverRaf2Ref = useRef<number>(0);
   const handoffTimerRef = useRef<number>(0);
 
-  const clearTransitionTimers = () => {
-    cutAnimRef.current?.cancel();
-    cutAnimRef.current = null;
+  const clearVideoTimers = () => {
     cancelAnimationFrame(coverRaf1Ref.current);
     cancelAnimationFrame(coverRaf2Ref.current);
     window.clearTimeout(coverTimerRef.current);
@@ -82,7 +83,25 @@ export const BackgroundStage: React.FC<BackgroundStageProps> = ({
     window.clearTimeout(handoffTimerRef.current);
   };
 
+  const cancelCutAnimation = () => {
+    if (cutAnimRef.current) {
+      cutAnimRef.current.onfinish = null;
+      cutAnimRef.current.cancel();
+      cutAnimRef.current = null;
+    }
+  };
+
+  const clearTransitionTimers = () => {
+    cancelCutAnimation();
+    clearVideoTimers();
+  };
+
   const captureLiveVideoFrame = (): string | null => {
+    // If an opaque outgoing cover is still shielding an unstarted video, keep showing it
+    // instead of flashing to an unplayed/unloaded still during rapid switching.
+    if (coverSrc && !coverFading) {
+      return coverSrc;
+    }
     const vid =
       (activeIntroUrl && !introFinished ? introVideoRef.current : null) ||
       (activeLoopUrl ? loopVideoRef.current : null);
@@ -100,7 +119,7 @@ export const BackgroundStage: React.FC<BackgroundStageProps> = ({
         // Cross-origin video cannot be snapshotted; fall back to still URL
       }
     }
-    return currentVisualStillRef.current || null;
+    return activeIncomingSrcRef.current || currentVisualStillRef.current || null;
   };
 
   const fadeOutCoverAfterFrames = () => {
@@ -126,11 +145,14 @@ export const BackgroundStage: React.FC<BackgroundStageProps> = ({
     const isFirstMount = prevKeyRef.current === "";
     prevKeyRef.current = key;
 
-    clearTransitionTimers();
+    clearVideoTimers();
     setIntroWaitingForStill(false);
 
     if (!background) {
+      cancelCutAnimation();
       introActiveRef.current = false;
+      activeIncomingSrcRef.current = null;
+      currentVisualStillRef.current = "";
       setSettledStill("");
       setIncomingTransition(null);
       setActiveIntroUrl(null);
@@ -144,10 +166,13 @@ export const BackgroundStage: React.FC<BackgroundStageProps> = ({
 
     const nextStill = background.stillUrl || "";
     const shouldPlayIntro = Boolean(playIntros && background.introUrl);
+    const loopsEnabled = playLoopsRef.current;
 
     if (shouldPlayIntro && background.introUrl) {
       const outgoingCover = isFirstMount ? null : captureLiveVideoFrame();
+      cancelCutAnimation();
       introActiveRef.current = true;
+      activeIncomingSrcRef.current = null;
       setIncomingTransition(null);
       setIntroFinished(false);
       setActiveLoopUrl(null);
@@ -181,12 +206,14 @@ export const BackgroundStage: React.FC<BackgroundStageProps> = ({
     // For video-only backgrounds (no stillUrl), keep the video mounted even if loops are paused
     // (and fall back to introUrl if a legacy video-only entry only had introUrl)
     const videoFallbackUrl = background.loopUrl || (!nextStill ? background.introUrl : null);
-    const nextLoopUrl = videoFallbackUrl && (playLoops || !nextStill) ? videoFallbackUrl : null;
+    const nextLoopUrl = videoFallbackUrl && (loopsEnabled || !nextStill) ? videoFallbackUrl : null;
     setActiveLoopUrl(nextLoopUrl);
 
     // Video-only background transition: hold outgoing cover until the video renders its first frame
     if (!nextStill && nextLoopUrl) {
       const outgoingCover = isFirstMount ? null : captureLiveVideoFrame();
+      cancelCutAnimation();
+      activeIncomingSrcRef.current = null;
       setSettledStill("");
       currentVisualStillRef.current = "";
       setIncomingTransition(null);
@@ -203,24 +230,31 @@ export const BackgroundStage: React.FC<BackgroundStageProps> = ({
         setCoverFading(false);
         revealCallbackRef.current?.();
       }
-      statusCallbackRef.current?.(playLoops ? "loop" : "still");
+      statusCallbackRef.current?.(loopsEnabled ? "loop" : "still");
       return;
     }
 
     setCoverSrc(null);
     setCoverFading(false);
 
-    if (isFirstMount || !nextStill || !currentVisualStillRef.current || nextStill === currentVisualStillRef.current) {
-      setSettledStill(nextStill);
-      currentVisualStillRef.current = nextStill;
-      setIncomingTransition(null);
+    const visibleStill = activeIncomingSrcRef.current || currentVisualStillRef.current;
+
+    if (isFirstMount || !nextStill || !visibleStill || nextStill === visibleStill) {
+      if (nextStill !== activeIncomingSrcRef.current) {
+        cancelCutAnimation();
+        activeIncomingSrcRef.current = null;
+        setSettledStill(nextStill);
+        currentVisualStillRef.current = nextStill;
+        setIncomingTransition(null);
+      }
       revealCallbackRef.current?.();
-      statusCallbackRef.current?.(playLoops && background.loopUrl ? "loop" : "still");
+      statusCallbackRef.current?.(loopsEnabled && background.loopUrl ? "loop" : "still");
       return;
     }
 
-    // Preload + decode incoming image off-thread, then run a compositor-driven WAAPI
-    // slanted center-cut polygon reveal (840ms OutCubic, slant = -0.18) with zero per-frame JS/React work
+    // Preload + decode incoming image off-thread WITHOUT cancelling any in-flight reveal.
+    // Once decoded, promote any in-flight reveal directly to settledStill so we never
+    // flash back to an older background during rapid switching.
     let cancelled = false;
     const img = new Image();
     img.decoding = "async";
@@ -247,6 +281,14 @@ export const BackgroundStage: React.FC<BackgroundStageProps> = ({
       const startClip = `polygon(${cTopPct}% 0%, ${cTopPct}% 0%, ${cBotPct}% 100%, ${cBotPct}% 100%)`;
       const endClip = `polygon(${tlEnd}% 0%, ${trEnd}% 0%, ${brEnd}% 100%, ${blEnd}% 100%)`;
 
+      // Promote any previously animating background to the base layer in the same commit
+      if (activeIncomingSrcRef.current && activeIncomingSrcRef.current !== nextStill) {
+        const promoted = activeIncomingSrcRef.current;
+        setSettledStill(promoted);
+        currentVisualStillRef.current = promoted;
+      }
+
+      activeIncomingSrcRef.current = nextStill;
       revealCallbackRef.current?.();
       statusCallbackRef.current?.("transition");
       setIncomingTransition({
@@ -254,7 +296,7 @@ export const BackgroundStage: React.FC<BackgroundStageProps> = ({
         startClip,
         endClip,
         nonce: ++transitionNonceRef.current,
-        hasLoopAfter: Boolean(playLoops && background.loopUrl),
+        hasLoopAfter: Boolean(playLoopsRef.current && background.loopUrl),
       });
     };
 
@@ -276,21 +318,20 @@ export const BackgroundStage: React.FC<BackgroundStageProps> = ({
 
     return () => {
       cancelled = true;
-      cutAnimRef.current?.cancel();
-      cutAnimRef.current = null;
     };
-  }, [background, playIntros, playLoops, introReplayNonce]);
+  }, [background, playIntros, introReplayNonce]);
 
   // Drive the slanted center-cut reveal via Web Animations API (compositor-accelerated, zero rAF React re-renders)
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!incomingTransition) return;
     const el = incomingImgRef.current;
     if (!el) return;
 
-    cutAnimRef.current?.cancel();
+    cancelCutAnimation();
 
     const finish = () => {
       cutAnimRef.current = null;
+      activeIncomingSrcRef.current = null;
       setSettledStill(incomingTransition.src);
       currentVisualStillRef.current = incomingTransition.src;
       setIncomingTransition(null);
