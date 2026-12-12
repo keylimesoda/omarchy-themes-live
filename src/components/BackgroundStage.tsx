@@ -34,6 +34,7 @@ export const BackgroundStage: React.FC<BackgroundStageProps> = ({
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const settledImgRef = useRef<HTMLImageElement>(null);
+  const incomingImgRef = useRef<HTMLImageElement>(null);
   const introVideoRef = useRef<HTMLVideoElement>(null);
   const loopVideoRef = useRef<HTMLVideoElement>(null);
   const revealCallbackRef = useRef(onPaletteReveal);
@@ -43,8 +44,13 @@ export const BackgroundStage: React.FC<BackgroundStageProps> = ({
 
   const [settledStill, setSettledStill] = useState<string>(background?.stillUrl || "");
   const [loadedStillUrl, setLoadedStillUrl] = useState<string>("");
-  const [incomingStill, setIncomingStill] = useState<string | null>(null);
-  const [cutClipPath, setCutClipPath] = useState<string | null>(null);
+  const [incomingTransition, setIncomingTransition] = useState<{
+    src: string;
+    startClip: string;
+    endClip: string;
+    nonce: number;
+    hasLoopAfter: boolean;
+  } | null>(null);
 
   // Outgoing cover snapshot for video transitions (mirrors BackgroundIntro.qml)
   const [coverSrc, setCoverSrc] = useState<string | null>(null);
@@ -58,7 +64,8 @@ export const BackgroundStage: React.FC<BackgroundStageProps> = ({
   const prevKeyRef = useRef<string>("");
   const currentVisualStillRef = useRef<string>(background?.stillUrl || "");
   const introActiveRef = useRef<boolean>(false);
-  const cutRafRef = useRef<number>(0);
+  const cutAnimRef = useRef<Animation | null>(null);
+  const transitionNonceRef = useRef<number>(0);
   const coverTimerRef = useRef<number>(0);
   const coverClearTimerRef = useRef<number>(0);
   const coverRaf1Ref = useRef<number>(0);
@@ -66,7 +73,8 @@ export const BackgroundStage: React.FC<BackgroundStageProps> = ({
   const handoffTimerRef = useRef<number>(0);
 
   const clearTransitionTimers = () => {
-    cancelAnimationFrame(cutRafRef.current);
+    cutAnimRef.current?.cancel();
+    cutAnimRef.current = null;
     cancelAnimationFrame(coverRaf1Ref.current);
     cancelAnimationFrame(coverRaf2Ref.current);
     window.clearTimeout(coverTimerRef.current);
@@ -124,8 +132,7 @@ export const BackgroundStage: React.FC<BackgroundStageProps> = ({
     if (!background) {
       introActiveRef.current = false;
       setSettledStill("");
-      setIncomingStill(null);
-      setCutClipPath(null);
+      setIncomingTransition(null);
       setActiveIntroUrl(null);
       setActiveLoopUrl(null);
       setCoverSrc(null);
@@ -141,8 +148,7 @@ export const BackgroundStage: React.FC<BackgroundStageProps> = ({
     if (shouldPlayIntro && background.introUrl) {
       const outgoingCover = isFirstMount ? null : captureLiveVideoFrame();
       introActiveRef.current = true;
-      setIncomingStill(null);
-      setCutClipPath(null);
+      setIncomingTransition(null);
       setIntroFinished(false);
       setActiveLoopUrl(null);
       setSettledStill(nextStill);
@@ -183,8 +189,7 @@ export const BackgroundStage: React.FC<BackgroundStageProps> = ({
       const outgoingCover = isFirstMount ? null : captureLiveVideoFrame();
       setSettledStill("");
       currentVisualStillRef.current = "";
-      setIncomingStill(null);
-      setCutClipPath(null);
+      setIncomingTransition(null);
       if (outgoingCover) {
         setCoverSrc(outgoingCover);
         setCoverFading(false);
@@ -208,76 +213,115 @@ export const BackgroundStage: React.FC<BackgroundStageProps> = ({
     if (isFirstMount || !nextStill || !currentVisualStillRef.current || nextStill === currentVisualStillRef.current) {
       setSettledStill(nextStill);
       currentVisualStillRef.current = nextStill;
-      setIncomingStill(null);
-      setCutClipPath(null);
+      setIncomingTransition(null);
       revealCallbackRef.current?.();
       statusCallbackRef.current?.(playLoops && background.loopUrl ? "loop" : "still");
       return;
     }
 
-    // Preload incoming image, then animate slanted center-cut polygon (slant = -0.18)
+    // Preload + decode incoming image off-thread, then run a compositor-driven WAAPI
+    // slanted center-cut polygon reveal (840ms OutCubic, slant = -0.18) with zero per-frame JS/React work
     let cancelled = false;
     const img = new Image();
+    img.decoding = "async";
     img.src = nextStill;
 
-    const startCutAnimation = () => {
+    const launchCutAnimation = () => {
       if (cancelled) return;
-      setIncomingStill(nextStill);
+      const rect = containerRef.current?.getBoundingClientRect();
+      const w = rect?.width || window.innerWidth || 1280;
+      const h = rect?.height || window.innerHeight || 720;
+      const slant = -0.18;
+
+      const centerTop = w / 2 - (slant * h) / 2;
+      const centerBottom = w / 2 + (slant * h) / 2;
+      const reach = w / 2 + (Math.abs(slant) * h) / 2 + 6;
+
+      const cTopPct = ((centerTop / w) * 100).toFixed(3);
+      const cBotPct = ((centerBottom / w) * 100).toFixed(3);
+      const tlEnd = (((centerTop - reach) / w) * 100).toFixed(3);
+      const trEnd = (((centerTop + reach) / w) * 100).toFixed(3);
+      const brEnd = (((centerBottom + reach) / w) * 100).toFixed(3);
+      const blEnd = (((centerBottom - reach) / w) * 100).toFixed(3);
+
+      const startClip = `polygon(${cTopPct}% 0%, ${cTopPct}% 0%, ${cBotPct}% 100%, ${cBotPct}% 100%)`;
+      const endClip = `polygon(${tlEnd}% 0%, ${trEnd}% 0%, ${brEnd}% 100%, ${blEnd}% 100%)`;
+
       revealCallbackRef.current?.();
       statusCallbackRef.current?.("transition");
+      setIncomingTransition({
+        src: nextStill,
+        startClip,
+        endClip,
+        nonce: ++transitionNonceRef.current,
+        hasLoopAfter: Boolean(playLoops && background.loopUrl),
+      });
+    };
 
-      const duration = 840;
-      const slant = -0.18;
-      const startTime = performance.now();
-
-      const step = (now: number) => {
-        if (cancelled) return;
-        const rawT = Math.min(1, (now - startTime) / duration);
-        // Easing.OutCubic: 1 - (1 - t)^3
-        const progress = 1 - Math.pow(1 - rawT, 3);
-
-        const rect = containerRef.current?.getBoundingClientRect();
-        const w = rect?.width || window.innerWidth || 1280;
-        const h = rect?.height || window.innerHeight || 720;
-
-        const centerTop = w / 2 - (slant * h) / 2;
-        const centerBottom = w / 2 + (slant * h) / 2;
-        const reach = w / 2 + (Math.abs(slant) * h) / 2 + 6;
-        const spread = reach * progress;
-
-        const tl = (((centerTop - spread) / w) * 100).toFixed(3);
-        const tr = (((centerTop + spread) / w) * 100).toFixed(3);
-        const br = (((centerBottom + spread) / w) * 100).toFixed(3);
-        const bl = (((centerBottom - spread) / w) * 100).toFixed(3);
-
-        setCutClipPath(`polygon(${tl}% 0%, ${tr}% 0%, ${br}% 100%, ${bl}% 100%)`);
-
-        if (rawT < 1) {
-          cutRafRef.current = requestAnimationFrame(step);
-        } else {
-          setSettledStill(nextStill);
-          currentVisualStillRef.current = nextStill;
-          setIncomingStill(null);
-          setCutClipPath(null);
-          statusCallbackRef.current?.(playLoops && background.loopUrl ? "loop" : "still");
-        }
-      };
-
-      cutRafRef.current = requestAnimationFrame(step);
+    const decodeAndLaunch = () => {
+      if (cancelled) return;
+      if (typeof img.decode === "function") {
+        img.decode().then(launchCutAnimation, launchCutAnimation);
+      } else {
+        launchCutAnimation();
+      }
     };
 
     if (img.complete) {
-      startCutAnimation();
+      decodeAndLaunch();
     } else {
-      img.onload = startCutAnimation;
-      img.onerror = startCutAnimation;
+      img.onload = decodeAndLaunch;
+      img.onerror = launchCutAnimation;
     }
 
     return () => {
       cancelled = true;
-      cancelAnimationFrame(cutRafRef.current);
+      cutAnimRef.current?.cancel();
+      cutAnimRef.current = null;
     };
   }, [background, playIntros, playLoops, introReplayNonce]);
+
+  // Drive the slanted center-cut reveal via Web Animations API (compositor-accelerated, zero rAF React re-renders)
+  useEffect(() => {
+    if (!incomingTransition) return;
+    const el = incomingImgRef.current;
+    if (!el) return;
+
+    cutAnimRef.current?.cancel();
+
+    const finish = () => {
+      cutAnimRef.current = null;
+      setSettledStill(incomingTransition.src);
+      currentVisualStillRef.current = incomingTransition.src;
+      setIncomingTransition(null);
+      statusCallbackRef.current?.(incomingTransition.hasLoopAfter ? "loop" : "still");
+    };
+
+    if (typeof el.animate !== "function") {
+      finish();
+      return;
+    }
+
+    const anim = el.animate(
+      [
+        { clipPath: incomingTransition.startClip },
+        { clipPath: incomingTransition.endClip },
+      ],
+      {
+        duration: 840,
+        easing: "cubic-bezier(0.215, 0.61, 0.355, 1)",
+        fill: "forwards",
+      }
+    );
+    cutAnimRef.current = anim;
+    anim.onfinish = finish;
+
+    return () => {
+      anim.onfinish = null;
+      anim.cancel();
+      if (cutAnimRef.current === anim) cutAnimRef.current = null;
+    };
+  }, [incomingTransition]);
 
   // Clean up any pending timers on unmount
   useEffect(() => {
@@ -430,6 +474,7 @@ export const BackgroundStage: React.FC<BackgroundStageProps> = ({
           className="bg-media"
           src={settledStill}
           alt={background?.label || "Wallpaper"}
+          decoding="async"
           draggable={false}
           onLoad={() => setLoadedStillUrl(settledStill)}
           onError={() => setLoadedStillUrl(settledStill)}
@@ -459,14 +504,17 @@ export const BackgroundStage: React.FC<BackgroundStageProps> = ({
       )}
 
       {/* Incoming slanted center-cut reveal layer (840ms OutCubic, slant -0.18) */}
-      {incomingStill && cutClipPath && (
+      {incomingTransition && (
         <img
+          ref={incomingImgRef}
+          key={incomingTransition.nonce}
           data-bg-surface="true"
           className="bg-media bg-incoming"
-          src={incomingStill}
+          src={incomingTransition.src}
           alt=""
+          decoding="async"
           draggable={false}
-          style={{ clipPath: cutClipPath }}
+          style={{ clipPath: incomingTransition.startClip }}
         />
       )}
 

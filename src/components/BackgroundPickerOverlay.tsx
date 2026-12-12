@@ -207,7 +207,7 @@ export const BackgroundPickerOverlay: React.FC<BackgroundPickerOverlayProps> = (
               title={`${idx + 1}. ${bg.label}${bg.introUrl ? " · Intro" : ""}${bg.loopUrl ? " · Loop" : ""}`}
             >
               {bg.stillUrl ? (
-                <img src={bg.stillUrl} alt={bg.label} loading="lazy" />
+                <img src={bg.stillUrl} alt={bg.label} loading="lazy" decoding="async" />
               ) : videoThumbUrl ? (
                 <video
                   src={`${videoThumbUrl}#t=0.1`}
