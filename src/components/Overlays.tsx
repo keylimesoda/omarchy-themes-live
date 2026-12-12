@@ -6,62 +6,67 @@ import { OmarchyWordmark } from "./OmarchyLogo";
 interface KeybindingsModalProps {
   open: boolean;
   compiled: CompiledTheme;
+  themeCount: number;
   onClose: () => void;
 }
 
-const BINDING_GROUPS: Array<{
+function buildBindingGroups(themeCount: number): Array<{
   title: string;
   items: Array<[string, string, string]>;
-}> = [
-  {
-    title: "Theme & Wallpaper Navigation",
-    items: [
-      ["Alt+Ctrl+T  /  T", "SUPER+CTRL+T", "Open Theme Catalog (210 themes)"],
-      ["[  /  ]  or  ←  /  →", "Quick Browse", "Switch to Previous / Next Theme"],
-      ["Alt+Ctrl+Space  /  B", "SUPER+CTRL+SPACE", "Toggle Background Filmstrip Picker"],
-      ["↑ / ↓  or  ⇧W / W", "omarchy-theme-bg-next", "Previous / Next Wallpaper (Slanted Cut / Intro)"],
-      ["← / →  or  1–9 (in Picker)", "Quick Pick", "Step or Jump Directly to Wallpaper in Picker"],
-      ["H", "Clean Desktop", "Hide / Restore Windows to Inspect Wallpaper"],
-      ["R", "Replay Intro", "Replay Built-in MP4 Intro Video"],
-      ["I", "Install Theme", "Open Install Command for Current Theme"],
-      ["Alt+C  /  C", "Compare H2H", "Toggle Interactive Side-by-Side Comparison"],
-    ],
-  },
-  {
-    title: "Omarchy Applications",
-    items: [
-      ["Alt+Enter", "SUPER+RETURN", "Launch Terminal (Ghostty + fastfetch)"],
-      ["Alt+Shift+B", "SUPER+SHIFT+B", "Launch Faux Chromium Browser"],
-      ["Alt+Shift+T", "SUPER+SHIFT+T", "Launch Activity Monitor (btop)"],
-      ["Alt+Shift+N", "SUPER+SHIFT+N", "Launch Neovim Theme Inspector"],
-      ["Alt+Shift+F", "SUPER+SHIFT+F", "Launch About Omarchy & Swatches"],
-    ],
-  },
-  {
-    title: "Hyprland Tiling & Quattro Shell",
-    items: [
-      ["Alt+Space", "SUPER+SPACE", "Toggle Omarchy Root Menu"],
-      ["Alt+W  /  Alt+Q", "SUPER+W / Q", "Close Active Window"],
-      ["Alt+1 .. 5", "SUPER+1..5", "Switch Workspace 1–5"],
-      ["Alt+J", "SUPER+J", "Toggle Split Orientation"],
-      ["Alt+T", "SUPER+T", "Toggle Floating / Tiling Window"],
-      ["Alt+F", "SUPER+F", "Toggle Fullscreen Window"],
-      ["Alt+Shift+Space", "SUPER+SHIFT+SPACE", "Toggle Quattro Top Bar"],
-      ["Alt+Shift+Backspace", "SUPER+SHIFT+BS", "Toggle Window Gaps"],
-      ["Alt+Backspace", "SUPER+BACKSPACE", "Toggle Window Transparency"],
-      ["Alt+Ctrl+L", "SUPER+CTRL+L", "Preview Omarchy Lock Screen"],
-      ["Alt+K  /  ?", "SUPER+K", "Show Keybindings"],
-    ],
-  },
-];
+}> {
+  return [
+    {
+      title: "Theme & Wallpaper Navigation",
+      items: [
+        ["Alt+Ctrl+T  /  T", "SUPER+CTRL+T", `Open Theme Catalog (${themeCount} themes)`],
+        ["[  /  ]  or  ←  /  →", "Quick Browse", "Switch to Previous / Next Theme"],
+        ["Alt+Ctrl+Space  /  B", "SUPER+CTRL+SPACE", "Toggle Background Filmstrip Picker"],
+        ["↑ / ↓  or  ⇧W / W", "omarchy-theme-bg-next", "Previous / Next Wallpaper (Slanted Cut / Intro)"],
+        ["← / →  or  1–9 (in Picker)", "Quick Pick", "Step or Jump Directly to Wallpaper in Picker"],
+        ["H", "Clean Desktop", "Hide / Restore Windows to Inspect Wallpaper"],
+        ["R", "Replay Intro", "Replay Built-in MP4 Intro Video"],
+        ["I", "Install Theme", "Open Install Command for Current Theme"],
+        ["Alt+C  /  C", "Compare H2H", "Toggle Interactive Side-by-Side Comparison"],
+      ],
+    },
+    {
+      title: "Omarchy Applications",
+      items: [
+        ["Alt+Enter", "SUPER+RETURN", "Launch Terminal (Ghostty + fastfetch)"],
+        ["Alt+Shift+B", "SUPER+SHIFT+B", "Launch Faux Chromium Browser"],
+        ["Alt+Shift+T", "SUPER+SHIFT+T", "Launch Activity Monitor (btop)"],
+        ["Alt+Shift+N", "SUPER+SHIFT+N", "Launch Neovim Theme Inspector"],
+        ["Alt+Shift+F", "SUPER+SHIFT+F", "Launch About Omarchy & Swatches"],
+      ],
+    },
+    {
+      title: "Hyprland Tiling & Quattro Shell",
+      items: [
+        ["Alt+Space", "SUPER+SPACE", "Toggle Omarchy Root Menu"],
+        ["Alt+W  /  Alt+Q", "SUPER+W / Q", "Close Active Window"],
+        ["Alt+1 .. 5", "SUPER+1..5", "Switch Workspace 1–5"],
+        ["Alt+J", "SUPER+J", "Toggle Split Orientation"],
+        ["Alt+T", "SUPER+T", "Toggle Floating / Tiling Window"],
+        ["Alt+F", "SUPER+F", "Toggle Fullscreen Window"],
+        ["Alt+Shift+Space", "SUPER+SHIFT+SPACE", "Toggle Quattro Top Bar"],
+        ["Alt+Shift+Backspace", "SUPER+SHIFT+BS", "Toggle Window Gaps"],
+        ["Alt+Backspace", "SUPER+BACKSPACE", "Toggle Window Transparency"],
+        ["Alt+Ctrl+L", "SUPER+CTRL+L", "Preview Omarchy Lock Screen"],
+        ["Alt+K  /  ?", "SUPER+K", "Show Keybindings"],
+      ],
+    },
+  ];
+}
 
 export const KeybindingsModal: React.FC<KeybindingsModalProps> = ({
   open,
   compiled,
+  themeCount,
   onClose,
 }) => {
   if (!open) return null;
   const { shell, palette } = compiled;
+  const groups = buildBindingGroups(themeCount);
 
   return (
     <div
@@ -96,7 +101,7 @@ export const KeybindingsModal: React.FC<KeybindingsModalProps> = ({
         </div>
 
         <div className="keybinds-columns">
-          {BINDING_GROUPS.map((group) => (
+          {groups.map((group) => (
             <div key={group.title} className="keybinds-group">
               <h3 style={{ color: palette.accent }}>{group.title}</h3>
               <div className="keybinds-list">

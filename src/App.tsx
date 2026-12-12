@@ -8,7 +8,12 @@ import type {
   ThemeRecord,
   WindowKind,
 } from "./types";
-import { buildInitialCatalog, DEFAULT_COMPARE_B_ID, DEFAULT_THEME_ID } from "./engine/catalog";
+import {
+  buildInitialCatalog,
+  DEFAULT_COMPARE_B_ID,
+  DEFAULT_THEME_ID,
+  loadRegistryCatalog,
+} from "./engine/catalog";
 import { compileThemeSync, initThemeWasm } from "./engine/wasmEngine";
 import {
   hydrateGitHubTheme,
@@ -51,6 +56,7 @@ const INITIAL_WINDOWS: DesktopWindow[] = [
 
 export const App: React.FC = () => {
   const [catalog, setCatalog] = useState<ThemeRecord[]>(() => buildInitialCatalog());
+  const [registryLoaded, setRegistryLoaded] = useState(false);
   const [wasmReady, setWasmReady] = useState(false);
 
   const initialRoute = useMemo(() => {
@@ -64,10 +70,22 @@ export const App: React.FC = () => {
       : initial[1]?.id || fallbackA;
 
     if (!hash) {
-      return { themeAId: fallbackA, themeBId: fallbackB, compare: false, pendingGh: null as string | null };
+      return {
+        themeAId: fallbackA,
+        themeBId: fallbackB,
+        compare: false,
+        pendingGh: null as string | null,
+        pendingHash: null as string | null,
+      };
     }
     if (hash.startsWith("gh/")) {
-      return { themeAId: fallbackA, themeBId: fallbackB, compare: false, pendingGh: hash.slice(3) };
+      return {
+        themeAId: fallbackA,
+        themeBId: fallbackB,
+        compare: false,
+        pendingGh: hash.slice(3),
+        pendingHash: null as string | null,
+      };
     }
     const vsIdx = hash.indexOf("-vs-");
     if (vsIdx > 0) {
@@ -80,6 +98,7 @@ export const App: React.FC = () => {
         themeBId: foundB?.id || fallbackB,
         compare: true,
         pendingGh: null as string | null,
+        pendingHash: !foundA || !foundB ? hash : null,
       };
     }
     const found = initial.find((t) => t.slug === hash || t.id === hash);
@@ -88,8 +107,11 @@ export const App: React.FC = () => {
       themeBId: fallbackB,
       compare: false,
       pendingGh: null as string | null,
+      pendingHash: found ? null : hash,
     };
   }, []);
+
+  const pendingHashRef = useRef<string | null>(initialRoute.pendingHash);
 
   const [activeThemeId, setActiveThemeId] = useState<string>(initialRoute.themeAId);
   const [compareMode, setCompareMode] = useState(initialRoute.compare);
@@ -154,6 +176,61 @@ export const App: React.FC = () => {
     });
   }, []);
 
+  // Load full community theme registry asynchronously so initial desktop paint stays instant
+  useEffect(() => {
+    let cancelled = false;
+    loadRegistryCatalog().then((registryThemes) => {
+      if (cancelled) return;
+      if (registryThemes.length > 0) {
+        setCatalog((prev) => {
+          const seen = new Set(prev.map((t) => t.id));
+          const merged = [...prev];
+          for (const t of registryThemes) {
+            if (!seen.has(t.id)) {
+              seen.add(t.id);
+              merged.push(t);
+            }
+          }
+          return merged;
+        });
+
+        const pendingHash = pendingHashRef.current;
+        if (pendingHash) {
+          pendingHashRef.current = null;
+          const allInitial = [...buildInitialCatalog(), ...registryThemes];
+          const vsIdx = pendingHash.indexOf("-vs-");
+          if (vsIdx > 0) {
+            const slugA = pendingHash.slice(0, vsIdx);
+            const slugB = pendingHash.slice(vsIdx + 4);
+            const foundA = allInitial.find((t) => t.slug === slugA || t.id === slugA);
+            const foundB = allInitial.find((t) => t.slug === slugB || t.id === slugB);
+            if (foundA) {
+              setActiveThemeId(foundA.id);
+              setBgIndexA(0);
+            }
+            if (foundB) {
+              setCompareThemeBId(foundB.id);
+              setBgIndexB(0);
+            }
+            setCompareMode(true);
+          } else {
+            const found = allInitial.find((t) => t.slug === pendingHash || t.id === pendingHash);
+            if (found) {
+              setActiveThemeId(found.id);
+              setBgIndexA(0);
+            }
+          }
+        }
+      } else {
+        pendingHashRef.current = null;
+      }
+      setRegistryLoaded(true);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const themeA = useMemo(
     () => catalog.find((t) => t.id === activeThemeId) || catalog[0],
     [catalog, activeThemeId]
@@ -177,6 +254,7 @@ export const App: React.FC = () => {
   // Sync URL hash to current theme slug, H2H matchup (#a-vs-b), or custom GitHub repo (#gh/owner/repo)
   useEffect(() => {
     if (!themeA) return;
+    if (!registryLoaded && pendingHashRef.current) return;
     let nextHash = `#${themeA.slug}`;
     if (compareMode && themeB) {
       nextHash = `#${themeA.slug}-vs-${themeB.slug}`;
@@ -186,7 +264,7 @@ export const App: React.FC = () => {
     if (window.location.hash !== nextHash) {
       window.history.replaceState(null, "", nextHash);
     }
-  }, [themeA, themeB, compareMode]);
+  }, [themeA, themeB, compareMode, registryLoaded]);
 
   // Respond to manual URL hash edits or browser Back/Forward navigation
   useEffect(() => {
@@ -996,6 +1074,7 @@ export const App: React.FC = () => {
         }
         compiled={compiledA}
         loadingThemeId={loadingThemeId}
+        registryLoading={!registryLoaded}
         onClose={() => setActiveOverlay(null)}
         onSelectTheme={(t) => ensureLoadedAndApply(t, catalogTarget)}
         onCompareWithTheme={async (t) => {
@@ -1038,6 +1117,7 @@ export const App: React.FC = () => {
       <KeybindingsModal
         open={activeOverlay === "keybindings"}
         compiled={compiledA}
+        themeCount={catalog.length}
         onClose={() => setActiveOverlay(null)}
       />
 

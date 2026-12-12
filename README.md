@@ -17,9 +17,9 @@ Instead of browsing static screenshots, test-drive your next Omarchy desktop dir
 
 ## Highlights
 
-- **192 Pre-Indexed Themes (Instant Switching, Zero API Rate Limits)**
+- **445 Pre-Indexed Themes (Instant Switching, Zero API Rate Limits)**
   - **24 Built-in Omarchy themes** (all 24 with built-in H.264 `.mp4` intro videos, 12 with ambient `.mp4` loops)
-  - **168 Official community themes** pre-indexed from [`omacom/omarchy-theme-registry`](https://github.com/omacom/omarchy-theme-registry) (including 9 community themes with video intros)
+  - **421 Official community themes** pre-indexed from [`omacom/omarchy-theme-registry`](https://github.com/omacom/omarchy-theme-registry) (including 10 curated Featured picks, 23 community themes with video intros, 17 with video loops, GitHub star counts, tags, and daily automatic Pages refresh)
   - **Bring your own theme:** paste any public GitHub repo (`owner/omarchy-my-theme`) or **drag-and-drop a local theme folder** directly onto the desktop to render it live in Rust/WASM
 - **Renders Directly From Real Theme Files (Rust/WASM)**
   - [`wasm/omarchy-theme-engine`](wasm/omarchy-theme-engine/src/lib.rs) compiles to a tiny 121 KB `.wasm` module with zero external crates.
@@ -57,7 +57,7 @@ Browser-safe `Alt` chords mirror native Hyprland `SUPER` bindings so your host d
 | Shortcut | Native Omarchy | Action |
 |---|---|---|
 | `[` / `]` or `←` / `→` | Quick Browse | Previous / Next Theme |
-| `T` or `Alt+Ctrl+T` | `SUPER+CTRL+T` | Open 192-Theme Playground Picker |
+| `T` or `Alt+Ctrl+T` | `SUPER+CTRL+T` | Open 445-Theme Playground Picker |
 | `I` | Install Theme | Copy Install Command & Open Install Tray |
 | `B` or `Alt+Ctrl+Space` | `SUPER+CTRL+SPACE` | Toggle Horizontal Wallpaper Filmstrip |
 | `W` | `omarchy-theme-bg-next` | Cycle Next Wallpaper |
@@ -94,7 +94,7 @@ Open `http://127.0.0.1:4173`.
 - `pnpm dev` — start Vite dev server
 - `pnpm build:wasm` — rebuild `wasm/omarchy-theme-engine` → `public/omarchy_theme_engine.wasm`
 - `pnpm build:media` — export web-optimized built-in wallpapers & 720p H.264 MP4 intros/loops into `public/media/builtin/`
-- `pnpm hydrate:registry` — refresh all 168 pre-indexed themes from `omacom/omarchy-theme-registry` via GitHub GraphQL
+- `pnpm hydrate:registry` — sync and pre-index all 420+ themes from `omacom/omarchy-theme-registry` into `public/data/registry-index.json` via GitHub GraphQL
 - `pnpm build:public` — full standalone static build (WASM + media + catalog + TypeScript + Vite)
 - `node scripts/record-sizzle.mjs` — record the 1080p 30fps choreographed demo video (`sizzle.mp4`)
 

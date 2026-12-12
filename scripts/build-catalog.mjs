@@ -1,10 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
-import { execSync } from "node:child_process";
 
 const BUILTIN_DIR = "/usr/share/omarchy/themes";
 const PUBLIC_BUILTIN_DIR = path.resolve(process.cwd(), "public/media/builtin");
+const PUBLIC_REGISTRY_PATH = path.resolve(process.cwd(), "public/data/registry-index.json");
 const LOCAL_DIR = path.join(os.homedir(), ".config/omarchy/themes");
 const OUT_DIR = path.resolve(process.cwd(), "src/data");
 const IS_PUBLIC_BUILD =
@@ -157,72 +157,13 @@ if (!process.argv.includes("--public") && process.env.PUBLIC_EXPORT !== "1" && f
   }
 }
 
-// Fetch omacom/omarchy-theme-registry index (lightweight metadata) if not cached or refreshing
-const registryOutPath = path.join(OUT_DIR, "registry-index.json");
-let registry = [];
-if (fs.existsSync(registryOutPath)) {
+let registryCount = 0;
+if (fs.existsSync(PUBLIC_REGISTRY_PATH)) {
   try {
-    registry = JSON.parse(fs.readFileSync(registryOutPath, "utf8"));
+    const parsed = JSON.parse(fs.readFileSync(PUBLIC_REGISTRY_PATH, "utf8"));
+    if (Array.isArray(parsed)) registryCount = parsed.length;
   } catch {
-    registry = [];
-  }
-}
-
-if (registry.length === 0) {
-  try {
-    console.log("Fetching omacom/omarchy-theme-registry tree via GitHub API...");
-    // Fetch the tarball or tree in a single fast call!
-    const treeJson = execSync(
-      'gh api repos/omacom/omarchy-theme-registry/git/trees/HEAD?recursive=1 --jq "[.tree[] | select(.path | startswith(\\"themes/\\") and endswith(\\".json\\")) | .path]"',
-      { encoding: "utf8", timeout: 15000 }
-    );
-    const paths = JSON.parse(treeJson);
-    // Download the repo archive once in /tmp to parse all 168 JSON files instantaneously without 168 API calls!
-    const tmpTar = path.join(os.tmpdir(), "omarchy-theme-registry.tar.gz");
-    execSync(
-      `gh api repos/omacom/omarchy-theme-registry/tarball > "${tmpTar}"`,
-      { timeout: 25000 }
-    );
-    const tmpExtract = path.join(os.tmpdir(), "omarchy-theme-registry-extract");
-    fs.rmSync(tmpExtract, { recursive: true, force: true });
-    fs.mkdirSync(tmpExtract, { recursive: true });
-    execSync(`tar -xzf "${tmpTar}" -C "${tmpExtract}"`, { timeout: 15000 });
-    const rootFolder = fs.readdirSync(tmpExtract)[0];
-    const themesFolder = path.join(tmpExtract, rootFolder, "themes");
-    const parsed = [];
-    for (const file of fs.readdirSync(themesFolder).sort()) {
-      if (!file.endsWith(".json")) continue;
-      try {
-        const entry = JSON.parse(fs.readFileSync(path.join(themesFolder, file), "utf8"));
-        if (!entry.slug || !entry.repo) continue;
-        const repoMatch = String(entry.repo).match(/github\.com\/([^/]+)\/([^/]+)/i);
-        if (!repoMatch) continue;
-        const owner = repoMatch[1];
-        const repoName = repoMatch[2].replace(/\.git$/, "");
-        parsed.push({
-          id: `registry:${entry.slug}`,
-          slug: entry.slug,
-          name: entry.name || titleCase(entry.slug),
-          source: "registry",
-          author: owner,
-          repoOwner: owner,
-          repoName,
-          repoUrl: entry.repo,
-          addedAt: entry.added_at || null,
-          installCmd: `omarchy theme install ${entry.repo}`,
-          previewUrl: `https://raw.githubusercontent.com/${owner}/${repoName}/HEAD/preview.png`,
-        });
-      } catch {
-        // ignore bad json
-      }
-    }
-    fs.rmSync(tmpExtract, { recursive: true, force: true });
-    fs.rmSync(tmpTar, { force: true });
-    registry = parsed;
-    fs.writeFileSync(registryOutPath, JSON.stringify(registry, null, 2));
-    console.log(`Indexed ${registry.length} community themes from omacom/omarchy-theme-registry (expected ${paths.length}).`);
-  } catch (err) {
-    console.warn("Could not refresh registry from GitHub:", err.message);
+    registryCount = 0;
   }
 }
 
@@ -232,5 +173,7 @@ fs.writeFileSync(
 );
 
 console.log(
-  `Catalog built: ${builtins.length} built-in themes (${builtins.filter((t) => t.hasIntro).length} with video intros, ${builtins.filter((t) => t.hasLoop).length} with video loops), ${locals.length} local installed themes, ${registry.length} community registry themes.`
+  `Catalog built: ${builtins.length} built-in themes (${builtins.filter((t) => t.hasIntro).length} with video intros, ${builtins.filter((t) => t.hasLoop).length} with video loops), ${locals.length} local installed themes, ${registryCount} community registry themes.${
+    registryCount === 0 ? " Run `pnpm hydrate:registry` to populate public/data/registry-index.json." : ""
+  }`
 );

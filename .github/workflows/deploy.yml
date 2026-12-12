@@ -3,7 +3,14 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: ["main"]
+  schedule:
+    - cron: "0 6 * * *"
   workflow_dispatch:
+    inputs:
+      refresh_registry:
+        description: "Refresh community themes from omacom/omarchy-theme-registry before building"
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -34,6 +41,12 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Refresh community theme registry
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_registry != false)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/hydrate-registry.mjs
 
       - name: Build static site
         run: pnpm exec tsc -b && pnpm exec vite build

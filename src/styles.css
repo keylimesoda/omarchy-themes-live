@@ -1482,10 +1482,48 @@ input:focus-visible {
   font-size: 11px;
 }
 
+.catalog-tabs-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 .catalog-tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+}
+
+.catalog-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 25px;
+  padding: 0 7px;
+  border: 1px solid;
+  font-size: 11px;
+  margin-left: auto;
+}
+
+.catalog-sort select {
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.catalog-sort select option {
+  background: #16181c;
+  color: #e6ebf2;
+}
+
+.catalog-match-count {
+  font-size: 11px;
+  opacity: 0.72;
+  white-space: nowrap;
 }
 
 .catalog-tab {
@@ -1540,7 +1578,15 @@ input:focus-visible {
   right: 6px;
   display: flex;
   justify-content: space-between;
+  align-items: flex-start;
+  gap: 4px;
   pointer-events: none;
+}
+
+.theme-card-badges-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .card-badge {
@@ -1603,18 +1649,46 @@ input:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 6px;
   font-size: 11px;
-  opacity: 0.82;
+  opacity: 0.85;
+}
+
+.theme-card-author {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.theme-card-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 10px;
+  opacity: 0.92;
+  flex-shrink: 0;
 }
 
 .theme-card-swatches {
   display: inline-flex;
   gap: 2px;
+  flex-shrink: 0;
 }
 
 .mini-swatch {
   width: 10px;
   height: 10px;
+}
+
+.catalog-more-sentinel {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  padding: 10px 0 6px;
 }
 
 .catalog-empty {

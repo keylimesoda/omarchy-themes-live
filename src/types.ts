@@ -28,6 +28,10 @@ export interface ThemeRecord {
   repoOwner?: string;
   repoName?: string;
   addedAt?: string | null;
+  stars?: number;
+  featured?: boolean;
+  description?: string;
+  tags?: string[];
   previewUrl: string | null;
   modeHint: "dark" | "light" | null;
   swatches: string[];
